@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · TupperWare Yacuiba Admin</title>
+  <meta name="description" content="Panel de administración de TupperWare Yacuiba — gestión de banners, categorías y productos.">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <style>
+    /* ==================== DASHBOARD-SPECIFIC ==================== */
+
+    /* Table overrides for this page */
+    .cat-add-row {
+      background-color: var(--cream);
+    }
+
+    .cat-add-row td {
+      padding: 12px var(--space-lg);
+    }
+
+    .cat-add-row .campo {
+      margin-bottom: 0;
+    }
+
+    .cat-add-row input {
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-family: var(--font-ui);
+      background-color: var(--white);
+      color: var(--text);
+      transition: border-color var(--duration), box-shadow var(--duration);
+      width: 100%;
+    }
+
+    .cat-add-row input:focus {
+      outline: none;
+      border-color: var(--coral);
+      box-shadow: 0 0 0 4px var(--coral-light);
+    }
+
+    /* Section content spacing */
+    .dashboard-welcome {
+      margin-bottom: var(--space-xl);
+    }
+
+    .dashboard-welcome h2 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .dashboard-welcome p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== ADMIN LAYOUT ==================== -->
+  <div class="admin-layout">
+
+    <!-- ==================== TOPBAR ==================== -->
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <div class="topbar-brand">Tupper<span>Ware</span></div>
+      </div>
+
+      <!-- Navigation pills -->
+      <nav class="topbar-nav">
+        <button class="pill activo" data-section="banner" id="nav-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+          </svg>
+          Banner
+        </button>
+
+        <button class="pill" data-section="categorias" id="nav-categorias">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+          Categorías
+        </button>
+
+        <a href="/admin/productos.html" class="pill" id="nav-productos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+          Productos
+        </a>
+      </nav>
+
+      <!-- User menu -->
+      <div class="topbar-right">
+        <button class="user-menu-trigger" id="userMenuTrigger">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <span class="user-name" id="userName">Administrador</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+        <div class="user-dropdown" id="userDropdown">
+          <div class="user-dropdown-info">
+            <div class="name" id="dropdownUserName">Administrador</div>
+            <div class="role">Admin</div>
+          </div>
+          <button id="logoutBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            Cerrar Sesión
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="admin-main">
+      <div class="admin-content">
+
+        <!-- ==================== BANNER SECTION ==================== -->
+        <section id="banner" class="admin-section active">
+          <div class="section-header animate-fade-up">
+            <h2>Gestión de Banner</h2>
+          </div>
+
+          <!-- Upload area -->
+          <div class="banner-upload-area animate-fade-up delay-100">
+            <input type="file" id="bannerInput" accept="image/jpeg,image/png">
+            <button class="btn btn-primario" id="uploadBannerBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              Subir Banner
+            </button>
+          </div>
+
+          <!-- Banners grid -->
+          <div id="bannersGrid" class="animate-fade-up delay-200"></div>
+        </section>
+
+        <!-- ==================== CATEGORÍAS SECTION ==================== -->
+        <section id="categorias" class="admin-section">
+          <div class="section-header animate-fade-up">
+            <h2>Gestión de Categorías</h2>
+          </div>
+
+          <div class="admin-card animate-fade-up delay-100">
+            <div class="table-wrapper">
+              <table id="categoriasTable">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Productos</th>
+                    <th style="width: 200px;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="categoriasTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="/js/api.js"></script>
+  <script>
+    // ==================== AUTH ====================
+    function checkAuth() {
+      const token = localStorage.getItem('token');
+      const rol   = localStorage.getItem('rol');
+      if (!token || rol !== 'ADMIN') {
+        window.location.href = '/login.html';
+        return false;
+      }
+      return true;
+    }
+
+    // ==================== NOTIFICATIONS ====================
+    function showNotification(message, type = 'info') {
+      // Remove existing notifications
+      document.querySelectorAll('.admin-notification').forEach(n => n.remove());
+
+      const n = document.createElement('div');
+      n.className = `admin-notification ${type}`;
+
+      const icons = {
+        success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+        error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+        info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+      };
+
+      n.innerHTML = `${icons[type] || icons.info} <span>${message}</span>`;
+      document.body.appendChild(n);
+      setTimeout(() => {
+        n.style.opacity = '0';
+        n.style.transform = 'translateX(100px)';
+        n.style.transition = 'all 0.3s ease';
+        setTimeout(() => n.remove(), 300);
+      }, 3000);
+    }
+
+    // ==================== SECTION NAVIGATION ====================
+    const sectionTitles = {
+      banner: 'Banner',
+      categorias: 'Categorías'
+    };
+
+    document.querySelectorAll('[data-section]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update nav pills
+        document.querySelectorAll('[data-section]').forEach(b => b.classList.remove('activo'));
+        btn.classList.add('activo');
+
+        // Update sections
+        document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+        const sectionId = btn.getAttribute('data-section');
+        document.getElementById(sectionId).classList.add('active');
+
+        // Load data
+        if (sectionId === 'categorias') loadCategorias();
+      });
+    });
+
+    // ==================== USER DROPDOWN ====================
+    const userMenuTrigger = document.getElementById('userMenuTrigger');
+    const userDropdown = document.getElementById('userDropdown');
+
+    userMenuTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userMenuTrigger.classList.toggle('open');
+      userDropdown.classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => {
+      userMenuTrigger.classList.remove('open');
+      userDropdown.classList.remove('open');
+    });
+
+    // ==================== LOGOUT ====================
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('token');
+      localStorage.removeItem('rol');
+      window.location.href = '/login.html';
+    });
+
+    // ==================== BANNER ====================
+    let banners = [];
+
+    async function loadBanner() {
+      try {
+        const response = await window.api.get('/api/banner/todos');
+        banners = (response.banners || []).filter(b => b.activo);
+        renderBanners();
+      } catch (error) {
+        console.error('Error al cargar banner:', error);
+        renderBanners();
+      }
+    }
+
+    function renderBanners() {
+      const grid = document.getElementById('bannersGrid');
+
+      if (!banners.length) {
+        grid.innerHTML = `
+          <div class="banner-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+            </svg>
+            <p>Sin banners activos</p>
+            <small>Subí una imagen para empezar a mostrar tu carrusel.</small>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = '<div class="banners-grid stagger"></div>';
+      const container = grid.querySelector('.banners-grid');
+
+      banners.forEach((b, i) => {
+        const card = document.createElement('div');
+        card.className = 'banner-card reveal-scale';
+        card.innerHTML = `
+          <img src="${b.imagenUrl}" alt="Banner ${i + 1}" loading="lazy">
+          <div class="banner-card-footer">
+            <span class="banner-orden">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+              </svg>
+              Slide ${i + 1}
+            </span>
+            <button class="btn btn-danger btn-sm" data-id="${b.id}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px">
+                <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+              Eliminar
+            </button>
+          </div>`;
+        container.appendChild(card);
+
+        // Trigger reveal animation
+        requestAnimationFrame(() => {
+          setTimeout(() => card.classList.add('visible'), i * 80);
+        });
+      });
+
+      // Delete listeners
+      container.querySelectorAll('[data-id]').forEach(btn => {
+        btn.addEventListener('click', () => eliminarBanner(parseInt(btn.dataset.id)));
+      });
+    }
+
+    async function eliminarBanner(id) {
+      if (!confirm('¿Eliminar este banner del carrusel?')) return;
+      try {
+        await window.api.delete(`/api/banner/${id}`);
+        showNotification('Banner eliminado correctamente', 'success');
+        loadBanner();
+      } catch (error) {
+        showNotification('Error: ' + error.message, 'error');
+      }
+    }
+
+    document.getElementById('uploadBannerBtn').addEventListener('click', async () => {
+      const input = document.getElementById('bannerInput');
+      if (!input.files || !input.files[0]) {
+        showNotification('Por favor seleccioná una imagen', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('uploadBannerBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Subiendo…';
+
+      try {
+        const formData = new FormData();
+        formData.append('banner', input.files[0]);
+        await window.api.post('/api/banner', formData);
+        input.value = '';
+        showNotification('Banner subido exitosamente', 'success');
+        loadBanner();
+      } catch (error) {
+        showNotification('Error al subir banner: ' + error.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Subir Banner`;
+      }
+    });
+
+    // ==================== CATEGORÍAS ====================
+    async function loadCategorias() {
+      try {
+        const response = await window.api.get('/api/categorias');
+        renderCategorias(response.categorias);
+      } catch (error) {
+        showNotification('Error al cargar categorías', 'error');
+      }
+    }
+
+    function renderCategorias(categorias) {
+      const tbody = document.getElementById('categoriasTbody');
+      tbody.innerHTML = '';
+
+      categorias.forEach(cat => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="cat-nombre" data-id="${cat.id}" data-nombre="${cat.nombre}">
+            <strong>${cat.nombre}</strong>
+          </td>
+          <td>
+            <span class="badge badge-neutral">${cat._count.productos} productos</span>
+          </td>
+          <td class="actions-cell">
+            <button class="btn btn-outline btn-sm edit-cat-btn" data-id="${cat.id}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+              Editar
+            </button>
+            <button class="btn btn-danger btn-sm delete-cat-btn" data-id="${cat.id}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px">
+                <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+              Eliminar
+            </button>
+          </td>`;
+        tbody.appendChild(tr);
+      });
+
+      // Add new category row
+      const newRow = document.createElement('tr');
+      newRow.className = 'cat-add-row';
+      newRow.innerHTML = `
+        <td>
+          <input type="text" id="newCatInput" placeholder="Nombre de nueva categoría…">
+        </td>
+        <td>—</td>
+        <td class="actions-cell">
+          <button class="btn btn-primario btn-sm" id="addCatBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Agregar
+          </button>
+        </td>`;
+      tbody.appendChild(newRow);
+
+      // Event listeners
+      document.querySelectorAll('.edit-cat-btn').forEach(btn =>
+        btn.addEventListener('click', () => editCategoria(btn.getAttribute('data-id')))
+      );
+
+      document.querySelectorAll('.delete-cat-btn').forEach(btn =>
+        btn.addEventListener('click', () => deleteCategoria(btn.getAttribute('data-id')))
+      );
+
+      document.getElementById('addCatBtn').addEventListener('click', async () => {
+        const input = document.getElementById('newCatInput');
+        const nombre = input.value.trim();
+        if (!nombre) {
+          showNotification('Ingresá un nombre para la categoría', 'error');
+          return;
+        }
+        try {
+          await window.api.post('/api/categorias', { nombre });
+          showNotification('Categoría creada exitosamente', 'success');
+          loadCategorias();
+        } catch (error) {
+          showNotification('Error: ' + error.message, 'error');
+        }
+      });
+
+      document.getElementById('newCatInput').addEventListener('keypress', e => {
+        if (e.key === 'Enter') document.getElementById('addCatBtn').click();
+      });
+    }
+
+    function editCategoria(id) {
+      const cell = document.querySelector(`.cat-nombre[data-id="${id}"]`);
+      const nombre = cell.getAttribute('data-nombre');
+
+      cell.innerHTML = `
+        <div class="inline-edit">
+          <input type="text" value="${nombre}" class="edit-input">
+          <button class="btn btn-primario btn-sm save-edit">Guardar</button>
+          <button class="btn btn-ghost btn-sm cancel-edit">Cancelar</button>
+        </div>`;
+
+      const input = cell.querySelector('.edit-input');
+      input.focus();
+      input.select();
+
+      cell.querySelector('.save-edit').addEventListener('click', async () => {
+        const newNombre = input.value.trim();
+        if (!newNombre) {
+          showNotification('El nombre no puede estar vacío', 'error');
+          return;
+        }
+        try {
+          await window.api.put(`/api/categorias/${id}`, { nombre: newNombre });
+          showNotification('Categoría actualizada', 'success');
+          loadCategorias();
+        } catch (error) {
+          showNotification('Error: ' + error.message, 'error');
+        }
+      });
+
+      cell.querySelector('.cancel-edit').addEventListener('click', () => loadCategorias());
+
+      input.addEventListener('keypress', e => {
+        if (e.key === 'Enter') cell.querySelector('.save-edit').click();
+      });
+    }
+
+    async function deleteCategoria(id) {
+      if (!confirm('¿Eliminar esta categoría? Se desasignarán sus productos.')) return;
+      try {
+        await window.api.delete(`/api/categorias/${id}`);
+        showNotification('Categoría eliminada', 'success');
+        loadCategorias();
+      } catch (error) {
+        showNotification('Error: ' + error.message, 'error');
+      }
+    }
+
+    // ==================== INIT ====================
+    if (checkAuth()) {
+      loadBanner();
+    }
+  </script>
+</body>
+</html>

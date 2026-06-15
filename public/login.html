@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión | TupperWare Yacuiba</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ==================== PANEL IZQUIERDO ==================== */
+    .panel-marca {
+      width: 45%;
+      background: linear-gradient(160deg, var(--secundario) 0%, #0D1E30 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Círculos decorativos de fondo */
+    .panel-marca::before,
+    .panel-marca::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(232,80,26,0.12);
+    }
+
+    .panel-marca::before {
+      width: 400px;
+      height: 400px;
+      bottom: -100px;
+      right: -120px;
+    }
+
+    .panel-marca::after {
+      width: 200px;
+      height: 200px;
+      top: -60px;
+      left: -60px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .marca-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .marca-logo {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--blanco);
+      line-height: 1.1;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .marca-logo span {
+      color: var(--primario);
+      display: block;
+    }
+
+    .marca-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      max-width: 300px;
+      position: relative;
+    }
+
+    .marca-separador {
+      width: 40px;
+      height: 3px;
+      background-color: var(--primario);
+      border-radius: 2px;
+      margin: 24px 0;
+      position: relative;
+    }
+
+    .marca-credencial {
+      position: relative;
+      margin-top: 48px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radio-lg);
+      padding: 20px 24px;
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+      max-width: 300px;
+    }
+
+    .marca-credencial strong {
+      color: var(--blanco);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      font-weight: 600;
+    }
+
+    /* ==================== PANEL DERECHO ==================== */
+    .panel-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 48px;
+      background-color: var(--fondo);
+    }
+
+    .form-contenedor {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .form-titulo {
+      font-family: var(--font-display);
+      font-size: 30px;
+      color: var(--secundario);
+      margin-bottom: 6px;
+    }
+
+    .form-subtitulo {
+      font-size: 14px;
+      color: var(--texto-suave);
+      margin-bottom: 36px;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: var(--radio);
+      background-color: var(--primario);
+      color: var(--blanco);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .login-btn:hover:not(:disabled) {
+      background-color: var(--primario-hover);
+      box-shadow: 0 4px 16px rgba(232,80,26,0.3);
+    }
+
+    .login-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .login-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .form-footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--texto-suave);
+      line-height: 1.7;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+
+      .panel-marca {
+        width: 100%;
+        padding: 40px 24px;
+        min-height: auto;
+      }
+
+      .marca-logo { font-size: 32px; }
+      .marca-credencial { display: none; }
+
+      .panel-form {
+        padding: 40px 24px;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANEL IZQUIERDO — Marca -->
+  <div class="panel-marca">
+    <p class="marca-eyebrow">Panel de administración</p>
+    <h1 class="marca-logo">
+      Tupper<span>Ware</span>
+      Yacuiba
+    </h1>
+    <div class="marca-separador"></div>
+    <p class="marca-desc">
+      Gestiona productos, categorías y el banner principal desde un solo lugar.
+    </p>
+    <div class="marca-credencial">
+      <strong>Acceso exclusivo</strong>
+      Solo para administradores autorizados del sistema.
+    </div>
+  </div>
+
+  <!-- PANEL DERECHO — Formulario -->
+  <div class="panel-form">
+    <div class="form-contenedor">
+
+      <h2 class="form-titulo">Bienvenido</h2>
+      <p class="form-subtitulo">Ingresá tus credenciales para continuar</p>
+
+      <div id="alerta" class="alerta"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="campo" id="grupo-telefono">
+          <label for="telefono">Teléfono</label>
+          <input
+            type="tel"
+            id="telefono"
+            name="telefono"
+            placeholder="Ej: 76123456"
+            autocomplete="tel"
+            required
+          >
+          <span class="error-msg" id="err-telefono"></span>
+        </div>
+
+        <div class="campo" id="grupo-contrasena">
+          <label for="contrasena">Contraseña</label>
+          <input
+            type="password"
+            id="contrasena"
+            name="contrasena"
+            placeholder="Tu contraseña"
+            autocomplete="current-password"
+            required
+          >
+          <span class="error-msg" id="err-contrasena"></span>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+          Iniciar sesión
+        </button>
+      </form>
+
+      <div class="form-footer">
+        ¿Problemas de acceso?<br>
+        Contactá al administrador del sistema.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = 'http://localhost:3000';
+    const form    = document.getElementById('loginForm');
+    const loginBtn = document.getElementById('loginBtn');
+    const alertaEl = document.getElementById('alerta');
+
+    // ==================== VALIDACIÓN ====================
+    function validar() {
+      const tel  = document.getElementById('telefono').value.trim();
+      const pass = document.getElementById('contrasena').value.trim();
+      let ok = true;
+
+      limpiarErrores();
+
+      if (!tel) {
+        marcarError('telefono', 'El teléfono es requerido');
+        ok = false;
+      } else if (!/^\d+$/.test(tel)) {
+        marcarError('telefono', 'Solo números, sin espacios ni guiones');
+        ok = false;
+      }
+
+      if (!pass) {
+        marcarError('contrasena', 'La contraseña es requerida');
+        ok = false;
+      } else if (pass.length < 4) {
+        marcarError('contrasena', 'Mínimo 4 caracteres');
+        ok = false;
+      }
+
+      return ok;
+    }
+
+    function marcarError(campo, msg) {
+      document.getElementById(`grupo-${campo}`).classList.add('error');
+      document.getElementById(`err-${campo}`).textContent = msg;
+    }
+
+    function limpiarErrores() {
+      document.querySelectorAll('.campo').forEach(g => g.classList.remove('error'));
+      document.querySelectorAll('.error-msg').forEach(e => e.textContent = '');
+      alertaEl.className = 'alerta';
+    }
+
+    function mostrarAlerta(msg, tipo = 'error') {
+      alertaEl.textContent = msg;
+      alertaEl.className = `alerta show alerta-${tipo}`;
+      if (tipo === 'exito') setTimeout(() => alertaEl.className = 'alerta', 2000);
+    }
+
+    // ==================== SUBMIT ====================
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!validar()) return;
+
+      const telefono = document.getElementById('telefono').value.trim();
+      const password = document.getElementById('contrasena').value.trim();
+
+      loginBtn.disabled = true;
+      loginBtn.innerHTML = '<span class="spinner"></span> Iniciando sesión...';
+
+      try {
+        const res = await fetch(`${API}/api/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ telefono, password })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.mensaje || 'Credenciales incorrectas');
+
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('rol', data.usuario.rol);
+
+        mostrarAlerta('Sesión iniciada correctamente', 'exito');
+
+        setTimeout(() => {
+          window.location.href = data.usuario.rol === 'ADMIN'
+            ? '/admin/dashboard.html'
+            : '/index.html';
+        }, 600);
+
+      } catch (err) {
+        mostrarAlerta(err.message || 'Error al conectar con el servidor');
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = 'Iniciar sesión';
+      }
+    });
+
+    // ==================== LIMPIAR AL ESCRIBIR ====================
+    ['telefono', 'contrasena'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        const grupo = document.getElementById(`grupo-${id}`);
+        if (grupo.classList.contains('error')) {
+          grupo.classList.remove('error');
+          document.getElementById(`err-${id}`).textContent = '';
+        }
+      });
+    });
+
+    // ==================== SESIÓN ACTIVA ====================
+    window.addEventListener('load', () => {
+      const token = localStorage.getItem('token');
+      const rol   = localStorage.getItem('rol');
+      if (token && rol === 'ADMIN') window.location.href = '/admin/dashboard.html';
+      else if (token) window.location.href = '/index.html';
+    });
+  </script>
+</body>
+</html>

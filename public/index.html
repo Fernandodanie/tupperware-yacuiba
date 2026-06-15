@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Distribuidora oficial de productos Tupperware en Yacuiba, Bolivia. Calidad que dura, diseño que inspira. Productos 100% originales con garantía.">
+  <meta name="theme-color" content="#1A2E4A">
+  <title>TupperWare Yacuiba — Productos para tu hogar</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+
+  <!-- ==================== NAV OVERLAY (mobile) ==================== -->
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="header header--transparent" id="mainHeader">
+    <a href="/" class="header-logo" id="headerLogo">
+      <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 7h20l-2 14H6L4 7z"/>
+        <path d="M4 7L3 4"/>
+        <path d="M10 11v6"/>
+        <path d="M14 11v6"/>
+        <path d="M18 11v6"/>
+      </svg>
+      <span>Tupper</span>Ware Yacuiba
+    </a>
+
+    <!-- Hamburger (mobile) -->
+    <button class="header-burger" id="headerBurger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="header-nav" id="headerNav">
+      <a href="#features" class="header-nav-link">¿Por qué elegirnos?</a>
+      <a href="#catalogo" class="header-nav-link">Catálogo</a>
+      <a href="https://wa.me/59172424383?text=Hola%2C%20quiero%20consultar%20sobre%20un%20producto" target="_blank" rel="noopener" class="btn btn-primario btn-sm" id="headerCta">
+        <!-- WhatsApp icon -->
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Contactar
+      </a>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO CARRUSEL ==================== -->
+  <section class="hero" id="hero">
+
+    <!-- Track de slides (dinámico) -->
+    <div class="carrusel-track" id="carruselTrack"></div>
+
+    <!-- Contenido fijo encima del carrusel -->
+    <div class="hero-content">
+      <p class="hero-eyebrow">Distribuidora oficial — Yacuiba, Bolivia</p>
+      <h1 class="hero-titulo">
+        Tu hogar merece<br><em>lo mejor</em>
+      </h1>
+      <p class="hero-subtitulo">
+        Productos Tupperware originales.<br>
+        Calidad que dura, diseño que inspira.
+      </p>
+
+    </div>
+
+    <!-- Arrows -->
+    <button class="carrusel-btn carrusel-prev" id="btnPrev" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="carrusel-btn carrusel-next" id="btnNext" aria-label="Siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <!-- Dots -->
+    <div class="carrusel-dots" id="carruselDots"></div>
+
+  </section>
+
+  <!-- ==================== FRANJA DE CONFIANZA ==================== -->
+  <div class="confianza reveal">
+    <ul class="confianza-lista">
+      <li class="confianza-item">
+        <!-- Check circle -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Productos 100% originales
+      </li>
+      <li class="confianza-item">
+        <!-- Map pin -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Entrega en Yacuiba
+      </li>
+      <li class="confianza-item">
+        <!-- Shield check -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        Garantía Tupperware
+      </li>
+      <li class="confianza-item">
+        <!-- Message circle -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Pedidos por WhatsApp
+      </li>
+    </ul>
+  </div>
+
+  <!-- ==================== POR QUÉ ELEGIRNOS ==================== -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="features-header reveal">
+        <p class="eyebrow">¿Por qué elegirnos?</p>
+        <h2>La confianza que tu hogar necesita</h2>
+        <p>Más de miles de familias en Yacuiba ya confían en nuestros productos. Descubrí por qué.</p>
+      </div>
+
+      <div class="features-grid stagger">
+        <!-- Card 1 -->
+        <div class="feature-card reveal hover-glow">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <h3>Garantía de por vida</h3>
+          <p>Todos nuestros productos cuentan con la garantía oficial de Tupperware. Si algo falla, lo reemplazamos.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="feature-card reveal hover-glow">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13" rx="2" ry="2"/>
+              <path d="M16 8h4l3 3v5a2 2 0 0 1-2 2h-1"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <h3>Entrega a domicilio</h3>
+          <p>Recibí tus productos directamente en la puerta de tu casa. Entregas rápidas y seguras en toda Yacuiba.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="feature-card reveal hover-glow">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <h3>Atención personalizada</h3>
+          <p>Te asesoramos por WhatsApp para que elijas el producto perfecto para tus necesidades. ¡Escríbenos!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATÁLOGO ==================== -->
+  <section class="catalogo" id="catalogo">
+    <div class="catalogo-header reveal">
+      <p class="eyebrow" style="color: var(--coral); margin-bottom: var(--space-sm);">Nuestro catálogo</p>
+      <h2>Explorá nuestros productos</h2>
+      <div class="divider"></div>
+      <div class="pills" id="pills">
+        <button class="pill activo" data-cat="">Todos</button>
+      </div>
+    </div>
+
+    <div class="grid-productos stagger" id="grid">
+      <div class="cargando">
+        <div class="spinner-dark spinner-lg"></div>
+        <p>Cargando productos...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA SECTION ==================== -->
+  <section class="cta-section" id="ctaSection">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <p class="eyebrow">¿Te interesa algo?</p>
+        <h2>Hacé tu pedido ahora</h2>
+        <p>Escribinos por WhatsApp y te asesoramos con el producto ideal para vos. Sin compromiso, respuesta inmediata.</p>
+        <div class="cta-buttons">
+          <a href="https://wa.me/59172424383?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="cta-whatsapp" id="ctaWhatsapp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Escribir por WhatsApp
+          </a>
+          <a href="#catalogo" class="cta-catalog" id="ctaCatalog">
+            Ver catálogo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-marca"><span>Tupper</span>Ware Yacuiba</p>
+        <p class="footer-desc">
+          Distribuidora autorizada de productos Tupperware en Yacuiba, Bolivia.
+          Calidad y confianza para tu hogar.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="https://wa.me/59172424383" target="_blank" rel="noopener" id="footerWhatsapp">
+          <!-- Message circle -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp: +591 72424383
+        </a>
+        <p>
+          <!-- Map pin -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Yacuiba, Bolivia
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Horario</h4>
+        <p>
+          <!-- Clock -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Lunes a Viernes
+        </p>
+        <p>8:00 – 20:00</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 TupperWare Yacuiba. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <!-- ==================== WHATSAPP FAB ==================== -->
+  <a href="https://wa.me/59172424383?text=Hola%2C%20quiero%20consultar%20sobre%20un%20producto"
+     target="_blank"
+     rel="noopener"
+     class="whatsapp-fab"
+     aria-label="Contactar por WhatsApp"
+     id="whatsappFab">
+    <!-- WhatsApp SVG -->
+    <svg viewBox="0 0 32 32" fill="currentColor">
+      <path d="M16.004 2.667C8.64 2.667 2.671 8.636 2.671 16c0 2.368.62 4.68 1.8 6.72L2.667 29.333l6.813-1.787A13.28 13.28 0 0 0 16.004 29.333C23.367 29.333 29.333 23.364 29.333 16S23.367 2.667 16.004 2.667zm0 24c-2.093 0-4.147-.567-5.933-1.64l-.427-.253-4.04 1.06 1.08-3.947-.28-.44A10.606 10.606 0 0 1 5.337 16c0-5.88 4.787-10.667 10.667-10.667S26.667 10.12 26.667 16 21.88 26.667 16.004 26.667zm5.853-7.987c-.32-.16-1.893-.933-2.187-1.04-.293-.107-.507-.16-.72.16s-.827 1.04-1.013 1.253c-.187.213-.373.24-.693.08-.32-.16-1.347-.497-2.567-1.587-.947-.847-1.587-1.893-1.773-2.213s-.02-.493.14-.653c.147-.147.32-.373.48-.56.16-.187.213-.32.32-.533.107-.213.053-.4-.027-.56s-.72-1.733-.987-2.373c-.26-.627-.527-.54-.72-.55l-.613-.01c-.213 0-.56.08-.853.4-.293.32-1.12 1.093-1.12 2.667s1.147 3.093 1.307 3.307c.16.213 2.253 3.44 5.467 4.827.76.333 1.36.527 1.827.673.767.24 1.467.207 2.02.127.613-.093 1.893-.773 2.16-1.52.267-.747.267-1.387.187-1.52-.08-.133-.293-.213-.613-.373z"/>
+    </svg>
+    <span class="whatsapp-fab-tooltip">¿Necesitas ayuda? ¡Escríbenos!</span>
+  </a>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="/js/animations.js"></script>
+  <script>
+    const API = '';
+
+    // ==================== MOBILE NAV ====================
+    (function initMobileNav() {
+      const burger  = document.getElementById('headerBurger');
+      const nav     = document.getElementById('headerNav');
+      const overlay = document.getElementById('navOverlay');
+
+      if (!burger || !nav) return;
+
+      function toggle() {
+        const open = burger.classList.toggle('open');
+        nav.classList.toggle('open', open);
+        overlay.classList.toggle('active', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      function close() {
+        burger.classList.remove('open');
+        nav.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      burger.addEventListener('click', toggle);
+      overlay.addEventListener('click', close);
+
+      // Close nav when clicking a link
+      nav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', close);
+      });
+    })();
+
+    // ==================== CARRUSEL ====================
+    let catActual = '';
+    let slides = [];
+    let indiceActual = 0;
+    let intervalo = null;
+    const INTERVALO_MS = 5000;
+
+    async function cargarCarrusel() {
+      try {
+        const r = await fetch(`${API}/api/banner`);
+        const d = await r.json();
+        slides = d.banners || [];
+      } catch {
+        slides = [];
+      }
+      renderCarrusel();
+    }
+
+    function renderCarrusel() {
+      const track = document.getElementById('carruselTrack');
+      const dots  = document.getElementById('carruselDots');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+
+      track.innerHTML = '';
+      dots.innerHTML  = '';
+
+      if (!slides.length) {
+        track.innerHTML = `
+          <div class="carrusel-slide">
+            <div class="slide-default"></div>
+          </div>`;
+        btnPrev.style.display = 'none';
+        btnNext.style.display = 'none';
+        return;
+      }
+
+      if (slides.length === 1) {
+        btnPrev.style.display = 'none';
+        btnNext.style.display = 'none';
+      }
+
+      slides.forEach((b, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'carrusel-slide';
+        slide.innerHTML = `
+          <img src="${b.imagenUrl}" alt="Banner ${i + 1}" loading="${i === 0 ? 'eager' : 'lazy'}">
+          <div class="hero-overlay"></div>`;
+        track.appendChild(slide);
+
+        const dot = document.createElement('button');
+        dot.className = 'carrusel-dot' + (i === 0 ? ' activo' : '');
+        dot.setAttribute('aria-label', `Slide ${i + 1}`);
+        dot.addEventListener('click', () => irA(i));
+        dots.appendChild(dot);
+      });
+
+      btnPrev.addEventListener('click', () => { irA(indiceActual - 1); reiniciarAuto(); });
+      btnNext.addEventListener('click', () => { irA(indiceActual + 1); reiniciarAuto(); });
+
+      iniciarAuto();
+      console.log('Auto iniciado, slides:', slides.length, 'intervalo:', intervalo); 
+    }
+
+    function iniciarAuto() {
+  if (slides.length <= 1) return;
+  clearInterval(intervalo);
+  intervalo = setInterval(() => irA(indiceActual + 1), INTERVALO_MS);
+}
+
+    function irA(idx) {
+      indiceActual = (idx + slides.length) % slides.length;
+      document.getElementById('carruselTrack').style.transform =
+        `translateX(-${indiceActual * 100}%)`;
+
+      document.querySelectorAll('.carrusel-dot').forEach((d, i) => {
+        d.classList.toggle('activo', i === indiceActual);
+      });
+    }
+
+    function iniciarAuto() {
+      if (slides.length <= 1) return;
+      intervalo = setInterval(() => irA(indiceActual + 1), INTERVALO_MS);
+    }
+
+    function reiniciarAuto() {
+      clearInterval(intervalo);
+      iniciarAuto();
+    }
+
+    // Pause on hover
+    document.getElementById('hero').addEventListener('mouseenter', () => clearInterval(intervalo));
+    document.getElementById('hero').addEventListener('mouseleave', () => {
+      if (slides.length > 1) iniciarAuto();
+    });
+
+    // ==================== CATEGORÍAS ====================
+    async function cargarCategorias() {
+      try {
+        const r = await fetch(`${API}/api/categorias`);
+        const d = await r.json();
+        const pills = document.getElementById('pills');
+
+        (d.categorias || []).forEach(cat => {
+          const btn = document.createElement('button');
+          btn.className = 'pill';
+          btn.dataset.cat = cat.id;
+          btn.textContent = cat.nombre;
+          pills.appendChild(btn);
+        });
+
+        pills.addEventListener('click', e => {
+          const btn = e.target.closest('.pill');
+          if (!btn) return;
+          pills.querySelectorAll('.pill').forEach(b => b.classList.remove('activo'));
+          btn.classList.add('activo');
+          catActual = btn.dataset.cat;
+          cargarProductos();
+        });
+      } catch {}
+    }
+
+    // ==================== PRODUCTOS ====================
+    async function cargarProductos() {
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '<div class="cargando"><div class="spinner-dark spinner-lg"></div><p>Cargando productos...</p></div>';
+
+      try {
+        const url = catActual
+          ? `${API}/api/productos?categoriaId=${catActual}`
+          : `${API}/api/productos`;
+        const r = await fetch(url);
+        const d = await r.json();
+        renderProductos(d.productos || []);
+      } catch {
+        grid.innerHTML = '<div class="cargando"><p>Error al cargar productos.</p></div>';
+      }
+    }
+
+    function renderProductos(productos) {
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+
+      if (!productos.length) {
+        grid.innerHTML = `
+          <div class="cargando" style="grid-column:1/-1">
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <p>Próximamente nuevos productos</p>
+              <small>Estamos preparando nuestro catálogo</small>
+            </div>
+          </div>`;
+        return;
+      }
+
+      productos.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card reveal';
+
+        const imgHTML = p.fotos?.length
+          ? `<div class="card-imagen-wrap"><img src="${p.fotos[0].url}" alt="${p.nombre}" class="card-imagen" loading="lazy" onerror="this.parentElement.outerHTML='<div class=\\'card-imagen-vacia\\'><svg viewBox=\\'0 0 24 24\\' width=\\'24\\' height=\\'24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.5\\'><rect x=\\'3\\' y=\\'3\\' width=\\'18\\' height=\\'18\\' rx=\\'2\\' ry=\\'2\\'/><circle cx=\\'8.5\\' cy=\\'8.5\\' r=\\'1.5\\'/><polyline points=\\'21 15 16 10 5 21\\'/></svg>Sin imagen</div>'"></div>`
+          : `<div class="card-imagen-vacia"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Sin imagen</div>`;
+
+        const precioHTML = p.stock === 0
+          ? `<span class="card-agotado">Agotado</span>`
+          : `<span class="card-precio">Bs. ${parseFloat(p.precio).toFixed(2)}</span>`;
+
+        card.innerHTML = `
+          ${imgHTML}
+          <div class="card-cuerpo">
+            <p class="card-categoria">${p.categoria?.nombre || ''}</p>
+            <h3 class="card-nombre">${p.nombre}</h3>
+            ${precioHTML}
+          </div>`;
+
+        grid.appendChild(card);
+      });
+
+      // Trigger scroll reveal for dynamically loaded cards
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      );
+      grid.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // ==================== INIT ====================
+    cargarCarrusel();
+    cargarCategorias();
+    cargarProductos();
+  </script>
+</body>
+</html>

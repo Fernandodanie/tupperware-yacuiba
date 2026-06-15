@@ -1,0 +1,130 @@
+const {
+  crear,
+  agregarFotos,
+  listar,
+  listarAdmin,
+  obtener,
+  publicar
+} = require('./productos.service')
+
+/**
+ * POST /api/productos
+ * Crea un nuevo producto con fotos (requiere auth + ADMIN)
+ */
+async function crearProducto(req, res) {
+  try {
+    // Validar que se hayan cargado fotos
+    if (!req.files || req.files.length === 0) {
+      return res.status(400).json({
+        error: 'Se requiere al menos 1 foto'
+      })
+    }
+
+    // Crear el producto
+    const producto = await crear(req.body, req.usuario.id)
+
+    // Agregar fotos
+    const fotos = await agregarFotos(producto.id, req.files)
+
+    // Retornar producto con fotos
+    const productoConFotos = {
+      ...producto,
+      fotos
+    }
+
+    res.status(201).json({
+      mensaje: 'Producto creado exitosamente',
+      producto: productoConFotos
+    })
+  } catch (error) {
+    console.error('Error en controlador crearProducto:', error)
+
+    if (error.message) {
+      return res.status(400).json({ error: error.message })
+    }
+
+    res.status(500).json({ error: 'Error al crear producto' })
+  }
+}
+
+/**
+ * GET /api/productos
+ * Lista productos públicos activos (público)
+ * Acepta query param ?categoriaId=X
+ */
+async function listarProductos(req, res) {
+  try {
+    const { categoriaId } = req.query
+    const productos = await listar(categoriaId)
+    res.json({ productos })
+  } catch (error) {
+    console.error('Error en controlador listarProductos:', error)
+    res.status(500).json({ error: 'Error al listar productos' })
+  }
+}
+
+/**
+ * GET /api/productos/admin
+ * Lista TODOS los productos (requiere auth + ADMIN)
+ */
+async function listarProductosAdmin(req, res) {
+  try {
+    const productos = await listarAdmin()
+    res.json({ productos })
+  } catch (error) {
+    console.error('Error en controlador listarProductosAdmin:', error)
+    res.status(500).json({ error: 'Error al listar productos' })
+  }
+}
+
+/**
+ * GET /api/productos/:id
+ * Obtiene un producto específico (público)
+ */
+async function obtenerProducto(req, res) {
+  try {
+    const { id } = req.params
+    const producto = await obtener(id)
+    res.json({ producto })
+  } catch (error) {
+    console.error('Error en controlador obtenerProducto:', error)
+
+    if (error.message && error.message.includes('no encontrado')) {
+      return res.status(404).json({ error: error.message })
+    }
+
+    res.status(500).json({ error: 'Error al obtener producto' })
+  }
+}
+
+/**
+ * PATCH /api/productos/:id/publicar
+ * Publica un producto (requiere auth + ADMIN)
+ */
+async function publicarProducto(req, res) {
+  try {
+    const { id } = req.params
+    const producto = await publicar(id, req.usuario.id)
+
+    res.json({
+      mensaje: 'Producto publicado exitosamente',
+      producto
+    })
+  } catch (error) {
+    console.error('Error en controlador publicarProducto:', error)
+
+    if (error.message) {
+      return res.status(400).json({ error: error.message })
+    }
+
+    res.status(500).json({ error: 'Error al publicar producto' })
+  }
+}
+
+module.exports = {
+  crearProducto,
+  listarProductos,
+  listarProductosAdmin,
+  obtenerProducto,
+  publicarProducto
+}
