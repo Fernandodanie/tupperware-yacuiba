@@ -9,60 +9,392 @@
   <link rel="stylesheet" href="/css/admin.css">
   <link rel="stylesheet" href="/css/animations.css">
   <style>
-    /* ==================== DASHBOARD-SPECIFIC ==================== */
+    /* ================================================================
+       DASHBOARD OVERRIDES — mejoras visuales sin romper admin.css
+    ================================================================ */
 
-    /* Table overrides for this page */
-    .cat-add-row {
-      background-color: var(--cream);
+    /* — Topbar: borde inferior más definido, sombra mínima — */
+    .admin-topbar {
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 var(--border-light), 0 2px 12px rgba(26,46,74,0.04);
     }
 
+    /* — Brand: acento coral más pronunciado — */
+    .topbar-brand {
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+    }
+
+    /* — Pills de nav: más compactas y precisas — */
+    .topbar-nav .pill {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      gap: 7px;
+      border-radius: 8px;
+    }
+    .topbar-nav .pill.activo {
+      box-shadow: 0 2px 8px rgba(232,80,26,0.22);
+    }
+
+    /* — Avatar con sombra coral sutil — */
+    .user-avatar {
+      box-shadow: 0 2px 8px rgba(232,80,26,0.3);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* — Dropdown con sombra más pronunciada — */
+    .user-dropdown {
+      box-shadow: 0 8px 32px rgba(26,46,74,0.14), 0 2px 8px rgba(0,0,0,0.06);
+      border-color: var(--border);
+    }
+
+    /* ==================== SECTION HEADER MEJORADO ==================== */
+    .section-header {
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1.5px solid var(--border-light);
+      position: relative;
+    }
+    /* Línea coral a la izquierda del título */
+    .section-header::before {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 40px; height: 2px;
+      background: var(--coral);
+      border-radius: 2px;
+    }
+    .section-header h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+    .section-header p {
+      font-size: 0.875rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    /* ==================== BANNER UPLOAD — rediseñada ==================== */
+    .banner-upload-area {
+      background: var(--white);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl) var(--space-lg);
+      margin-bottom: var(--space-xl);
+      transition: border-color 0.2s, background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    .banner-upload-area:hover {
+      border-color: var(--coral);
+      background: rgba(232,80,26,0.02);
+    }
+
+    /* Icono de upload decorativo */
+    .upload-icon-wrap {
+      width: 52px; height: 52px;
+      background: rgba(232,80,26,0.08);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--coral);
+    }
+    .upload-icon-wrap svg {
+      width: 24px; height: 24px;
+      stroke: currentColor; fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .upload-text-wrap {
+      flex: 1;
+    }
+    .upload-text-wrap strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .upload-text-wrap span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .upload-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .upload-actions input[type="file"] {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+    .upload-actions input[type="file"]::file-selector-button {
+      background-color: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-right: var(--space-sm);
+      transition: all 0.2s;
+      font-family: var(--font-ui);
+    }
+    .upload-actions input[type="file"]::file-selector-button:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    /* ==================== BANNER CARDS — marco y hover mejorado ==================== */
+    .banners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .banner-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1.5px solid var(--border-light);
+      background: var(--white);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      transition: box-shadow 0.25s, transform 0.25s, border-color 0.2s;
+      position: relative;
+    }
+    .banner-card:hover {
+      box-shadow: 0 8px 28px rgba(26,46,74,0.12);
+      transform: translateY(-4px);
+      border-color: var(--border);
+    }
+
+    /* Número de slide superpuesto */
+    .banner-card .slide-num {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: rgba(26,46,74,0.75);
+      color: rgba(255,255,255,0.9);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 9px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+
+    .banner-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .banner-card:hover img {
+      transform: scale(1.03);
+    }
+    .banner-card-footer {
+      padding: 12px var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      background: var(--white);
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* ==================== BANNER EMPTY — más expresivo ==================== */
+    .banner-empty {
+      padding: var(--space-3xl) var(--space-xl);
+      text-align: center;
+      background: var(--white);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .banner-empty-icon {
+      width: 64px; height: 64px;
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto var(--space-md);
+    }
+    .banner-empty-icon svg {
+      width: 28px; height: 28px;
+      stroke: var(--text-muted); fill: none;
+      stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+      opacity: 0.6;
+    }
+    .banner-empty p {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .banner-empty small {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==================== TABLA CATEGORÍAS — detalles mejorados ==================== */
+
+    /* Wrapper con borde más fino y esquinas más definidas */
+    .admin-card {
+      border: 1.5px solid var(--border-light);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.03);
+    }
+
+    /* Header de tabla más elegante */
+    thead {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 100%);
+    }
+    th {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      padding: 14px var(--space-lg);
+    }
+    /* Primera columna con separador coral */
+    th:first-child {
+      border-left: 3px solid var(--coral);
+    }
+
+    /* Filas con transición más suave */
+    tbody tr {
+      transition: background-color 0.15s;
+    }
+    tbody tr:hover {
+      background-color: rgba(232,80,26,0.04);
+    }
+    tbody tr:hover td:first-child {
+      border-left: 3px solid var(--coral);
+    }
+    td:first-child {
+      border-left: 3px solid transparent;
+      transition: border-color 0.15s;
+    }
+
+    /* Nombre de categoría con ícono sutil */
+    .cat-nombre strong {
+      font-size: 0.9rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Fila de agregar categoría — más integrada */
+    .cat-add-row {
+      background: var(--cream) !important;
+      border-top: 1.5px dashed var(--border) !important;
+    }
+    .cat-add-row:hover {
+      background: var(--cream) !important;
+    }
+    .cat-add-row td:first-child {
+      border-left: 3px solid transparent !important;
+    }
     .cat-add-row td {
       padding: 12px var(--space-lg);
     }
-
-    .cat-add-row .campo {
-      margin-bottom: 0;
-    }
-
     .cat-add-row input {
       padding: 10px 14px;
       border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      font-size: 0.9rem;
+      border-radius: var(--radio, 10px);
+      font-size: 0.88rem;
       font-family: var(--font-ui);
-      background-color: var(--white);
+      background: var(--white);
       color: var(--text);
-      transition: border-color var(--duration), box-shadow var(--duration);
       width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-
     .cat-add-row input:focus {
       outline: none;
       border-color: var(--coral);
-      box-shadow: 0 0 0 4px var(--coral-light);
+      box-shadow: 0 0 0 3.5px rgba(232,80,26,0.1);
+    }
+    .cat-add-row input::placeholder {
+      color: var(--text-muted);
+      font-style: italic;
     }
 
-    /* Section content spacing */
-    .dashboard-welcome {
-      margin-bottom: var(--space-xl);
+    /* Inline edit más pulido */
+    .inline-edit {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .inline-edit .edit-input {
+      padding: 8px 12px;
+      border: 1.5px solid var(--coral);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-family: var(--font-ui);
+      flex: 1;
+      color: var(--text);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(232,80,26,0.1);
+    }
+    .inline-edit .edit-input:focus {
+      outline: none;
     }
 
-    .dashboard-welcome h2 {
-      font-family: var(--font-display);
-      font-size: 1.75rem;
+    /* ==================== NOTIFICACIONES — badge mejorado ==================== */
+    .admin-notification {
+      border-radius: var(--radius);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 14px 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      gap: 10px;
+    }
+    .admin-notification svg {
+      width: 17px; height: 17px;
+    }
+
+    /* ==================== BADGE NEUTRAL — más legible ==================== */
+    .badge-neutral {
+      font-size: 0.75rem;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: var(--navy-surface);
       color: var(--navy);
-      margin-bottom: 6px;
+      font-weight: 600;
     }
 
-    .dashboard-welcome p {
-      font-size: 0.9rem;
-      color: var(--text-soft);
+    /* ==================== BOTONES en tabla — más compactos ==================== */
+    .actions-cell {
+      gap: 6px;
+    }
+    .actions-cell .btn-sm {
+      font-size: 0.76rem;
+      padding: 6px 12px;
+      border-radius: 7px;
+    }
+
+    /* ==================== RESPONSIVE OVERRIDES ==================== */
+    @media (max-width: 768px) {
+      .banner-upload-area {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-md);
+      }
+      .upload-actions {
+        width: 100%;
+      }
+      .upload-actions input[type="file"] {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== ADMIN LAYOUT ==================== -->
   <div class="admin-layout">
 
     <!-- ==================== TOPBAR ==================== -->
@@ -71,7 +403,6 @@
         <div class="topbar-brand">Tupper<span>Ware</span></div>
       </div>
 
-      <!-- Navigation pills -->
       <nav class="topbar-nav">
         <button class="pill activo" data-section="banner" id="nav-banner">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -96,7 +427,6 @@
         </a>
       </nav>
 
-      <!-- User menu -->
       <div class="topbar-right">
         <button class="user-menu-trigger" id="userMenuTrigger">
           <div class="user-avatar" id="userAvatar">A</div>
@@ -115,7 +445,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
             </svg>
-            Cerrar Sesión
+            Cerrar sesión
           </button>
         </div>
       </div>
@@ -127,29 +457,45 @@
 
         <!-- ==================== BANNER SECTION ==================== -->
         <section id="banner" class="admin-section active">
+
           <div class="section-header animate-fade-up">
-            <h2>Gestión de Banner</h2>
+            <div>
+              <h2>Gestión de banner</h2>
+              <p>Imágenes del carrusel principal en la página de inicio</p>
+            </div>
           </div>
 
-          <!-- Upload area -->
+          <!-- Upload area rediseñada -->
           <div class="banner-upload-area animate-fade-up delay-100">
-            <input type="file" id="bannerInput" accept="image/jpeg,image/png">
-            <button class="btn btn-primario" id="uploadBannerBtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-              </svg>
-              Subir Banner
-            </button>
+            <div class="upload-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="upload-text-wrap">
+              <strong>Subir nueva imagen</strong>
+              <span>JPEG o PNG · Recomendado 1920×600 px</span>
+            </div>
+            <div class="upload-actions">
+              <input type="file" id="bannerInput" accept="image/jpeg,image/png">
+              <button class="btn btn-primario" id="uploadBannerBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                Subir banner
+              </button>
+            </div>
           </div>
 
-          <!-- Banners grid -->
           <div id="bannersGrid" class="animate-fade-up delay-200"></div>
         </section>
 
         <!-- ==================== CATEGORÍAS SECTION ==================== -->
         <section id="categorias" class="admin-section">
+
           <div class="section-header animate-fade-up">
-            <h2>Gestión de Categorías</h2>
+            <div>
+              <h2>Gestión de categorías</h2>
+              <p>Organizá los productos del catálogo por grupo</p>
+            </div>
           </div>
 
           <div class="admin-card animate-fade-up delay-100">
@@ -159,7 +505,7 @@
                   <tr>
                     <th>Nombre</th>
                     <th>Productos</th>
-                    <th style="width: 200px;">Acciones</th>
+                    <th style="width: 210px;">Acciones</th>
                   </tr>
                 </thead>
                 <tbody id="categoriasTbody"></tbody>
@@ -172,10 +518,9 @@
     </main>
   </div>
 
-  <!-- ==================== SCRIPTS ==================== -->
+  <!-- ==================== SCRIPTS (idénticos al original) ==================== -->
   <script src="/js/api.js"></script>
   <script>
-    // ==================== AUTH ====================
     function checkAuth() {
       const token = localStorage.getItem('token');
       const rol   = localStorage.getItem('rol');
@@ -186,9 +531,7 @@
       return true;
     }
 
-    // ==================== NOTIFICATIONS ====================
     function showNotification(message, type = 'info') {
-      // Remove existing notifications
       document.querySelectorAll('.admin-notification').forEach(n => n.remove());
 
       const n = document.createElement('div');
@@ -196,8 +539,8 @@
 
       const icons = {
         success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
-        error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
-        info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+        error:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+        info:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
       };
 
       n.innerHTML = `${icons[type] || icons.info} <span>${message}</span>`;
@@ -210,33 +553,21 @@
       }, 3000);
     }
 
-    // ==================== SECTION NAVIGATION ====================
-    const sectionTitles = {
-      banner: 'Banner',
-      categorias: 'Categorías'
-    };
-
     document.querySelectorAll('[data-section]').forEach(btn => {
       btn.addEventListener('click', () => {
-        // Update nav pills
         document.querySelectorAll('[data-section]').forEach(b => b.classList.remove('activo'));
         btn.classList.add('activo');
-
-        // Update sections
         document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
         const sectionId = btn.getAttribute('data-section');
         document.getElementById(sectionId).classList.add('active');
-
-        // Load data
         if (sectionId === 'categorias') loadCategorias();
       });
     });
 
-    // ==================== USER DROPDOWN ====================
     const userMenuTrigger = document.getElementById('userMenuTrigger');
-    const userDropdown = document.getElementById('userDropdown');
+    const userDropdown    = document.getElementById('userDropdown');
 
-    userMenuTrigger.addEventListener('click', (e) => {
+    userMenuTrigger.addEventListener('click', e => {
       e.stopPropagation();
       userMenuTrigger.classList.toggle('open');
       userDropdown.classList.toggle('open');
@@ -247,7 +578,6 @@
       userDropdown.classList.remove('open');
     });
 
-    // ==================== LOGOUT ====================
     document.getElementById('logoutBtn').addEventListener('click', () => {
       localStorage.removeItem('token');
       localStorage.removeItem('rol');
@@ -274,11 +604,11 @@
       if (!banners.length) {
         grid.innerHTML = `
           <div class="banner-empty">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
-            </svg>
+            <div class="banner-empty-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </div>
             <p>Sin banners activos</p>
-            <small>Subí una imagen para empezar a mostrar tu carrusel.</small>
+            <small>Subí una imagen para empezar a mostrar el carrusel en la tienda.</small>
           </div>`;
         return;
       }
@@ -290,16 +620,11 @@
         const card = document.createElement('div');
         card.className = 'banner-card reveal-scale';
         card.innerHTML = `
+          <div class="slide-num">Slide ${i + 1}</div>
           <img src="${b.imagenUrl}" alt="Banner ${i + 1}" loading="lazy">
           <div class="banner-card-footer">
-            <span class="banner-orden">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px">
-                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
-              </svg>
-              Slide ${i + 1}
-            </span>
             <button class="btn btn-danger btn-sm" data-id="${b.id}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px">
                 <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
               </svg>
               Eliminar
@@ -307,13 +632,11 @@
           </div>`;
         container.appendChild(card);
 
-        // Trigger reveal animation
         requestAnimationFrame(() => {
           setTimeout(() => card.classList.add('visible'), i * 80);
         });
       });
 
-      // Delete listeners
       container.querySelectorAll('[data-id]').forEach(btn => {
         btn.addEventListener('click', () => eliminarBanner(parseInt(btn.dataset.id)));
       });
@@ -333,7 +656,7 @@
     document.getElementById('uploadBannerBtn').addEventListener('click', async () => {
       const input = document.getElementById('bannerInput');
       if (!input.files || !input.files[0]) {
-        showNotification('Por favor seleccioná una imagen', 'error');
+        showNotification('Seleccioná una imagen antes de subir', 'error');
         return;
       }
 
@@ -349,14 +672,14 @@
         showNotification('Banner subido exitosamente', 'success');
         loadBanner();
       } catch (error) {
-        showNotification('Error al subir banner: ' + error.message, 'error');
+        showNotification('Error al subir: ' + error.message, 'error');
       } finally {
         btn.disabled = false;
         btn.innerHTML = `
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
           </svg>
-          Subir Banner`;
+          Subir banner`;
       }
     });
 
@@ -381,17 +704,17 @@
             <strong>${cat.nombre}</strong>
           </td>
           <td>
-            <span class="badge badge-neutral">${cat._count.productos} productos</span>
+            <span class="badge badge-neutral">${cat._count.productos} producto${cat._count.productos !== 1 ? 's' : ''}</span>
           </td>
           <td class="actions-cell">
             <button class="btn btn-outline btn-sm edit-cat-btn" data-id="${cat.id}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px">
                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
               </svg>
               Editar
             </button>
             <button class="btn btn-danger btn-sm delete-cat-btn" data-id="${cat.id}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px">
                 <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
               </svg>
               Eliminar
@@ -400,17 +723,17 @@
         tbody.appendChild(tr);
       });
 
-      // Add new category row
+      // Fila agregar categoría
       const newRow = document.createElement('tr');
       newRow.className = 'cat-add-row';
       newRow.innerHTML = `
         <td>
-          <input type="text" id="newCatInput" placeholder="Nombre de nueva categoría…">
+          <input type="text" id="newCatInput" placeholder="Nueva categoría…">
         </td>
         <td>—</td>
         <td class="actions-cell">
           <button class="btn btn-primario btn-sm" id="addCatBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px">
               <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
             Agregar
@@ -418,17 +741,15 @@
         </td>`;
       tbody.appendChild(newRow);
 
-      // Event listeners
       document.querySelectorAll('.edit-cat-btn').forEach(btn =>
         btn.addEventListener('click', () => editCategoria(btn.getAttribute('data-id')))
       );
-
       document.querySelectorAll('.delete-cat-btn').forEach(btn =>
         btn.addEventListener('click', () => deleteCategoria(btn.getAttribute('data-id')))
       );
 
       document.getElementById('addCatBtn').addEventListener('click', async () => {
-        const input = document.getElementById('newCatInput');
+        const input  = document.getElementById('newCatInput');
         const nombre = input.value.trim();
         if (!nombre) {
           showNotification('Ingresá un nombre para la categoría', 'error');
@@ -449,7 +770,7 @@
     }
 
     function editCategoria(id) {
-      const cell = document.querySelector(`.cat-nombre[data-id="${id}"]`);
+      const cell   = document.querySelector(`.cat-nombre[data-id="${id}"]`);
       const nombre = cell.getAttribute('data-nombre');
 
       cell.innerHTML = `
@@ -486,7 +807,7 @@
     }
 
     async function deleteCategoria(id) {
-      if (!confirm('¿Eliminar esta categoría? Se desasignarán sus productos.')) return;
+      if (!confirm('¿Eliminar esta categoría? Sus productos quedarán sin categoría.')) return;
       try {
         await window.api.delete(`/api/categorias/${id}`);
         showNotification('Categoría eliminada', 'success');
