@@ -87,6 +87,30 @@
       max-height: 860px;
     }
 
+    .carrusel-track {
+      position: relative;
+      height: 100%;
+    }
+
+    .carrusel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+
+    .carrusel-slide.activo {
+      opacity: 1;
+      pointer-events: all;
+      z-index: 1;
+    }
+
+    .carrusel-slide.saliendo {
+      opacity: 0;
+      z-index: 0;
+    }
+
     /* Overlay sofisticado multicapa */
     .carrusel-slide .hero-overlay {
       background:
@@ -166,6 +190,24 @@
       line-height: 1.75;
     }
 
+    /* Animación de texto del hero entre slides */
+    .hero-titulo,
+    .hero-subtitulo {
+      transition:
+        opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .px-hero-text-saliendo {
+      opacity: 0 !important;
+      transform: translateY(-12px) !important;
+    }
+
+    .px-hero-text-entrando {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
     /* Default slide con patrón SVG */
     .slide-default {
       width: 100%;
@@ -235,6 +277,31 @@
       background: #fff;
       width: 32px;
       border-radius: 4px;
+    }
+
+    /* ---------- PROGRESS BAR ---------- */
+    .px-progress-bar-wrap {
+      position: relative;
+      width: 100%;
+      height: 3px;
+      background: rgba(26, 46, 74, 0.08);
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .px-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--coral) 0%, #F5A87E 100%);
+      border-radius: 0 2px 2px 0;
+      transition: width linear;
+      transform-origin: left center;
+      will-change: width;
+    }
+
+    .px-progress-bar.px-progress-reset {
+      transition: none;
+      width: 0%;
     }
 
     /* ---------- SKELETON LOADERS ---------- */
@@ -890,10 +957,10 @@
 
     <div class="hero-content">
       <p class="hero-eyebrow">Distribuidora oficial — Yacuiba, Bolivia</p>
-      <h1 class="hero-titulo">
+      <h1 class="hero-titulo" id="heroTitulo">
         Tu hogar merece<br><em>lo mejor</em>
       </h1>
-      <p class="hero-subtitulo">
+      <p class="hero-subtitulo" id="heroSubtitulo">
         Productos Tupperware originales.<br>
         Calidad que dura, diseño que inspira.
       </p>
@@ -909,6 +976,10 @@
     <div class="carrusel-dots" id="carruselDots"></div>
 
   </section>
+
+  <div class="px-progress-bar-wrap" id="progressBarWrap">
+    <div class="px-progress-bar" id="progressBar"></div>
+  </div>
 
   <!-- ==================== FRANJA DE CONFIANZA ==================== -->
   <div class="confianza reveal">
@@ -1149,7 +1220,7 @@
 
       slides.forEach((b, i) => {
         const slide = document.createElement('div');
-        slide.className = 'carrusel-slide';
+        slide.className = 'carrusel-slide' + (i === 0 ? ' activo' : '');
         slide.innerHTML = `
           <img src="${b.imagenUrl}" alt="Banner ${i + 1}" loading="${i === 0 ? 'eager' : 'lazy'}">
           <div class="hero-overlay"></div>`;
@@ -1169,31 +1240,124 @@
       console.log('Auto iniciado, slides:', slides.length, 'intervalo:', intervalo);
     }
 
+    let progressTimeout  = null;
+    let progressInterval = null;
+
+    function iniciarProgreso() {
+      const bar = document.getElementById('progressBar');
+      if (!bar) return;
+
+      // Reset instantáneo sin transición
+      bar.classList.add('px-progress-reset');
+      bar.style.width = '0%';
+
+      // Forzar reflow
+      bar.getBoundingClientRect();
+      bar.classList.remove('px-progress-reset');
+
+      // Animar hasta 100% en exactamente INTERVALO_MS ms
+      bar.style.transition = `width ${INTERVALO_MS}ms linear`;
+      requestAnimationFrame(() => {
+        bar.style.width = '100%';
+      });
+    }
+
+    function detenerProgreso() {
+      const bar = document.getElementById('progressBar');
+      if (!bar) return;
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+    }
+
     function iniciarAuto() {
       if (slides.length <= 1) return;
       clearInterval(intervalo);
       intervalo = setInterval(() => irA(indiceActual + 1), INTERVALO_MS);
+      iniciarProgreso();
+    }
+
+    function animarTextoHero(banner) {
+      const titulo    = document.getElementById('heroTitulo');
+      const subtitulo = document.getElementById('heroSubtitulo');
+
+      if (!titulo || !subtitulo) return;
+
+      // Texto por defecto si el banner no trae campos
+      const textoTitulo    = banner?.titulo    || 'Tu hogar merece <br><em>lo mejor</em>';
+      const textoSubtitulo = banner?.subtitulo || 'Productos Tupperware originales.<br>Calidad que dura, diseño que inspira.';
+
+      // Fase 1: salida
+      titulo.classList.add('px-hero-text-saliendo');
+      subtitulo.classList.add('px-hero-text-saliendo');
+
+      setTimeout(() => {
+        // Fase 2: cambiar contenido
+        titulo.innerHTML    = textoTitulo;
+        subtitulo.innerHTML = textoSubtitulo;
+
+        titulo.classList.remove('px-hero-text-saliendo');
+        subtitulo.classList.remove('px-hero-text-saliendo');
+        titulo.classList.add('px-hero-text-entrando');
+        subtitulo.classList.add('px-hero-text-entrando');
+
+        // Forzar reflow para que la transición arranque
+        titulo.getBoundingClientRect();
+
+        // Fase 3: entrada
+        requestAnimationFrame(() => {
+          titulo.classList.remove('px-hero-text-entrando');
+          subtitulo.classList.remove('px-hero-text-entrando');
+        });
+      }, 420);
     }
 
     function irA(idx) {
-      indiceActual = (idx + slides.length) % slides.length;
-      document.getElementById('carruselTrack').style.transform =
-        `translateX(-${indiceActual * 100}%)`;
+      iniciarProgreso();
+      const slidesPrev = document.querySelectorAll('.carrusel-slide');
+      const dotsPrev   = document.querySelectorAll('.carrusel-dot');
 
-      document.querySelectorAll('.carrusel-dot').forEach((d, i) => {
+      // Marcar el slide actual como "saliendo"
+      if (slidesPrev[indiceActual]) {
+        slidesPrev[indiceActual].classList.remove('activo');
+        slidesPrev[indiceActual].classList.add('saliendo');
+        setTimeout(() => {
+          slidesPrev[indiceActual]?.classList.remove('saliendo');
+        }, 900);
+      }
+
+      indiceActual = (idx + slides.length) % slides.length;
+
+      // Activar el nuevo slide
+      if (slidesPrev[indiceActual]) {
+        slidesPrev[indiceActual].classList.add('activo');
+      }
+
+      // Actualizar dots
+      dotsPrev.forEach((d, i) => {
         d.classList.toggle('activo', i === indiceActual);
       });
+
+      if (slides[indiceActual]) {
+        animarTextoHero(slides[indiceActual]);
+      }
     }
 
     function reiniciarAuto() {
       clearInterval(intervalo);
+      detenerProgreso();
       iniciarAuto();
     }
 
     // Pause on hover
-    document.getElementById('hero').addEventListener('mouseenter', () => clearInterval(intervalo));
+    document.getElementById('hero').addEventListener('mouseenter', () => {
+      clearInterval(intervalo);
+      detenerProgreso();
+    });
     document.getElementById('hero').addEventListener('mouseleave', () => {
-      if (slides.length > 1) iniciarAuto();
+      if (slides.length > 1) {
+        iniciarAuto();
+        iniciarProgreso();
+      }
     });
 
     // ==================== CATEGORÍAS ====================
