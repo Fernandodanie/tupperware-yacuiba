@@ -738,7 +738,9 @@
         cargarProductos();
       } catch (error) {
         notificar('Error: ' + error.message, 'error');
+      } finally {
         btn.disabled = false;
+        btn.innerHTML = originalHtml;
       }
     });
 

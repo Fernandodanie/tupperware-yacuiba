@@ -1150,7 +1150,7 @@
   <script src="/js/animations.js"></script>
   <script src="/js/carrito.js"></script>
   <script>
-    const API = '';
+    const API = window.API || 'http://localhost:3000';
 
     // ==================== MOBILE NAV ====================
     (function initMobileNav() {
@@ -1397,6 +1397,11 @@
 
     async function cargarProductos() {
       const grid = document.getElementById('grid');
+      if (!grid) {
+        console.error('Grid elemento no encontrado');
+        return;
+      }
+
       const skeletons = Array.from({length: 8}, () => `
   <div class="px-skeleton-card">
     <div class="px-skeleton px-skeleton-img"></div>
@@ -1415,12 +1420,18 @@
         const url = catActual
           ? `${API}/api/productos?categoriaId=${catActual}`
           : `${API}/api/productos`;
+        console.log('Cargando productos desde:', url);
         const r = await fetch(url);
+        if (!r.ok) {
+          throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+        }
         const d = await r.json();
+        console.log('Productos cargados:', d);
         todosLosProductos = d.productos || [];
         filtrarYRenderizar();
-      } catch {
-        grid.innerHTML = '<div class="cargando"><p>Error al cargar productos.</p></div>';
+      } catch (err) {
+        console.error('Error al cargar productos:', err);
+        grid.innerHTML = '<div class="cargando"><p>Error al cargar productos: ' + err.message + '</p></div>';
       }
     }
 
@@ -1457,21 +1468,73 @@
         const card = document.createElement('div');
         card.className = 'card reveal';
 
-        const imgHTML = p.fotos?.length
-          ? `<div class="card-imagen-wrap"><img src="${p.fotos[0].url}" alt="${p.nombre}" class="card-imagen" loading="lazy" onerror="this.parentElement.outerHTML='<div class=\\'card-imagen-vacia\\'><svg viewBox=\\'0 0 24 24\\' width=\\'24\\' height=\\'24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.5\\'><rect x=\\'3\\' y=\\'3\\' width=\\'18\\' height=\\'18\\' rx=\\'2\\' ry=\\'2\\'/><circle cx=\\'8.5\\' cy=\\'8.5\\' r=\\'1.5\\'/><polyline points=\\'21 15 16 10 5 21\\'/></svg>Sin imagen</div>'"><button class="px-card-wa-btn" onclick="event.preventDefault();event.stopPropagation();agregarAlCarrito({productoId:${p.id},nombre:'${p.nombre.replace(/'/g, "\\'")}',precio:${p.precio},foto:'${p.fotos?.[0]?.url || ''}'})" aria-label="Agregar al carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Agregar</button></div>`
-          : `<div class="card-imagen-vacia"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Sin imagen</div>`;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'card-imagen-wrap';
 
-        const precioHTML = p.stock === 0
-          ? `<span class="card-agotado">Agotado</span>`
-          : `<span class="card-precio">Bs. ${parseFloat(p.precio).toFixed(2)}</span>`;
+        if (p.fotos?.length) {
+          const img = document.createElement('img');
+          img.src = p.fotos[0].url;
+          img.alt = p.nombre;
+          img.className = 'card-imagen';
+          img.loading = 'lazy';
+          img.onerror = function() {
+            wrapper.innerHTML = '<div class="card-imagen-vacia"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Sin imagen</div>';
+          };
+          wrapper.appendChild(img);
+        } else {
+          wrapper.innerHTML = '<div class="card-imagen-vacia"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Sin imagen</div>';
+        }
 
-        card.innerHTML = `
-          ${imgHTML}
-          <div class="card-cuerpo">
-            <p class="card-categoria">${p.categoria?.nombre || ''}</p>
-            <h3 class="card-nombre"><a href="/producto.html?id=${p.id}" style="color: inherit; text-decoration: none; transition: color 0.2s var(--ease-out); cursor: pointer;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='inherit'">${p.nombre}</a></h3>
-            ${precioHTML}
-          </div>`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-card-wa-btn';
+        btn.setAttribute('aria-label', 'Agregar al carrito');
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Agregar';
+        btn.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          agregarAlCarrito({
+            productoId: p.id,
+            nombre: p.nombre,
+            precio: p.precio,
+            foto: p.fotos?.[0]?.url || ''
+          });
+        };
+        wrapper.appendChild(btn);
+        card.appendChild(wrapper);
+
+        const cuerpo = document.createElement('div');
+        cuerpo.className = 'card-cuerpo';
+        
+        const categoria = document.createElement('p');
+        categoria.className = 'card-categoria';
+        categoria.textContent = p.categoria?.nombre || '';
+        cuerpo.appendChild(categoria);
+
+        const nombre = document.createElement('h3');
+        nombre.className = 'card-nombre';
+        const link = document.createElement('a');
+        link.href = `/producto.html?id=${p.id}`;
+        link.style.color = 'inherit';
+        link.style.textDecoration = 'none';
+        link.style.transition = 'color 0.2s var(--ease-out)';
+        link.style.cursor = 'pointer';
+        link.textContent = p.nombre;
+        link.onmouseover = () => link.style.color = 'var(--coral)';
+        link.onmouseout = () => link.style.color = 'inherit';
+        nombre.appendChild(link);
+        cuerpo.appendChild(nombre);
+
+        const precio = document.createElement('span');
+        if (p.stock === 0) {
+          precio.className = 'card-agotado';
+          precio.textContent = 'Agotado';
+        } else {
+          precio.className = 'card-precio';
+          precio.textContent = `Bs. ${parseFloat(p.precio).toFixed(2)}`;
+        }
+        cuerpo.appendChild(precio);
+        card.appendChild(cuerpo);
 
         grid.appendChild(card);
       });

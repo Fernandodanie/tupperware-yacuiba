@@ -394,4 +394,8 @@ window.cerrarCheckout = cerrarCheckout;
 window.confirmarPedido = confirmarPedido;
 window.cerrarConfirmacion = cerrarConfirmacion;
 
-document.addEventListener('DOMContentLoaded', initCarrito);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCarrito);
+} else {
+  initCarrito();
+}
