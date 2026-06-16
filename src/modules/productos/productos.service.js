@@ -115,12 +115,15 @@ async function listar(categoriaId) {
 }
 
 /**
- * Lista TODOS los productos para admin
+ * Lista TODOS los productos para admin (excluye eliminados)
  * @returns {Promise<Array>} Array de todos los productos
  */
 async function listarAdmin() {
   try {
     const productos = await prisma.producto.findMany({
+      where: {
+        estado: { not: 'ELIMINADO' }
+      },
       include: {
         categoria: { select: { id: true, nombre: true } },
         fotos: { orderBy: { orden: 'asc' } }
@@ -207,11 +210,112 @@ async function publicar(id, adminId) {
   }
 }
 
+/**
+ * Edita un producto existente
+ * @param {number|string} id ID del producto
+ * @param {Object} data Campos a actualizar
+ * @param {number} adminId ID del admin que edita
+ */
+async function editar(id, data, adminId) {
+  try {
+    const idNum = parseInt(id)
+    const producto = await prisma.producto.findUnique({ where: { id: idNum } })
+    if (!producto) throw new Error('Producto no encontrado')
+
+    const { nombre, descripcion, precio, stock, categoriaId, publicar } = data
+    const updateData = {}
+    if (nombre !== undefined) updateData.nombre = nombre
+    if (descripcion !== undefined) updateData.descripcion = descripcion
+    if (precio !== undefined) updateData.precio = parseFloat(precio)
+    if (categoriaId !== undefined) updateData.categoriaId = parseInt(categoriaId)
+    if (publicar !== undefined) {
+      const publicarBool = publicar === 'true' || publicar === true
+      updateData.estado = publicarBool ? 'ACTIVO' : 'BORRADOR'
+    }
+    if (stock !== undefined) {
+      const stockNum = parseInt(stock)
+      updateData.stock = stockNum
+      if (stockNum === 0 && updateData.estado !== 'BORRADOR') {
+        updateData.estado = 'AGOTADO'
+      } else if (stockNum > 0 && producto.estado === 'AGOTADO') {
+        updateData.estado = 'ACTIVO'
+      }
+    }
+
+    return await prisma.producto.update({
+      where: { id: idNum },
+      data: updateData,
+      include: {
+        categoria: { select: { id: true, nombre: true } },
+        fotos: { orderBy: { orden: 'asc' } }
+      }
+    })
+  } catch (error) {
+    console.error('Error al editar producto:', error)
+    throw error
+  }
+}
+
+/**
+ * Elimina un producto (soft delete: cambia estado a ELIMINADO)
+ * @param {number|string} id ID del producto
+ */
+async function eliminar(id) {
+  try {
+    const idNum = parseInt(id)
+    const producto = await prisma.producto.findUnique({ where: { id: idNum } })
+    if (!producto) throw new Error('Producto no encontrado')
+
+    return await prisma.producto.update({
+      where: { id: idNum },
+      data: { estado: 'ELIMINADO' }
+    })
+  } catch (error) {
+    console.error('Error al eliminar producto:', error)
+    throw error
+  }
+}
+
+/**
+ * Actualiza solo el stock de un producto
+ * @param {number|string} id ID del producto
+ * @param {number} cantidad Nuevo stock
+ */
+async function actualizarStock(id, cantidad) {
+  try {
+    const idNum = parseInt(id)
+    const producto = await prisma.producto.findUnique({ where: { id: idNum } })
+    if (!producto) throw new Error('Producto no encontrado')
+
+    const stockNum = parseInt(cantidad)
+    if (isNaN(stockNum) || stockNum < 0) throw new Error('Stock inválido')
+
+    let estado = producto.estado
+    if (stockNum === 0 && estado === 'ACTIVO') estado = 'AGOTADO'
+    if (stockNum > 0 && estado === 'AGOTADO') estado = 'ACTIVO'
+
+    return await prisma.producto.update({
+      where: { id: idNum },
+      data: { stock: stockNum, estado },
+      include: {
+        categoria: { select: { id: true, nombre: true } },
+        fotos: { orderBy: { orden: 'asc' } }
+      }
+    })
+  } catch (error) {
+    console.error('Error al actualizar stock:', error)
+    throw error
+  }
+}
+
 module.exports = {
   crear,
   agregarFotos,
   listar,
   listarAdmin,
   obtener,
-  publicar
+  publicar,
+  editar,
+  eliminar,
+  actualizarStock
 }

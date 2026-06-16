@@ -7,7 +7,10 @@ const {
   listarProductos,
   listarProductosAdmin,
   obtenerProducto,
-  publicarProducto
+  publicarProducto,
+  editarProducto,
+  eliminarProducto,
+  actualizarStockProducto
 } = require('./productos.controller')
 
 const router = express.Router()
@@ -60,5 +63,14 @@ router.patch(
   requireRole('ADMIN'),
   publicarProducto
 )
+
+// PUT /api/productos/:id - Editar producto (requiere auth + admin)
+router.put('/:id', verifyToken, requireRole('ADMIN'), editarProducto)
+
+// DELETE /api/productos/:id - Eliminar producto soft delete (requiere auth + admin)
+router.delete('/:id', verifyToken, requireRole('ADMIN'), eliminarProducto)
+
+// PATCH /api/productos/:id/stock - Actualizar stock (requiere auth + admin)
+router.patch('/:id/stock', verifyToken, requireRole('ADMIN'), actualizarStockProducto)
 
 module.exports = router

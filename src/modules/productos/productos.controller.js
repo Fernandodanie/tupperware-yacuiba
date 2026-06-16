@@ -4,7 +4,10 @@ const {
   listar,
   listarAdmin,
   obtener,
-  publicar
+  publicar,
+  editar,
+  eliminar,
+  actualizarStock
 } = require('./productos.service')
 
 /**
@@ -121,10 +124,62 @@ async function publicarProducto(req, res) {
   }
 }
 
+/**
+ * PUT /api/productos/:id
+ * Edita un producto existente (requiere auth + ADMIN)
+ */
+async function editarProducto(req, res) {
+  try {
+    const { id } = req.params
+    const producto = await editar(id, req.body, req.usuario.id)
+    res.json({ mensaje: 'Producto actualizado', producto })
+  } catch (error) {
+    console.error('Error en editarProducto:', error)
+    if (error.message) return res.status(400).json({ error: error.message })
+    res.status(500).json({ error: 'Error al editar producto' })
+  }
+}
+
+/**
+ * DELETE /api/productos/:id
+ * Elimina un producto (soft delete - requiere auth + ADMIN)
+ */
+async function eliminarProducto(req, res) {
+  try {
+    const { id } = req.params
+    await eliminar(id)
+    res.json({ mensaje: 'Producto eliminado correctamente' })
+  } catch (error) {
+    console.error('Error en eliminarProducto:', error)
+    if (error.message) return res.status(400).json({ error: error.message })
+    res.status(500).json({ error: 'Error al eliminar producto' })
+  }
+}
+
+/**
+ * PATCH /api/productos/:id/stock
+ * Actualiza el stock de un producto (requiere auth + ADMIN)
+ */
+async function actualizarStockProducto(req, res) {
+  try {
+    const { id } = req.params
+    const { stock } = req.body
+    const producto = await actualizarStock(id, stock)
+    res.json({ mensaje: 'Stock actualizado', producto })
+  } catch (error) {
+    console.error('Error en actualizarStockProducto:', error)
+    if (error.message) return res.status(400).json({ error: error.message })
+    res.status(500).json({ error: 'Error al actualizar stock' })
+  }
+}
+
 module.exports = {
   crearProducto,
   listarProductos,
   listarProductosAdmin,
   obtenerProducto,
-  publicarProducto
+  publicarProducto,
+  editarProducto,
+  eliminarProducto,
+  actualizarStockProducto
 }

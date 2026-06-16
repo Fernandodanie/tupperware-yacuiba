@@ -51,6 +51,7 @@ model Producto {
   creadoEn      DateTime       @default(now())
   actualizadoEn DateTime       @updatedAt
   fotos         FotoProducto[]
+  pedidoItems   ItemPedido[]
 }
 
 model FotoProducto {
@@ -59,4 +60,27 @@ model FotoProducto {
   producto   Producto @relation(fields: [productoId], references: [id])
   url        String
   orden      Int      @default(0)
+}
+
+model Pedido {
+  id            Int           @id @default(autoincrement())
+  nombreCliente String
+  telefono      String
+  direccion     String        @default("")
+  total         Float
+  estado        String        @default("NUEVO")
+  creadoEn      DateTime      @default(now())
+  actualizadoEn DateTime      @updatedAt
+  items         ItemPedido[]
+}
+
+model ItemPedido {
+  id             Int      @id @default(autoincrement())
+  pedidoId       Int
+  pedido         Pedido   @relation(fields: [pedidoId], references: [id])
+  productoId     Int
+  producto       Producto @relation(fields: [productoId], references: [id])
+  cantidad       Int
+  precioUnitario Float
+  subtotal       Float
 }
