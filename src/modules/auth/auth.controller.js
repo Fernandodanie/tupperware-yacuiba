@@ -7,7 +7,7 @@ async function register(req, res) {
 		if (!result) return res.status(500).json({ error: 'Error al crear usuario' })
 		return res.json(result)
 	} catch (err) {
-		if (err.code === 'P2002') {
+		if (err.code === 'P2002' || err.code === 'TEL_DUP') {
 			return res.status(400).json({ error: 'Teléfono ya registrado' })
 		}
 		console.error(err)
@@ -27,4 +27,8 @@ async function login(req, res) {
 	}
 }
 
-module.exports = { register, login }
+function logout(req, res) {
+	return res.json({ mensaje: 'Sesión cerrada' })
+}
+
+module.exports = { register, login, logout }

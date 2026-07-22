@@ -24,4 +24,37 @@ const api = {
   delete: (url) => apiFetch(url, { method: 'DELETE' })
 }
 
+// Auth helpers (client-side register/login/logout)
+api.auth = {
+  async registro({ nombre, telefono, password }) {
+    const res = await api.post('/api/auth/registro', { nombre, telefono, password })
+    // store token and basic user info
+    if (res && res.token && res.usuario) {
+      localStorage.setItem('token', res.token)
+      localStorage.setItem('rol', res.usuario.rol)
+      localStorage.setItem('nombre', res.usuario.nombre)
+    }
+    return res
+  },
+  async login({ telefono, password }) {
+    const res = await api.post('/api/auth/login', { telefono, password })
+    if (res && res.token && res.usuario) {
+      localStorage.setItem('token', res.token)
+      localStorage.setItem('rol', res.usuario.rol)
+      localStorage.setItem('nombre', res.usuario.nombre)
+    }
+    return res
+  },
+  async logout() {
+    try {
+      await api.post('/api/auth/logout', {})
+    } catch (e) {
+      // ignore server errors on logout
+    }
+    localStorage.removeItem('token')
+    localStorage.removeItem('rol')
+    localStorage.removeItem('nombre')
+  }
+}
+
 window.api = api

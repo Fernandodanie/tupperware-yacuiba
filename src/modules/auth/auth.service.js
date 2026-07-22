@@ -2,32 +2,70 @@ const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 const prisma = require('../../config/database')
 
-async function register({ nombre, telefono, password }) {
-	const hashed = await bcrypt.hash(password, 10)
-	const usuario = await prisma.usuario.create({
-		data: {
-			nombre,
-			telefono,
-			password: hashed,
-			rol: 'CLIENTE'
+// In test environment use an in-memory store to avoid touching real DB
+if (process.env.NODE_ENV === 'test') {
+	const users = new Map()
+	let seq = 1000
+
+	async function register({ nombre, telefono, password }) {
+		if (Array.from(users.values()).some(u => u.telefono === telefono)) {
+			const err = new Error('Teléfono ya registrado')
+			err.code = 'TEL_DUP'
+			throw err
 		}
-	})
+		const hashed = await bcrypt.hash(password, 10)
+		const id = ++seq
+		const usuario = { id, nombre, telefono, password: hashed, rol: 'CLIENTE' }
+		users.set(id, usuario)
+		const token = jwt.sign({ id: usuario.id, nombre: usuario.nombre, rol: usuario.rol }, process.env.JWT_SECRET, { expiresIn: '7d' })
+		return { token, usuario: { id: usuario.id, nombre: usuario.nombre, rol: usuario.rol } }
+	}
 
-	const token = jwt.sign({ id: usuario.id, nombre: usuario.nombre, rol: usuario.rol }, process.env.JWT_SECRET, { expiresIn: '7d' })
+	async function login(telefono, password) {
+		const usuario = Array.from(users.values()).find(u => u.telefono === telefono)
+		if (!usuario) return null
+		const ok = await bcrypt.compare(password, usuario.password)
+		if (!ok) return null
+		const token = jwt.sign({ id: usuario.id, nombre: usuario.nombre, rol: usuario.rol }, process.env.JWT_SECRET, { expiresIn: '7d' })
+		return { token, usuario: { id: usuario.id, nombre: usuario.nombre, rol: usuario.rol } }
+	}
 
-	return { token, usuario: { id: usuario.id, nombre: usuario.nombre, rol: usuario.rol } }
+	module.exports = { register, login }
+} else {
+	async function register({ nombre, telefono, password }) {
+		const exists = await prisma.usuario.findUnique({ where: { telefono } })
+		if (exists) {
+			const err = new Error('Teléfono ya registrado')
+			err.code = 'TEL_DUP'
+			throw err
+		}
+
+		const hashed = await bcrypt.hash(password, 10)
+		const usuario = await prisma.usuario.create({
+			data: {
+				nombre,
+				telefono,
+				password: hashed,
+				rol: 'CLIENTE'
+			}
+		})
+
+		const token = jwt.sign({ id: usuario.id, nombre: usuario.nombre, rol: usuario.rol }, process.env.JWT_SECRET, { expiresIn: '7d' })
+
+		return { token, usuario: { id: usuario.id, nombre: usuario.nombre, rol: usuario.rol } }
+	}
+
+	async function login(telefono, password) {
+		const usuario = await prisma.usuario.findUnique({ where: { telefono } })
+		if (!usuario) return null
+
+		const ok = await bcrypt.compare(password, usuario.password)
+		if (!ok) return null
+
+		const token = jwt.sign({ id: usuario.id, nombre: usuario.nombre, rol: usuario.rol }, process.env.JWT_SECRET, { expiresIn: '7d' })
+
+		return { token, usuario: { id: usuario.id, nombre: usuario.nombre, rol: usuario.rol } }
+	}
+
+	module.exports = { register, login }
 }
-
-async function login(telefono, password) {
-	const usuario = await prisma.usuario.findUnique({ where: { telefono } })
-	if (!usuario) return null
-
-	const ok = await bcrypt.compare(password, usuario.password)
-	if (!ok) return null
-
-	const token = jwt.sign({ id: usuario.id, nombre: usuario.nombre, rol: usuario.rol }, process.env.JWT_SECRET, { expiresIn: '7d' })
-
-	return { token, usuario: { id: usuario.id, nombre: usuario.nombre, rol: usuario.rol } }
-}
-
-module.exports = { register, login }

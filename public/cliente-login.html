@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Iniciar sesión - Clientes</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+  <main class="container" style="max-width:420px;padding:32px;margin:48px auto;">
+    <h1>Iniciar sesión</h1>
+    <form id="loginForm" novalidate>
+      <div class="campo" id="grupo-telefono">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" inputmode="numeric" pattern="\d*" />
+        <div class="error-msg" id="err-telefono"></div>
+      </div>
+
+      <div class="campo" id="grupo-contrasena">
+        <label for="contrasena">Contraseña</label>
+        <input id="contrasena" name="contrasena" type="password" />
+        <div class="error-msg" id="err-contrasena"></div>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center;margin-top:16px;">
+        <button class="btn btn-primario" id="loginBtn">Iniciar sesión</button>
+        <a href="/registro.html" class="link">Crear cuenta</a>
+      </div>
+
+      <div id="alerta" class="alerta" style="margin-top:16px;"></div>
+    </form>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script>
+    const API = window.API || 'http://localhost:3000'
+    const form = document.getElementById('loginForm')
+    const alertaEl = document.getElementById('alerta')
+    const loginBtn = document.getElementById('loginBtn')
+
+    function limpiarErrores() {
+      document.querySelectorAll('.campo').forEach(g => g.classList.remove('error'))
+      document.querySelectorAll('.error-msg').forEach(e => e.textContent = '')
+      alertaEl.className = 'alerta'
+      alertaEl.innerHTML = ''
+    }
+
+    function mostrarAlerta(msg, tipo = 'error') {
+      alertaEl.textContent = msg
+      alertaEl.className = `alerta show alerta-${tipo}`
+      if (tipo === 'exito') setTimeout(() => { alertaEl.className = 'alerta'; alertaEl.innerHTML = ''; }, 2200)
+    }
+
+    function validar() {
+      limpiarErrores()
+      let ok = true
+      const tel = document.getElementById('telefono').value.trim()
+      const pass = document.getElementById('contrasena').value.trim()
+      if (!tel) { document.getElementById('grupo-telefono').classList.add('error'); document.getElementById('err-telefono').textContent = 'Teléfono requerido'; ok = false }
+      else if (!/^\d{6,15}$/.test(tel)) { document.getElementById('grupo-telefono').classList.add('error'); document.getElementById('err-telefono').textContent = 'Teléfono inválido'; ok = false }
+      if (!pass) { document.getElementById('grupo-contrasena').classList.add('error'); document.getElementById('err-contrasena').textContent = 'Contraseña requerida'; ok = false }
+      return ok
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault()
+      if (!validar()) return
+      loginBtn.disabled = true
+      loginBtn.textContent = 'Verificando...'
+      try {
+        const res = await api.auth.login({ telefono: document.getElementById('telefono').value.trim(), password: document.getElementById('contrasena').value.trim() })
+        if (res && res.token) {
+          mostrarAlerta('Sesión iniciada', 'exito')
+          setTimeout(() => window.location.href = '/', 600)
+        }
+      } catch (err) {
+        mostrarAlerta(err.message || 'Error al iniciar sesión')
+        loginBtn.disabled = false
+        loginBtn.textContent = 'Iniciar sesión'
+      }
+    })
+
+    window.addEventListener('load', () => {
+      const token = localStorage.getItem('token')
+      const rol = localStorage.getItem('rol')
+      if (token && rol === 'ADMIN') window.location.href = '/admin/dashboard.html'
+      else if (token) window.location.href = '/'
+    })
+  </script>
+</body>
+</html>

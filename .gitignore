@@ -1,6 +1,14 @@
 node_modules/
 .env
+/.env.test
+
+# Database files (ignore DBs and journal files anywhere under prisma)
 prisma/dev.db
+prisma/test.db
+prisma/**/*.db
+*.db-journal
+
 uploads/
 
 /generated/prisma
+backups/

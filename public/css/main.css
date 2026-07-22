@@ -616,7 +616,9 @@ h4, h5, h6 {
 }
 
 .header--transparent .header-nav-link {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.95);
+  /* Improve legibility over variable hero backgrounds */
+  text-shadow: 0 1px 2px rgba(0,0,0,0.45);
 }
 
 .header--transparent .header-nav-link:hover {
@@ -639,6 +641,20 @@ h4, h5, h6 {
 
 .header--transparent.scrolled .header-nav-link {
   color: var(--text);
+}
+
+/* Ensure transparent header logo also remains legible */
+.header--transparent .header-logo {
+  color: var(--white);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+}
+
+/* Remove shadow when solid/scrolled to keep text crisp on light bg */
+.header--solid .header-logo,
+.header--transparent.scrolled .header-logo,
+.header--solid .header-nav-link,
+.header--transparent.scrolled .header-nav-link {
+  text-shadow: none;
 }
 
 /* Logo */
