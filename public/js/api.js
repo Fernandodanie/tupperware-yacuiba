@@ -57,4 +57,33 @@ api.auth = {
   }
 }
 
+// Perfil helpers (client-side profile management)
+api.perfil = {
+  async obtenerPerfil() {
+    return await api.get('/api/usuarios/me')
+  },
+  async actualizarPerfil({ nombre, telefono }) {
+    const data = {}
+    if (nombre !== undefined) data.nombre = nombre
+    if (telefono !== undefined) data.telefono = telefono
+    return await api.put('/api/usuarios/me', data)
+  }
+}
+
+// Direcciones helpers (client-side address management)
+api.direcciones = {
+  async listar() {
+    return await api.get('/api/direcciones')
+  },
+  async crear({ alias, calle, referencia, zona }) {
+    return await api.post('/api/direcciones', { alias, calle, referencia, zona })
+  },
+  async actualizar(id, { alias, calle, referencia, zona }) {
+    return await api.put(`/api/direcciones/${id}`, { alias, calle, referencia, zona })
+  },
+  async eliminar(id) {
+    return await api.delete(`/api/direcciones/${id}`)
+  }
+}
+
 window.api = api

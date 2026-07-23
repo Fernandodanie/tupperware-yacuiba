@@ -4,8 +4,7 @@ const prisma = require('../../config/database')
 
 // In test environment use an in-memory store to avoid touching real DB
 if (process.env.NODE_ENV === 'test') {
-	const users = new Map()
-	let seq = 1000
+	const { users, getNextId } = require('./test-store')
 
 	async function register({ nombre, telefono, password }) {
 		if (Array.from(users.values()).some(u => u.telefono === telefono)) {
@@ -14,8 +13,8 @@ if (process.env.NODE_ENV === 'test') {
 			throw err
 		}
 		const hashed = await bcrypt.hash(password, 10)
-		const id = ++seq
-		const usuario = { id, nombre, telefono, password: hashed, rol: 'CLIENTE' }
+		const id = getNextId()
+		const usuario = { id, nombre, telefono, password: hashed, rol: 'CLIENTE', creadoEn: new Date() }
 		users.set(id, usuario)
 		const token = jwt.sign({ id: usuario.id, nombre: usuario.nombre, rol: usuario.rol }, process.env.JWT_SECRET, { expiresIn: '7d' })
 		return { token, usuario: { id: usuario.id, nombre: usuario.nombre, rol: usuario.rol } }

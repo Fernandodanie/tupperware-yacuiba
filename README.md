@@ -1,20 +1,19 @@
 # TupperWare Yacuiba
 
-Plataforma web para la distribuidora de productos Tupperware en Yacuiba, Bolivia. Incluye catálogo público con carrusel de banners, sistema de productos por categorías, filtros dinámicos, y panel de administración completo para gestionar banners, categorías y productos.
+Plataforma web para la distribuidora de productos Tupperware en Yacuiba, Bolivia. Incluye catálogo público con carrusel de banners, sistema de productos por categorías, filtros dinámicos, cuentas de cliente (registro, login, perfil, direcciones de entrega), y panel de administración completo para gestionar banners, categorías y productos.
 
 ## 🛠️ Stack tecnológico
 
-- **Frontend:** HTML / CSS / JavaScript vanilla (sin frameworks)
+- **Frontend:** HTML / CSS / JavaScript vanilla (sin frameworks — se evaluó Vue 3 en Sprint 4 y se descartó, ver nota en "Decisiones de arquitectura")
 - **Backend:** Node.js + Express 5
 - **Base de datos:** SQLite (vía Prisma ORM v4)
-- **Autenticación:** JWT + bcrypt
+- **Autenticación:** JWT + bcrypt (admin y clientes)
 - **Subida de archivos:** Multer
+- **Testing:** Jest + Supertest (con store in-memory para no tocar la base de datos real)
 
 ## 📋 Requisitos previos
 
 ### Node.js v20 o superior
-
-**Verifica que tienes Node.js instalado:**
 
 ```bash
 node --version
@@ -23,15 +22,11 @@ npm --version
 
 Si no lo tienes, descárgalo aquí: https://nodejs.org/ (elige la versión **LTS** recomendada)
 
-**En Windows/Mac/Linux:**
-- Descarga el instalador desde nodejs.org
-- Ejecuta el instalador y sigue los pasos
-- Verifica la instalación con los comandos anteriores
-- Reinicia tu terminal/PowerShell si es necesario
+⚠️ **Importante — OneDrive:** si tu carpeta de proyectos está sincronizada con OneDrive (ej. `OneDrive\Documentos\GitHub\...`), vas a tener errores tipo `EPERM: operation not permitted` al instalar dependencias o generar Prisma, porque OneDrive bloquea archivos mientras los escribe `npm install`. **Recomendación: cloná el proyecto fuera de OneDrive**, por ejemplo en `C:\proyectos\tupperware-yacuiba` o similar.
 
 ---
 
-## 🚀 Instalación y levantamiento del proyecto
+## 🚀 Instalación y levantamiento del proyecto (checklist completo)
 
 ### 1. Clonar el repositorio
 
@@ -46,11 +41,7 @@ cd tupperware-yacuiba
 npm install
 ```
 
-Esto instalará Express, Prisma, SQLite y todas las librerías necesarias.
-
 ### 3. Configurar variables de entorno
-
-Copia el archivo de plantilla:
 
 ```bash
 # Windows (PowerShell)
@@ -60,7 +51,7 @@ Copy-Item .env.example .env
 cp .env.example .env
 ```
 
-Luego abre el archivo `.env` y reemplaza los valores:
+Abre `.env` y completa:
 
 ```env
 DATABASE_URL="file:./prisma/dev.db"
@@ -68,7 +59,7 @@ JWT_SECRET="tu-clave-secreta-aleatoria-minimo-32-caracteres"
 PORT=3000
 ```
 
-> ⚠️ El archivo `.env` contiene datos sensibles y NO se sube al repositorio. Cada equipo debe crear su propio.
+> ⚠️ `.env` NO se sube al repositorio. Cada máquina/entorno debe crear el suyo.
 
 ### 4. Generar cliente de Prisma
 
@@ -82,7 +73,13 @@ npx prisma generate
 npx prisma migrate dev
 ```
 
-Esto crea el archivo `prisma/dev.db` con todas las tablas.
+⚠️ **Si clonás en una máquina donde ya existía una base de datos previa y las migraciones no coinciden**, puede que necesites en su lugar:
+
+```bash
+npx prisma migrate deploy
+```
+
+(Esto pasó una vez: la base existía pero le faltaban tablas nuevas — como `Usuario` con campos de cliente — y causaba errores 500 al usar la app. `migrate deploy` aplica las migraciones pendientes sin generar una nueva.)
 
 ### 6. Cargar datos iniciales (usuario admin, categorías)
 
@@ -90,24 +87,19 @@ Esto crea el archivo `prisma/dev.db` con todas las tablas.
 npm run seed
 ```
 
-**Credenciales por defecto:**
-- **Usuario:** Admin Tupperware (teléfono: 0000000000)
+**Credenciales por defecto (solo en base de datos NUEVA/vacía):**
+- **Usuario:** Admin Tupperware (teléfono: `0000000000`)
 - **Contraseña:** `Admin123!`
+
+🚨 **NUNCA corras `npm run seed` en una base de datos que ya tiene datos reales cargados.** El script hace `deleteMany()` sobre usuarios y categorías antes de recrearlos — te borra todo lo que ya tenías. Si necesitás un usuario admin nuevo en una base existente, creálo manualmente o pedile a tu asistente de código que lo agregue con un script puntual (no con el seed general).
 
 ---
 
 ## ▶️ Ejecutar el proyecto
 
-### Modo desarrollo (reinicia al guardar cambios):
-
 ```bash
-npm run dev
-```
-
-### Modo producción normal:
-
-```bash
-npm start
+npm run dev      # modo desarrollo, auto-reinicio
+npm start        # modo producción
 ```
 
 **El servidor estará disponible en:**
@@ -115,14 +107,31 @@ npm start
 | URL | Descripción |
 |---|---|
 | http://localhost:3000 | Catálogo público |
-| http://localhost:3000/login.html | Formulario de login admin |
-| http://localhost:3000/admin/dashboard.html | Panel de administración |
+| http://localhost:3000/login.html | Login de **admin** |
+| http://localhost:3000/cliente-login.html | Login de **clientes** |
+| http://localhost:3000/registro.html | Registro de clientes nuevos |
+| http://localhost:3000/perfil.html | Perfil del cliente logueado (datos + direcciones) |
+| http://localhost:3000/admin/dashboard.html | Panel de administración (banners/categorías) |
+| http://localhost:3000/admin/productos.html | Panel de administración (productos) |
 
-> El puerto puede cambiar si modificas `PORT` en `.env`
+### Detener el servidor
 
-### Detener el servidor:
+`Ctrl + C` en la terminal.
 
-Presiona `Ctrl + C` en la terminal.
+---
+
+## 🧪 Testing
+
+```bash
+npm test
+```
+
+Los tests usan un **store en memoria** (`NODE_ENV=test` activa una rama alternativa en los servicios) para no tocar nunca `prisma/dev.db`. Esto es intencional: en un incidente anterior, pruebas manuales sin esta separación dejaron usuarios de prueba mezclados con datos reales.
+
+Suites actuales:
+- `auth.test.js` — registro, login, logout de clientes
+- `usuarios.test.js` — GET/PUT de perfil
+- `direcciones.test.js` — CRUD de direcciones + límite de 3 + aislamiento entre usuarios
 
 ---
 
@@ -131,59 +140,51 @@ Presiona `Ctrl + C` en la terminal.
 ```
 tupperware-yacuiba/
 ├── prisma/
-│   ├── schema.prisma      # Modelos de base de datos (Usuarios, Banners, etc.)
-│   ├── seed.js            # Script para datos iniciales (admin, categorías)
-│   ├── migrations/        # Historial de cambios en BD
-│   └── dev.db             # Base de datos SQLite (se crea automáticamente)
+│   ├── schema.prisma       # Modelos: Usuario, Categoria, Banner, Producto, Foto, Direccion
+│   ├── seed.js             # Datos iniciales (admin, categorías) — cuidado, ver sección seed
+│   ├── migrations/         # Historial de cambios en BD (versionado en git)
+│   └── dev.db              # Base de datos SQLite real (NUNCA se sube a git)
 │
 ├── public/
-│   ├── index.html         # Catálogo público con carrusel
-│   ├── login.html         # Login de admin
+│   ├── index.html          # Catálogo público con carrusel + header dinámico (invitado/cliente)
+│   ├── login.html           # Login de ADMIN
+│   ├── registro.html        # Registro de CLIENTE
+│   ├── cliente-login.html   # Login de CLIENTE (distinto del admin)
+│   ├── perfil.html          # Perfil del cliente + sección "Mis Direcciones"
 │   ├── admin/
-│   │   ├── dashboard.html # Panel: gestión de banners y categorías
-│   │   └── productos.html # Panel: gestión de productos
-│   ├── css/
-│   │   ├── main.css       # Design system (variables, componentes base)
-│   │   ├── animations.css # Scroll-reveal, transiciones
-│   │   ├── home.css       # Estilos catálogo público
-│   │   └── admin.css      # Estilos panel admin
+│   │   ├── dashboard.html   # Panel: banners y categorías
+│   │   └── productos.html   # Panel: productos
+│   ├── css/                 # main.css (design system), animations.css, home.css, admin.css
 │   └── js/
-│       ├── api.js         # Cliente HTTP (fetch + manejo de JWT)
-│       └── animations.js  # Animaciones e interacciones
+│       ├── api.js           # Cliente HTTP: api.auth.*, api.perfil.*, api.direcciones.*
+│       ├── carrito.js        # Carrito + checkout WhatsApp (precarga datos de sesión si hay cliente logueado)
+│       └── animations.js
 │
-├── src/                   # Backend (Node.js + Express)
-│   ├── app.js             # Configuración de Express
-│   ├── config/
-│   │   ├── database.js    # Conexión a Prisma
-│   │   └── multer.js      # Configuración de subidas
-│   ├── middlewares/
-│   │   └── auth.js        # Validación de JWT
-│   └── modules/           # Rutas y servicios (auth, banners, categorías, productos)
+├── src/
+│   ├── app.js
+│   ├── config/ (database.js, multer.js)
+│   ├── middlewares/auth.js  # Verificación JWT (admin y cliente)
+│   └── modules/
+│       ├── auth/            # registro, login, logout
+│       ├── usuarios/        # perfil (GET/PUT /api/usuarios/me)
+│       ├── direcciones/     # CRUD direcciones de entrega
+│       ├── banners/
+│       ├── categorias/
+│       └── productos/
 │
-├── uploads/               # Carpeta de imágenes (banners/ y productos/)
-├── server.js              # Punto de entrada (servidor principal)
-├── package.json           # Dependencias del proyecto
-├── .env                   # Variables de entorno (no se sube al repo)
-├── .env.example           # Plantilla de .env
-└── README.md              # Este archivo
-```
-
----
-
-## 📦 Scripts disponibles
-
-```bash
-npm run dev          # Inicia servidor en modo desarrollo (auto-reinicio)
-npm start            # Inicia servidor en modo producción
-npm run seed         # Crea usuario admin, categorías iniciales
-```
-
-### Comandos útiles de Prisma:
-
-```bash
-npx prisma studio        # Abre interfaz gráfica de BD (http://localhost:5555)
-npx prisma migrate dev   # Aplica migraciones pendientes
-npx prisma generate     # Regenera el cliente de Prisma
+├── docs/
+│   ├── AUTH.md              # Documentación técnica de auth
+│   ├── PROFILE.md           # Documentación técnica de perfil
+│   ├── ADDRESSES.md         # Documentación técnica de direcciones
+│   └── descartado/          # (si existe) documentación de intentos descartados
+│
+├── backups/db/               # Backups puntuales de la BD (NO se sube a git)
+├── uploads/                  # Imágenes subidas (banners/productos)
+├── server.js
+├── package.json
+├── .env / .env.example / .env.test
+├── .gitignore
+└── README.md
 ```
 
 ---
@@ -191,177 +192,143 @@ npx prisma generate     # Regenera el cliente de Prisma
 ## 🎨 Sistema de diseño
 
 **Paleta Premium Cálido Minimalista:**
-- **Coral** `#E8501A` — Color primario, botones y CTAs
-- **Navy** `#1A2E4A` — Fondos oscuros, textos secundarios
-- **Cream** `#FDFAF6` — Fondo general
+- **Coral** `#E8501A` — primario, botones, CTAs
+- **Navy** `#1A2E4A` — fondos oscuros, textos secundarios
+- **Cream** `#FDFAF6` — fondo general
 
-**Tipografías:**
-- `Playfair Display` — Títulos y headings
-- `Inter` — UI, body text, labels
+**Tipografías:** `Playfair Display` (títulos) + `Inter` (UI/body)
+
+Regla del proyecto: **no agregar comentarios inline en el código** explicando lógica — la documentación va en archivos `.md` separados (ver `/docs`).
 
 ---
 
 ## 🔐 Sistema de autenticación
 
-### Acceso al panel admin:
+Hay **dos flujos de login separados**, ambos usan el mismo backend de JWT pero páginas distintas:
 
-1. Ve a http://localhost:3000/login.html
-2. Ingresa credenciales por defecto:
-   - **Usuario/Teléfono:** `0000000000`
-   - **Contraseña:** `Admin123!`
-3. Accede al dashboard en http://localhost:3000/admin/dashboard.html
+- **Admin:** `/login.html` → rol `ADMIN` → accede a `/admin/*`
+- **Cliente:** `/cliente-login.html` → rol `CLIENTE` → accede a catálogo con sesión, `/perfil.html`, checkout con datos precargados
 
-### Cambiar credenciales:
+El JWT incluye `id`, `nombre` y `rol`. El header del catálogo público cambia dinámicamente: muestra "Mi cuenta" si no hay sesión, o "Hola, [Nombre]" con dropdown (Mi Perfil / Cerrar sesión) si hay sesión de cliente activa.
 
-En el panel admin > Perfil (si es implementado), o ejecuta:
+### Cambiar la contraseña de un usuario existente
+
+Todavía no hay UI de "cambiar contraseña" en el panel — si necesitás resetear una, pedile a tu asistente de código que la actualice directo en la base con bcrypt, o usá Prisma Studio:
 
 ```bash
-# Conecta con Prisma Studio
 npx prisma studio
-
-# Busca la tabla 'Usuario' y edita el registro
 ```
-
----
-
-## 🛠️ Solución de problemas
-
-### ❌ "El puerto 3000 está ocupado"
-
-El puerto ya está en uso. Opciones:
-
-```bash
-# Opción 1: Cambiar el puerto en .env
-# Edita .env y cambia: PORT=3001
-
-# Opción 2: Encontrar y matar el proceso (Windows)
-netstat -ano | findstr :3000
-taskkill /PID <PID> /F
-
-# Mac/Linux
-lsof -i :3000
-kill -9 <PID>
-```
-
-### ❌ "npm install falla con sqlite3"
-
-`sqlite3` requiere compilación. Soluciones:
-
-```bash
-# Windows: Asegúrate de tener Node-GYP instalado
-npm install -g node-gyp
-npm install
-
-# Mac/Linux: Instala herramientas de compilación
-# Fedora/RHEL
-sudo yum install python3 make gcc-c++
-
-# Ubuntu/Debian
-sudo apt-get install python3 build-essential
-```
-
-### ❌ "database.ts not found"
-
-El archivo `.ts` es solo referencia. El proyecto usa JavaScript (`.js`).
-
-```bash
-# Elimina node_modules y reinstala
-rm -rf node_modules package-lock.json
-npm install
-npx prisma generate
-```
-
-### ❌ Usuarios no se pueden loguear
-
-Verifica que ejecutaste el seed:
-
-```bash
-npm run seed
-```
-
-Luego intenta con las credenciales por defecto.
-
-### ❌ "PROTOTIPO_NO_DECLARADO" o errores de dependencias
-
-```bash
-# Limpia cache de npm
-npm cache clean --force
-
-# Reinstala
-rm -rf node_modules
-npm install
-npx prisma generate
-```
-
----
-
-## 📡 Endpoints principales de la API
-
-### Autenticación
-- `POST /api/auth/login` — Login de admin
-- `POST /api/auth/logout` — Logout
-
-### Banners
-- `GET /api/banner` — Obtener todos los banners
-- `POST /api/banner` — Crear banner (admin)
-- `PUT /api/banner/:id` — Actualizar banner (admin)
-- `DELETE /api/banner/:id` — Eliminar banner (admin)
-
-### Categorías
-- `GET /api/categorias` — Obtener todas las categorías
-- `POST /api/categorias` — Crear categoría (admin)
-- `PUT /api/categorias/:id` — Actualizar categoría (admin)
-- `DELETE /api/categorias/:id` — Eliminar categoría (admin)
-
-### Productos
-- `GET /api/productos` — Obtener productos (con filtro por categoría)
-- `GET /api/productos/:id` — Obtener un producto
-- `POST /api/productos` — Crear producto (admin)
-- `PUT /api/productos/:id` — Actualizar producto (admin)
-- `DELETE /api/productos/:id` — Eliminar producto (admin)
 
 ---
 
 ## 🗄️ Estructura de base de datos
 
-### Tabla: Usuario
+### Usuario
 ```
-id, nombre, telefono, password, rol (ADMIN|USER), createdAt, updatedAt
+id, nombre, telefono (único), password (hash bcrypt), rol (ADMIN|CLIENTE), createdAt, updatedAt
 ```
 
-### Tabla: Categoria
+### Direccion
+```
+id, usuarioId (FK → Usuario), alias, calle, referencia, zona, createdAt, updatedAt
+```
+Límite: máximo 3 direcciones por usuario (validado en backend, no solo en frontend).
+
+### Categoria
 ```
 id, nombre, descripcion, createdAt, updatedAt
 ```
 
-### Tabla: Banner
+### Banner
 ```
 id, imagenUrl, titulo, subtitulo, orden, activo, createdAt, updatedAt
 ```
 
-### Tabla: Producto
+### Producto
 ```
 id, nombre, precio, stock, descripcion, categoriaId, createdAt, updatedAt
 ```
 
-### Tabla: Foto (de productos)
+### Foto (de productos)
 ```
 id, url, productoId, createdAt, updatedAt
 ```
 
 ---
 
-## 💡 Características principales
+## 📡 Endpoints principales de la API
 
-✅ Catálogo público con búsqueda por categoría  
-✅ Carrusel de banners con crossfade y autoplay  
-✅ Sistema de productos con filtros dinámicos  
-✅ Panel de administración (dashboard)  
-✅ Gestión de imágenes (upload automático)  
-✅ Autenticación JWT con bcrypt  
-✅ Base de datos SQLite persistente  
-✅ Responsive design (mobile-first)  
-✅ Botones de WhatsApp integrados  
+### Autenticación (`/api/auth`)
+- `POST /api/auth/registro` — Registro de cliente
+- `POST /api/auth/login` — Login (admin o cliente)
+- `POST /api/auth/logout` — Logout
+
+### Usuarios (`/api/usuarios`) — requiere JWT
+- `GET /api/usuarios/me` — Perfil del usuario logueado (sin password)
+- `PUT /api/usuarios/me` — Actualizar nombre/teléfono
+
+### Direcciones (`/api/direcciones`) — requiere JWT
+- `GET /api/direcciones` — Listar direcciones del usuario logueado
+- `POST /api/direcciones` — Crear (máx. 3 por usuario)
+- `PUT /api/direcciones/:id` — Actualizar (solo propias)
+- `DELETE /api/direcciones/:id` — Eliminar (solo propias)
+
+### Banners (`/api/banner`)
+- `GET` / `POST` (admin) / `PUT :id` (admin) / `DELETE :id` (admin)
+
+### Categorías (`/api/categorias`)
+- `GET` / `POST` (admin) / `PUT :id` (admin) / `DELETE :id` (admin)
+
+### Productos (`/api/productos`)
+- `GET` (con filtro por categoría) / `GET :id` / `POST` (admin) / `PUT :id` (admin) / `DELETE :id` (admin)
+
+---
+
+## 🛒 Carrito y checkout
+
+El carrito arma el pedido y lo envía por WhatsApp. Si hay sesión de cliente activa, precarga automáticamente nombre, teléfono y ofrece un selector con las direcciones guardadas (con opción de escribir una dirección distinta puntual). Si el usuario es invitado (sin sesión), el formulario queda igual que siempre: todo manual, sin forzar login para comprar.
+
+---
+
+## 💡 Historias completadas — Sprint 4
+
+- **TW-U01 — Registro e Inicio de Sesión (cliente)** — 5 pts ✅
+- **TW-U02 — Perfil del Cliente** — 2 pts ✅
+- **TW-U03 — Direcciones de Entrega** — 3 pts ✅
+- Mejora adicional: precarga de datos de sesión en el checkout del carrito
+
+## 🧭 Decisiones de arquitectura (para tener contexto en futuras sesiones)
+
+- **Se evaluó migrar el frontend a Vue 3** al inicio de Sprint 4 (recomendación de un ingeniero externo). Se hizo el setup completo (Vue 3 + Vite + Pinia + Vue Router) pero **se descartó** porque el resultado visual no replicaba el diseño original y se decidió que no valía la pena el costo de mantenimiento para el alcance actual del proyecto. **El frontend sigue siendo 100% vanilla JS.** Si se retoma esta idea en el futuro, evaluar de nuevo desde cero con más tiempo dedicado a portar el design system.
+- **`prisma/dev.db` y `prisma/test.db` NO deben subirse a git** (ver `.gitignore`). En algún momento se subieron por error y causó que los datos se mezclaran entre dos máquinas de trabajo (laptop y PC). Cada entorno genera su propia base local con `migrate dev` + `seed`.
+- **Los tests usan un store in-memory**, nunca tocan `dev.db` directamente, para evitar ensuciar datos reales durante el desarrollo.
+- **Trabajo multi-máquina:** como no hay una base de datos compartida remota, los datos NO se sincronizan automáticamente entre dispositivos. Si se trabaja desde dos máquinas, hay que tener en cuenta que cada una tiene su propio estado de base de datos.
+
+---
+
+## 🛠️ Solución de problemas conocidos
+
+### ❌ "El puerto 3000 está ocupado"
+```bash
+# PORT=3001 en .env, o:
+netstat -ano | findstr :3000   # Windows
+taskkill /PID <PID> /F
+```
+
+### ❌ EPERM al instalar dependencias o generar Prisma
+Estás trabajando dentro de una carpeta sincronizada por OneDrive. Pausá la sincronización o, mejor, movés el proyecto fuera de OneDrive.
+
+### ❌ Error 500 en endpoints después de clonar en máquina nueva
+Probablemente las migraciones no se aplicaron del todo. Corré:
+```bash
+npx prisma migrate deploy
+```
+
+### ❌ "Credenciales incorrectas" con el admin por defecto
+Puede que el seed nunca se haya corrido en esa base, o se corrió con otros valores. Verificá con Prisma Studio si existe un usuario con rol ADMIN. **No corras el seed si ya hay datos reales** — pedile a tu asistente de código que cree/resetee el usuario admin puntualmente.
+
+### ❌ Usuarios no se pueden loguear (clientes nuevos)
+Verificá que las migraciones de `Usuario`/`Direccion` estén aplicadas (`npx prisma migrate deploy`) y que el endpoint de registro esté devolviendo 200, no 500.
 
 ---
 
@@ -371,5 +338,5 @@ Para reportar errores o sugerencias, contacta con el equipo de desarrollo.
 
 ---
 
-**Última actualización:** Junio 2026  
-**Versión:** 1.0.0
+**Última actualización:** Julio 2026 — Sprint 4 completo
+**Versión:** 1.1.0

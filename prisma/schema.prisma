@@ -18,6 +18,7 @@ model Usuario {
   creadoEn  DateTime   @default(now())
   banners   Banner[]
   productos Producto[]
+  direcciones Direccion[]
 }
 
 model Banner {
@@ -83,4 +84,16 @@ model ItemPedido {
   cantidad       Int
   precioUnitario Float
   subtotal       Float
+}
+
+model Direccion {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id])
+  alias     String
+  calle     String
+  referencia String
+  zona      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

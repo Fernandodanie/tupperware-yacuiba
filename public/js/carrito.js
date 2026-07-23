@@ -160,6 +160,7 @@ function abrirCheckout() {
     modal.classList.add('abierto');
     document.body.style.overflow = 'hidden';
     renderResumenCheckout();
+    precargaDatosCheckout();
   }
 }
 
@@ -184,10 +185,141 @@ function renderResumenCheckout() {
   if (totalEl) totalEl.textContent = `Bs. ${total.toFixed(2)}`;
 }
 
+function findDireccionCampoDiv() {
+  const campos = document.querySelectorAll('.ck-seccion .campo');
+  return Array.from(campos).find(c => c.querySelector('label[for="ckDireccion"]'));
+}
+
+function restoreDireccionField() {
+  const campoDiv = findDireccionCampoDiv();
+  if (!campoDiv) return;
+
+  campoDiv.innerHTML = `
+    <label for="ckDireccion">Dirección de entrega (opcional)</label>
+    <input type="text" id="ckDireccion" placeholder="Ej: Calle Comercio #123" style="width: 100%; border: 1px solid #dbe2ee; border-radius: 14px; padding: 12px 14px; font-size: 0.95rem; color: var(--carrito-text); background: #f8fbff;">
+  `;
+}
+
+async function precargaDatosCheckout() {
+  restoreDireccionField();
+
+  const ckNombreEl = document.getElementById('ckNombre');
+  const ckTelefonoEl = document.getElementById('ckTelefono');
+
+  const token = localStorage.getItem('token');
+  if (!token) {
+    // Usuario invitado: limpiar campos y dejar todo manual
+    if (ckNombreEl) ckNombreEl.value = '';
+    if (ckTelefonoEl) ckTelefonoEl.value = '';
+    return;
+  }
+
+  try {
+    // Cargar perfil del cliente
+    const perfil = await api.perfil.obtenerPerfil();
+    const nombre = perfil?.nombre || '';
+    const telefono = perfil?.telefono || '';
+
+    if (ckNombreEl) ckNombreEl.value = nombre;
+    if (ckTelefonoEl) ckTelefonoEl.value = telefono;
+
+    // Cargar direcciones del cliente
+    const direcciones = await api.direcciones.listar();
+    if (direcciones && direcciones.length > 0) {
+      renderSelectorDirecciones(direcciones);
+    }
+  } catch (err) {
+    // Si falla la carga, continuar con campos vacíos y campo de texto libre
+    console.error('Error precargando datos:', err);
+  }
+}
+
+function renderSelectorDirecciones(direcciones) {
+  const campoDiv = findDireccionCampoDiv();
+  if (!campoDiv) return;
+
+  let html = `
+    <label for="ckDireccion">Dirección de entrega</label>
+    <div style="display: grid; gap: 10px;">
+      <select id="ckDireccion" style="width: 100%; border: 1px solid #dbe2ee; border-radius: 14px; padding: 12px 14px; font-size: 0.95rem; color: var(--carrito-text); background: #f8fbff; cursor: pointer;">
+        <option value="">— Elige una dirección (opcional) —</option>`;
+  
+  direcciones.forEach((dir, idx) => {
+    const selected = idx === 0 ? ' selected' : '';
+    html += `<option value="${idx}"${selected}>${dir.alias} • ${dir.calle}, ${dir.zona}</option>`;
+  });
+  
+  html += `
+        <option value="otra">Escribir otra dirección</option>
+      </select>
+    </div>
+    <div id="ckDireccionOtraContainer" style="display: none; margin-top: 10px;">
+      <input type="text" id="ckDireccionOtra" placeholder="Ej: Calle Comercio #123" style="width: 100%; border: 1px solid #dbe2ee; border-radius: 14px; padding: 12px 14px; font-size: 0.95rem; color: var(--carrito-text); background: #f8fbff;">
+    </div>`;
+
+  campoDiv.innerHTML = html;
+
+  // Manejar cambios en el selector
+  const select = document.getElementById('ckDireccion');
+  const otraContainer = document.getElementById('ckDireccionOtraContainer');
+  const otraInput = document.getElementById('ckDireccionOtra');
+
+  select.addEventListener('change', (e) => {
+    if (e.target.value === 'otra') {
+      otraContainer.style.display = 'block';
+      otraInput.focus();
+    } else {
+      otraContainer.style.display = 'none';
+    }
+  });
+}
+
+function obtenerDireccionSeleccionada(direcciones) {
+  const select = document.getElementById('ckDireccion');
+  if (!select) return '';
+
+  const valor = select.value;
+  
+  if (valor === '' || valor === 'otra') {
+    // Leer el campo de texto libre si existe
+    const otraInput = document.getElementById('ckDireccionOtra');
+    return otraInput ? otraInput.value.trim() : '';
+  }
+
+  // Obtener la dirección seleccionada del índice
+  const idx = parseInt(valor);
+  if (idx >= 0 && idx < direcciones.length) {
+    const dir = direcciones[idx];
+    return `${dir.calle}, ${dir.zona}`;
+  }
+
+  return '';
+}
+
 async function confirmarPedido() {
   const nombre = document.getElementById('ckNombre')?.value.trim();
   const telefono = document.getElementById('ckTelefono')?.value.trim();
-  const direccion = document.getElementById('ckDireccion')?.value.trim();
+  
+  // Obtener dirección (puede ser del selector o del input de texto libre)
+  let direccion = '';
+  const selectEl = document.getElementById('ckDireccion');
+  
+  if (selectEl?.tagName === 'SELECT') {
+    // Si es un selector (usuario logueado con direcciones)
+    const token = localStorage.getItem('token');
+    if (token) {
+      try {
+        const direcciones = await api.direcciones.listar();
+        direccion = obtenerDireccionSeleccionada(direcciones);
+      } catch (err) {
+        console.error('Error obteniendo dirección:', err);
+        direccion = '';
+      }
+    }
+  } else {
+    // Si es un input de texto (usuario invitado)
+    direccion = document.getElementById('ckDireccion')?.value.trim() || '';
+  }
 
   if (!nombre) { alertCheckout('Ingresa tu nombre'); return; }
   if (!telefono || telefono.length < 7) { alertCheckout('Ingresa un teléfono válido'); return; }

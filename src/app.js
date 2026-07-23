@@ -10,6 +10,8 @@ app.use(express.static('public'))
 app.use('/uploads', express.static('uploads'))
 
 app.use('/api/auth', require('./modules/auth/auth.routes'))
+app.use('/api/usuarios', require('./modules/usuarios/usuarios.routes'))
+app.use('/api/direcciones', require('./modules/direcciones/direcciones.routes'))
 app.use('/api/banner', require('./modules/banner/banner.routes'))
 app.use('/api/categorias', require('./modules/categorias/categorias.routes'))
 app.use('/api/productos', require('./modules/productos/productos.routes'))

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mi Perfil - TupperWare Yacuiba</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+  <main class="container" style="max-width:520px;padding:28px;margin:36px auto;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;">
+      <h1>Mi Perfil</h1>
+      <a href="/" style="font-size:0.9rem;color:var(--text-muted);text-decoration:none;transition:color var(--duration) var(--ease-out);" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-muted)'">← Volver</a>
+    </div>
+
+    <div id="cargando" style="text-align:center;padding:40px;display:none;">
+      <div class="spinner-dark spinner-lg" style="margin:0 auto 16px;"></div>
+      <p>Cargando perfil...</p>
+    </div>
+
+    <div id="contenido" style="display:none;">
+      <div id="vistaLectura">
+        <div class="campo" style="margin-bottom:20px;">
+          <label>Nombre</label>
+          <div style="padding:12px;background:var(--bg-gray);border-radius:var(--radius-md);font-size:0.95rem;color:var(--text);">
+            <span id="mostrarNombre"></span>
+          </div>
+        </div>
+
+        <div class="campo" style="margin-bottom:24px;">
+          <label>Teléfono</label>
+          <div style="padding:12px;background:var(--bg-gray);border-radius:var(--radius-md);font-size:0.95rem;color:var(--text);">
+            <span id="mostrarTelefono"></span>
+          </div>
+        </div>
+
+        <button class="btn btn-primario" id="btnEditar">Editar perfil</button>
+      </div>
+
+      <div id="vistaEdicion" style="display:none;">
+        <form id="formEditar" novalidate>
+          <div class="campo" id="grupo-nombre">
+            <label for="editNombre">Nombre completo</label>
+            <input id="editNombre" name="nombre" />
+            <div class="error-msg" id="err-nombre"></div>
+          </div>
+
+          <div class="campo" id="grupo-telefono">
+            <label for="editTelefono">Teléfono</label>
+            <input id="editTelefono" name="telefono" inputmode="numeric" pattern="\d*" />
+            <div class="error-msg" id="err-telefono"></div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:24px;">
+            <button type="submit" class="btn btn-primario" id="btnGuardar" style="flex:1;">Guardar cambios</button>
+            <button type="button" class="btn btn-secondary" id="btnCancelar" style="flex:1;">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div style="margin-top:40px;padding-top:28px;border-top:1px solid var(--border);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <h2 style="font-size:1.2rem;margin:0;">Mis Direcciones</h2>
+          <span id="countDirecciones" style="background:var(--accent);color:white;padding:4px 8px;border-radius:var(--radius-sm);font-size:0.85rem;">0/3</span>
+        </div>
+
+        <div id="listaDirecciones" style="display:none;">
+          <div id="direccionesList" style="margin-bottom:20px;"></div>
+          <button type="button" class="btn btn-primario" id="btnAgregarDireccion" style="width:100%;">Agregar dirección</button>
+        </div>
+
+        <div id="sinDirecciones" style="text-align:center;padding:20px;background:var(--bg-gray);border-radius:var(--radius-md);">
+          <p style="color:var(--text-muted);margin-bottom:12px;">No tienes direcciones guardadas</p>
+          <button type="button" class="btn btn-primario" id="btnAgregarDireccion1" style="width:100%;">Agregar primera dirección</button>
+        </div>
+
+        <div id="formDireccionDiv" style="display:none;margin-top:20px;padding:20px;background:var(--bg-gray);border-radius:var(--radius-md);">
+          <form id="formDireccion" novalidate>
+            <div class="campo" id="grupo-alias">
+              <label for="dirAlias">Alias (p.ej. Casa, Trabajo)</label>
+              <input id="dirAlias" name="alias" />
+              <div class="error-msg" id="err-alias"></div>
+            </div>
+
+            <div class="campo" id="grupo-calle">
+              <label for="dirCalle">Calle</label>
+              <input id="dirCalle" name="calle" />
+              <div class="error-msg" id="err-calle"></div>
+            </div>
+
+            <div class="campo" id="grupo-referencia">
+              <label for="dirReferencia">Referencia</label>
+              <input id="dirReferencia" name="referencia" placeholder="Ej: Frente a..." />
+              <div class="error-msg" id="err-referencia"></div>
+            </div>
+
+            <div class="campo" id="grupo-zona">
+              <label for="dirZona">Zona/Barrio</label>
+              <input id="dirZona" name="zona" />
+              <div class="error-msg" id="err-zona"></div>
+            </div>
+
+            <div style="display:flex;gap:12px;margin-top:16px;">
+              <button type="submit" class="btn btn-primario" id="btnGuardarDir" style="flex:1;">Guardar</button>
+              <button type="button" class="btn btn-secondary" id="btnCancelarDir" style="flex:1;">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="alerta" class="alerta" style="margin-top:16px;"></div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script>
+    const cargandoEl = document.getElementById('cargando')
+    const contenidoEl = document.getElementById('contenido')
+    const vistaLecturaEl = document.getElementById('vistaLectura')
+    const vistaEdicionEl = document.getElementById('vistaEdicion')
+    const alertaEl = document.getElementById('alerta')
+    const formEl = document.getElementById('formEditar')
+    const btnEditar = document.getElementById('btnEditar')
+    const btnGuardar = document.getElementById('btnGuardar')
+    const btnCancelar = document.getElementById('btnCancelar')
+    const countDirEl = document.getElementById('countDirecciones')
+    const listaDirsEl = document.getElementById('listaDirecciones')
+    const sinDirsEl = document.getElementById('sinDirecciones')
+    const dirsListEl = document.getElementById('direccionesList')
+    const formDirDiv = document.getElementById('formDireccionDiv')
+    const formDirEl = document.getElementById('formDireccion')
+    const btnAgrDirs = document.querySelectorAll('[id^="btnAgregarDireccion"]')
+    const btnGuardarDir = document.getElementById('btnGuardarDir')
+    const btnCancelarDir = document.getElementById('btnCancelarDir')
+
+    let perfilActual = null
+    let direccionesActuales = []
+    let editandoDir = null
+
+    function verificarSesion() {
+      const token = localStorage.getItem('token')
+      if (!token) {
+        window.location.href = '/cliente-login.html'
+        return false
+      }
+      return true
+    }
+
+    function limpiarErrores(scope = 'perfil') {
+      if (scope === 'perfil') {
+        document.getElementById('grupo-nombre').classList.remove('error')
+        document.getElementById('grupo-telefono').classList.remove('error')
+        document.getElementById('err-nombre').textContent = ''
+        document.getElementById('err-telefono').textContent = ''
+      } else {
+        ['alias', 'calle', 'referencia', 'zona'].forEach(f => {
+          const g = document.getElementById(`grupo-${f}`)
+          if (g) g.classList.remove('error')
+          const e = document.getElementById(`err-${f}`)
+          if (e) e.textContent = ''
+        })
+      }
+    }
+
+    function mostrarAlerta(msg, tipo = 'error') {
+      alertaEl.textContent = msg
+      alertaEl.className = `alerta show alerta-${tipo}`
+      if (tipo === 'exito') setTimeout(() => { alertaEl.className = 'alerta'; alertaEl.innerHTML = ''; }, 2200)
+    }
+
+    function validarPerfil() {
+      limpiarErrores('perfil')
+      let ok = true
+      const nombre = document.getElementById('editNombre').value.trim()
+      const tel = document.getElementById('editTelefono').value.trim()
+
+      if (!nombre && !tel) {
+        alertaEl.textContent = 'Debe cambiar al menos un campo'
+        alertaEl.className = 'alerta show alerta-error'
+        ok = false
+      } else {
+        if (nombre === perfilActual.nombre && tel === perfilActual.telefono) {
+          alertaEl.textContent = 'No hay cambios que guardar'
+          alertaEl.className = 'alerta show alerta-error'
+          ok = false
+        }
+      }
+
+      if (nombre && nombre.length < 3) {
+        document.getElementById('grupo-nombre').classList.add('error')
+        document.getElementById('err-nombre').textContent = 'Mínimo 3 caracteres'
+        ok = false
+      }
+
+      if (tel && !/^\d{6,15}$/.test(tel)) {
+        document.getElementById('grupo-telefono').classList.add('error')
+        document.getElementById('err-telefono').textContent = 'Teléfono inválido, solo dígitos (6-15 caracteres)'
+        ok = false
+      }
+
+      return ok
+    }
+
+    function validarDireccion() {
+      limpiarErrores('direccion')
+      let ok = true
+      const alias = document.getElementById('dirAlias').value.trim()
+      const calle = document.getElementById('dirCalle').value.trim()
+      const ref = document.getElementById('dirReferencia').value.trim()
+      const zona = document.getElementById('dirZona').value.trim()
+
+      if (!alias || alias.length < 2) {
+        document.getElementById('grupo-alias').classList.add('error')
+        document.getElementById('err-alias').textContent = 'Alias debe tener al menos 2 caracteres'
+        ok = false
+      }
+
+      if (!calle || calle.length < 3) {
+        document.getElementById('grupo-calle').classList.add('error')
+        document.getElementById('err-calle').textContent = 'Calle debe tener al menos 3 caracteres'
+        ok = false
+      }
+
+      if (!ref || ref.length < 3) {
+        document.getElementById('grupo-referencia').classList.add('error')
+        document.getElementById('err-referencia').textContent = 'Referencia debe tener al menos 3 caracteres'
+        ok = false
+      }
+
+      if (!zona || zona.length < 2) {
+        document.getElementById('grupo-zona').classList.add('error')
+        document.getElementById('err-zona').textContent = 'Zona debe tener al menos 2 caracteres'
+        ok = false
+      }
+
+      return ok
+    }
+
+    async function cargarPerfil() {
+      cargandoEl.style.display = 'block'
+      contenidoEl.style.display = 'none'
+
+      try {
+        const data = await api.get('/api/usuarios/me')
+        perfilActual = data
+        document.getElementById('mostrarNombre').textContent = data.nombre
+        document.getElementById('mostrarTelefono').textContent = data.telefono
+        document.getElementById('editNombre').value = data.nombre
+        document.getElementById('editTelefono').value = data.telefono
+
+        await cargarDirecciones()
+
+        cargandoEl.style.display = 'none'
+        contenidoEl.style.display = 'block'
+      } catch (err) {
+        if (err.message && err.message.includes('401')) {
+          localStorage.removeItem('token')
+          localStorage.removeItem('rol')
+          localStorage.removeItem('nombre')
+          window.location.href = '/cliente-login.html'
+        } else {
+          mostrarAlerta(err.message || 'Error al cargar perfil')
+          cargandoEl.style.display = 'none'
+          contenidoEl.style.display = 'block'
+        }
+      }
+    }
+
+    async function cargarDirecciones() {
+      try {
+        direccionesActuales = await api.direcciones.listar()
+        actualizarListaDirecciones()
+      } catch (err) {
+        mostrarAlerta(err.message || 'Error al cargar direcciones')
+      }
+    }
+
+    function actualizarListaDirecciones() {
+      const count = direccionesActuales.length
+      countDirEl.textContent = `${count}/3`
+
+      if (count > 0) {
+        sinDirsEl.style.display = 'none'
+        listaDirsEl.style.display = 'block'
+        dirsListEl.innerHTML = direccionesActuales.map(d => `
+          <div style="padding:16px;background:white;border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px;">
+              <div style="flex:1;">
+                <div style="font-weight:600;color:var(--accent);margin-bottom:4px;">${d.alias}</div>
+                <div style="font-size:0.9rem;color:var(--text-muted);">${d.calle}</div>
+                <div style="font-size:0.9rem;color:var(--text-muted);">${d.referencia}</div>
+                <div style="font-size:0.9rem;color:var(--text-muted);">${d.zona}</div>
+              </div>
+              <div style="display:flex;gap:8px;margin-left:12px;">
+                <button class="btn-icon" onclick="editarDireccion(${d.id})" style="cursor:pointer;color:var(--accent);background:none;border:none;font-size:1.2rem;" title="Editar">✏️</button>
+                <button class="btn-icon" onclick="eliminarDireccion(${d.id})" style="cursor:pointer;color:#e74c3c;background:none;border:none;font-size:1.2rem;" title="Eliminar">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `).join('')
+        btnAgrDirs.forEach(b => b.disabled = count >= 3)
+      } else {
+        sinDirsEl.style.display = 'block'
+        listaDirsEl.style.display = 'none'
+        dirsListEl.innerHTML = ''
+        btnAgrDirs.forEach(b => b.disabled = false)
+      }
+    }
+
+    function mostrarFormularioDireccion(id = null) {
+      editandoDir = id
+      if (id) {
+        const dir = direccionesActuales.find(d => d.id === id)
+        document.getElementById('dirAlias').value = dir.alias
+        document.getElementById('dirCalle').value = dir.calle
+        document.getElementById('dirReferencia').value = dir.referencia
+        document.getElementById('dirZona').value = dir.zona
+        btnGuardarDir.textContent = 'Actualizar'
+      } else {
+        formDirEl.reset()
+        btnGuardarDir.textContent = 'Guardar'
+      }
+      formDirDiv.style.display = 'block'
+      limpiarErrores('direccion')
+    }
+
+    function ocultarFormularioDireccion() {
+      formDirDiv.style.display = 'none'
+      editandoDir = null
+      formDirEl.reset()
+      limpiarErrores('direccion')
+    }
+
+    async function guardarDireccion(e) {
+      e.preventDefault()
+      if (!validarDireccion()) return
+
+      btnGuardarDir.disabled = true
+      const textoOriginal = btnGuardarDir.textContent
+      btnGuardarDir.textContent = 'Guardando...'
+
+      try {
+        const data = {
+          alias: document.getElementById('dirAlias').value.trim(),
+          calle: document.getElementById('dirCalle').value.trim(),
+          referencia: document.getElementById('dirReferencia').value.trim(),
+          zona: document.getElementById('dirZona').value.trim()
+        }
+
+        if (editandoDir) {
+          await api.direcciones.actualizar(editandoDir, data)
+          mostrarAlerta('Dirección actualizada exitosamente', 'exito')
+        } else {
+          await api.direcciones.crear(data)
+          mostrarAlerta('Dirección guardada exitosamente', 'exito')
+        }
+
+        await cargarDirecciones()
+        ocultarFormularioDireccion()
+      } catch (err) {
+        mostrarAlerta(err.message || 'Error al guardar dirección')
+      } finally {
+        btnGuardarDir.disabled = false
+        btnGuardarDir.textContent = textoOriginal
+      }
+    }
+
+    function editarDireccion(id) {
+      mostrarFormularioDireccion(id)
+    }
+
+    async function eliminarDireccion(id) {
+      if (!confirm('¿Estás seguro de que deseas eliminar esta dirección?')) return
+
+      try {
+        await api.direcciones.eliminar(id)
+        mostrarAlerta('Dirección eliminada exitosamente', 'exito')
+        await cargarDirecciones()
+      } catch (err) {
+        mostrarAlerta(err.message || 'Error al eliminar dirección')
+      }
+    }
+
+    function mostrarVistaEdicion() {
+      vistaLecturaEl.style.display = 'none'
+      vistaEdicionEl.style.display = 'block'
+      limpiarErrores('perfil')
+    }
+
+    function mostrarVistaLectura() {
+      vistaEdicionEl.style.display = 'none'
+      vistaLecturaEl.style.display = 'block'
+      limpiarErrores('perfil')
+    }
+
+    btnEditar.addEventListener('click', mostrarVistaEdicion)
+
+    btnCancelar.addEventListener('click', (e) => {
+      e.preventDefault()
+      document.getElementById('editNombre').value = perfilActual.nombre
+      document.getElementById('editTelefono').value = perfilActual.telefono
+      mostrarVistaLectura()
+    })
+
+    formEl.addEventListener('submit', async e => {
+      e.preventDefault()
+      if (!validarPerfil()) return
+
+      btnGuardar.disabled = true
+      btnGuardar.textContent = 'Guardando...'
+
+      try {
+        const nombre = document.getElementById('editNombre').value.trim()
+        const telefono = document.getElementById('editTelefono').value.trim()
+
+        const dataActualizar = {}
+        if (nombre !== perfilActual.nombre) dataActualizar.nombre = nombre
+        if (telefono !== perfilActual.telefono) dataActualizar.telefono = telefono
+
+        const respuesta = await api.put('/api/usuarios/me', dataActualizar)
+        perfilActual = respuesta
+
+        document.getElementById('mostrarNombre').textContent = respuesta.nombre
+        document.getElementById('mostrarTelefono').textContent = respuesta.telefono
+
+        localStorage.setItem('nombre', respuesta.nombre)
+
+        mostrarAlerta('Perfil actualizado exitosamente', 'exito')
+        mostrarVistaLectura()
+      } catch (err) {
+        mostrarAlerta(err.message || 'Error al actualizar perfil')
+      } finally {
+        btnGuardar.disabled = false
+        btnGuardar.textContent = 'Guardar cambios'
+      }
+    })
+
+    btnAgrDirs.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault()
+        mostrarFormularioDireccion()
+      })
+    })
+
+    btnCancelarDir.addEventListener('click', (e) => {
+      e.preventDefault()
+      ocultarFormularioDireccion()
+    })
+
+    formDirEl.addEventListener('submit', guardarDireccion)
+
+    if (verificarSesion()) {
+      cargarPerfil()
+    }
+  </script>
+</body>
+</html>
