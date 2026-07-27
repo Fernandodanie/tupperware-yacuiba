@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos · TupperWare Yacuiba Admin</title>
+  <meta name="description" content="Gestión de pedidos — revisa y actualiza el estado de los pedidos recibidos." />
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <style>
+    .page-header { margin-bottom: 1.5rem; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+    .filter-select, .btn-refresh { min-width: 200px; }
+    .orders-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .orders-table th, .orders-table td { padding: 14px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .orders-table th { text-align: left; color: var(--text-soft); font-size: 0.85rem; letter-spacing: 0.02em; text-transform: uppercase; }
+    .orders-table tbody tr:hover { background: rgba(232,80,26,0.04); }
+    .status-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
+    .status-NUEVO { background: rgba(62, 119, 255, 0.08); color: #3e77ff; }
+    .status-EN_PROCESO { background: rgba(255, 178, 38, 0.12); color: #d57d00; }
+    .status-ENVIADO { background: rgba(40, 167, 69, 0.12); color: #217a34; }
+    .status-ENTREGADO { background: rgba(21, 128, 61, 0.12); color: #166f3f; }
+    .status-CANCELADO { background: rgba(220, 53, 69, 0.12); color: #b02a37; }
+    .order-items { margin: 0; padding: 0; list-style: none; font-size: 0.92rem; color: var(--text); }
+    .order-items li { margin-bottom: 0.35rem; }
+    .order-actions { display: grid; gap: 0.6rem; }
+    .order-row { background: var(--white); border-radius: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    @media (max-width: 1024px) {
+      .orders-table, .orders-table thead, .orders-table tbody, .orders-table th, .orders-table td, .orders-table tr { display: block; }
+      .orders-table thead { display: none; }
+      .orders-table tr { margin-bottom: 1rem; }
+      .orders-table td { padding-left: 50%; position: relative; }
+      .orders-table td::before { content: attr(data-label); position: absolute; left: 12px; width: calc(50% - 24px); font-weight: 700; color: var(--text-soft); text-transform: uppercase; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <div class="topbar-brand">Tupper<span>Ware</span></div>
+      </div>
+      <nav class="topbar-nav">
+        <a href="/admin/dashboard.html" class="pill" id="nav-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          Banner
+        </a>
+        <a href="/admin/dashboard.html" class="pill" id="nav-categorias">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Categorías
+        </a>
+        <a href="/admin/productos.html" class="pill" id="nav-productos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          Productos
+        </a>
+        <a href="/admin/pedidos.html" class="pill activo" id="nav-pedidos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10m-10 6h16"/></svg>
+          Pedidos
+        </a>
+      </nav>
+      <div class="topbar-right">
+        <button class="user-menu-trigger" id="userMenuTrigger">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <span class="user-name" id="userName">Administrador</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="user-dropdown-info">
+            <div class="name" id="dropdownUserName">Administrador</div>
+            <div class="role">Admin</div>
+          </div>
+          <button id="logoutBtn">Cerrar Sesión</button>
+        </div>
+      </div>
+    </header>
+    <main class="admin-main">
+      <div class="admin-content">
+        <div class="page-header">
+          <h1>Gestión de Pedidos</h1>
+          <p>Revisa los pedidos de clientes, filtra por estado y actualiza el seguimiento.</p>
+        </div>
+        <div class="filter-row">
+          <select class="filter-select" id="filterEstado">
+            <option value="">Todos los estados</option>
+            <option value="NUEVO">NUEVO</option>
+            <option value="EN_PROCESO">EN_PROCESO</option>
+            <option value="ENVIADO">ENVIADO</option>
+            <option value="ENTREGADO">ENTREGADO</option>
+            <option value="CANCELADO">CANCELADO</option>
+          </select>
+          <button class="btn btn-primario btn-sm" id="refreshBtn">Actualizar pedidos</button>
+        </div>
+        <div id="ordersContainer"></div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script>
+    function checkAuth() {
+      const token = localStorage.getItem('token')
+      const rol = localStorage.getItem('rol')
+      if (!token || rol !== 'ADMIN') {
+        window.location.href = '/login.html'
+        return false
+      }
+      return true
+    }
+
+    function showNotification(message, type = 'info') {
+      document.querySelectorAll('.admin-notification').forEach(n => n.remove())
+      const n = document.createElement('div')
+      n.className = `admin-notification ${type}`
+      n.innerHTML = `<span>${message}</span>`
+      document.body.appendChild(n)
+      setTimeout(() => n.remove(), 3000)
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString)
+      return date.toLocaleString('es-BO', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+    }
+
+    function getStatusBadge(estado) {
+      return `<span class="status-chip status-${estado}">${estado.replace('_', ' ')}</span>`
+    }
+
+    function getNextStatusOptions(current) {
+      const transitions = {
+        NUEVO: ['EN_PROCESO', 'CANCELADO'],
+        EN_PROCESO: ['ENVIADO', 'CANCELADO'],
+        ENVIADO: ['ENTREGADO'],
+        ENTREGADO: [],
+        CANCELADO: []
+      }
+      return transitions[current] || []
+    }
+
+    function renderOrders(orders) {
+      const container = document.getElementById('ordersContainer')
+      const filter = document.getElementById('filterEstado').value
+      const visibleOrders = filter ? orders.filter(o => o.estado === filter) : orders
+
+      if (!visibleOrders.length) {
+        container.innerHTML = `<div class="admin-card" style="padding: 2rem; text-align:center; color: var(--text-soft);">No hay pedidos que coincidan con el filtro.</div>`
+        return
+      }
+
+      const rows = visibleOrders.map(order => {
+        const itemsHtml = order.items.map(item => `<li>${item.productoNombre} x${item.cantidad} — Bs. ${item.precioUnitario.toFixed(2)} (subtotal Bs. ${item.subtotal.toFixed(2)})</li>`).join('')
+        const nextOptions = getNextStatusOptions(order.estado)
+        const optionsHtml = [`<option value="">Seleccionar</option>`, ...nextOptions.map(s => `<option value="${s}">${s}</option>`)].join('')
+        const canCancel = ['NUEVO', 'EN_PROCESO'].includes(order.estado)
+        const disableAction = nextOptions.length === 0
+        return `
+          <div class="order-row" style="margin-bottom: 1rem; padding: 1.25rem;">
+            <div style="display:grid; gap:0.75rem; grid-template-columns: 1fr auto; align-items:start;">
+              <div>
+                <strong>Pedido #${order.id}</strong>
+                <p style="margin:.35rem 0 0; color: var(--text-soft);">Cliente: ${order.usuario.nombre} — ${order.usuario.telefono}</p>
+                <p style="margin:.35rem 0 0; color: var(--text-soft);">Total: Bs. ${order.total.toFixed(2)} • Creado: ${formatDate(order.creadoEn)}</p>
+                <p style="margin:.35rem 0 0; color: var(--text-soft);">Dirección: ${order.direccion || 'No especificada'}</p>
+              </div>
+              <div style="text-align:right;">${getStatusBadge(order.estado)}</div>
+            </div>
+            <div style="margin-top: 1rem; display: grid; gap: 0.5rem;">
+              <div>
+                <strong>Productos:</strong>
+                <ul class="order-items">${itemsHtml}</ul>
+              </div>
+              <div class="order-actions">
+                <select class="status-select" data-pedido-id="${order.id}" style="width:100%; padding: 0.85rem 0.95rem; border: 1px solid var(--border); border-radius: 14px; background: var(--white);">
+                  ${optionsHtml}
+                </select>
+                <button class="btn btn-primario btn-sm update-status-btn" data-pedido-id="${order.id}" ${disableAction ? 'disabled' : ''}>
+                  Cambiar estado
+                </button>
+                ${canCancel ? `<button class="btn btn-secondary btn-sm cancel-order-btn" data-pedido-id="${order.id}" type="button">Cancelar</button>` : ''}
+              </div>
+            </div>
+          </div>`
+      }).join('')
+      container.innerHTML = rows
+      container.querySelectorAll('.update-status-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-pedido-id')
+          const select = document.querySelector(`.status-select[data-pedido-id="${id}"]`)
+          const nuevoEstado = select?.value
+          if (!nuevoEstado) {
+            showNotification('Selecciona un estado válido', 'error')
+            return
+          }
+          try {
+            await window.api.patch(`/api/pedidos/${id}/estado`, { estado: nuevoEstado })
+            showNotification('Estado del pedido actualizado', 'success')
+            loadOrders()
+          } catch (err) {
+            showNotification('Error: ' + err.message, 'error')
+          }
+        })
+      })
+
+      container.querySelectorAll('.cancel-order-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-pedido-id')
+          if (!window.confirm('¿Deseas cancelar este pedido?')) return
+          try {
+            await window.api.patch(`/api/pedidos/${id}/cancelar`, {})
+            showNotification('Pedido cancelado correctamente', 'success')
+            loadOrders()
+          } catch (err) {
+            showNotification('Error: ' + err.message, 'error')
+          }
+        })
+      })
+    }
+
+    async function loadOrders() {
+      try {
+        const response = await window.api.get('/api/pedidos')
+        renderOrders(response.pedidos || [])
+      } catch (err) {
+        document.getElementById('ordersContainer').innerHTML = `<div class="admin-card" style="padding: 2rem; text-align:center; color: var(--error);">No se pudieron cargar los pedidos. ${err.message}</div>`
+      }
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', loadOrders)
+    document.getElementById('filterEstado').addEventListener('change', loadOrders)
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('token')
+      localStorage.removeItem('rol')
+      window.location.href = '/login.html'
+    })
+    document.getElementById('userMenuTrigger').addEventListener('click', e => {
+      e.stopPropagation()
+      document.getElementById('userDropdown').classList.toggle('open')
+    })
+    document.addEventListener('click', () => {
+      document.getElementById('userDropdown').classList.remove('open')
+    })
+
+    if (checkAuth()) {
+      loadOrders()
+    }
+  </script>
+</body>
+</html>

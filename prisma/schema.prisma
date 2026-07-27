@@ -19,6 +19,7 @@ model Usuario {
   banners   Banner[]
   productos Producto[]
   direcciones Direccion[]
+  pedidos   Pedido[]
 }
 
 model Banner {
@@ -65,9 +66,13 @@ model FotoProducto {
 
 model Pedido {
   id            Int           @id @default(autoincrement())
+  usuarioId     Int
+  usuario       Usuario       @relation(fields: [usuarioId], references: [id])
   nombreCliente String
   telefono      String
   direccion     String        @default("")
+  direccionId   Int?
+  direccionObj  Direccion?    @relation(fields: [direccionId], references: [id])
   total         Float
   estado        String        @default("NUEVO")
   creadoEn      DateTime      @default(now())
@@ -81,6 +86,7 @@ model ItemPedido {
   pedido         Pedido   @relation(fields: [pedidoId], references: [id])
   productoId     Int
   producto       Producto @relation(fields: [productoId], references: [id])
+  productoNombre String
   cantidad       Int
   precioUnitario Float
   subtotal       Float
@@ -96,4 +102,5 @@ model Direccion {
   zona      String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  pedidos   Pedido[]
 }

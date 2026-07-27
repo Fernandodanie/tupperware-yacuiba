@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mis Pedidos - TupperWare Yacuiba</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+  <header class="header header--transparent" style="position:sticky;top:0;z-index:100;">
+    <a href="/" class="header-logo">
+      <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 7h20l-2 14H6L4 7z"/>
+        <path d="M4 7L3 4"/>
+        <path d="M10 11v6"/>
+        <path d="M14 11v6"/>
+        <path d="M18 11v6"/>
+      </svg>
+      <span>Tupper</span>Ware Yacuiba
+    </a>
+    <nav class="header-nav" style="gap:1rem;">
+      <a href="/" class="header-nav-link">Inicio</a>
+      <a href="/perfil.html" class="header-nav-link">Mi Perfil</a>
+      <a href="/mis-pedidos.html" class="header-nav-link">Mis Pedidos</a>
+      <button class="btn btn-secondary btn-sm" id="btnCerrarSesion" style="margin-left:0.5rem;">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main class="container" style="max-width:980px;padding:32px 20px;margin:0 auto;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap;">
+      <div>
+        <p class="eyebrow">Cliente</p>
+        <h1 style="margin:0;">Mis pedidos</h1>
+        <p style="margin:10px 0 0;color:var(--text-muted);">Consulta el estado de tus compras recientes.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <div id="ultimaActualizacion" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--bg-gray);border:1px solid var(--border);color:var(--text-muted);font-size:0.9rem;">
+          <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--success);"></span>
+          <span>Última actualización: --</span>
+        </div>
+        <button class="btn btn-primario" id="btnRefrescar" type="button">Actualizar ahora</button>
+      </div>
+    </div>
+
+    <div id="alerta" class="alerta" style="margin-bottom:20px;display:none;"></div>
+
+    <div id="cargando" style="display:none;text-align:center;padding:42px 0;">
+      <div class="spinner-dark spinner-lg" style="margin:0 auto 16px;"></div>
+      <p>Cargando pedidos...</p>
+    </div>
+
+    <div id="sinPedidos" style="display:none;padding:26px;background:var(--bg-gray);border-radius:var(--radius-md);text-align:center;">
+      <p style="margin:0 0 12px;color:var(--text-muted);">Aún no tienes pedidos registrados.</p>
+      <a href="/" class="btn btn-primario">Ver catálogo</a>
+    </div>
+
+    <div id="pedidosList"></div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script>
+    const cargandoEl = document.getElementById('cargando')
+    const pedidosListEl = document.getElementById('pedidosList')
+    const sinPedidosEl = document.getElementById('sinPedidos')
+    const alertaEl = document.getElementById('alerta')
+    const btnRefrescar = document.getElementById('btnRefrescar')
+    const btnCerrarSesion = document.getElementById('btnCerrarSesion')
+    const ultimaActualizacionEl = document.getElementById('ultimaActualizacion')
+    const POLL_INTERVAL_MS = 20000
+
+    function mostrarAlerta(mensaje, tipo = 'error') {
+      alertaEl.textContent = mensaje
+      alertaEl.className = `alerta show alerta-${tipo}`
+      alertaEl.style.display = 'block'
+      if (tipo === 'exito') {
+        setTimeout(() => {
+          alertaEl.style.display = 'none'
+        }, 2600)
+      }
+    }
+
+    function limpiarAlerta() {
+      alertaEl.style.display = 'none'
+      alertaEl.textContent = ''
+      alertaEl.className = 'alerta'
+    }
+
+    function formatearFecha(fecha) {
+      try {
+        return new Date(fecha).toLocaleString('es-BO', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+      } catch (e) {
+        return fecha
+      }
+    }
+
+    function actualizarIndicadorUltimaActualizacion() {
+      const ahora = new Date()
+      const texto = ahora.toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit' })
+      if (ultimaActualizacionEl) {
+        ultimaActualizacionEl.innerHTML = `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--success);"></span><span>Última actualización: ${texto}</span>`
+      }
+    }
+
+    function crearEtiquetaEstado(estado) {
+      const etiquetas = {
+        NUEVO: { label: 'Nuevo', color: 'var(--accent)' },
+        EN_PROCESO: { label: 'En proceso', color: 'var(--coral)' },
+        ENVIADO: { label: 'Enviado', color: 'var(--primary)' },
+        ENTREGADO: { label: 'Entregado', color: 'var(--success)' },
+        CANCELADO: { label: 'Cancelado', color: 'var(--danger)' }
+      }
+      const data = etiquetas[estado] || { label: estado, color: 'var(--text)' }
+      return `<span style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;font-size:0.85rem;font-weight:600;background:${data.color}22;color:${data.color};border:1px solid ${data.color};">${data.label}</span>`
+    }
+
+    function crearItemHtml(item) {
+      return `<div style="display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid var(--border);">
+        <div>
+          <p style="margin:0;font-weight:600;">${item.productoNombre || item.nombre || 'Producto'}</p>
+          <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.9rem;">Cantidad: ${item.cantidad}</p>
+        </div>
+        <div style="text-align:right;font-weight:700;color:var(--text);">Bs ${item.subtotal.toFixed(2)}</div>
+      </div>`
+    }
+
+    function renderPedidos(pedidos) {
+      pedidosListEl.innerHTML = ''
+      if (!pedidos || pedidos.length === 0) {
+        sinPedidosEl.style.display = 'block'
+        pedidosListEl.style.display = 'none'
+        return
+      }
+      sinPedidosEl.style.display = 'none'
+      pedidosListEl.style.display = 'block'
+
+      const fragment = document.createDocumentFragment()
+      pedidos.forEach(pedido => {
+        const pedidoCard = document.createElement('article')
+        pedidoCard.className = 'card'
+        pedidoCard.style.marginBottom = '24px'
+        const pedidoId = Number.isFinite(Number(pedido.id)) && Number(pedido.id) > 0 ? `Pedido #${pedido.id}` : 'Pedido sin identificar'
+        const total = Number.isFinite(Number(pedido.total)) ? Number(pedido.total).toFixed(2) : '0.00'
+        pedidoCard.innerHTML = `
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0 0 4px;font-size:1.1rem;">${pedidoId}</h2>
+              <p style="margin:0;color:var(--text-muted);font-size:0.95rem;">${formatearFecha(pedido.creadoEn || pedido.creadoAt || pedido.creado)}</p>
+            </div>
+            ${crearEtiquetaEstado(pedido.estado)}
+          </div>
+          <div style="display:grid;gap:12px;margin-bottom:16px;">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <div style="min-width:180px;"><strong>Cliente:</strong> ${pedido.nombreCliente || pedido.usuario?.nombre || '-'}</div>
+              <div style="min-width:180px;"><strong>Teléfono:</strong> ${pedido.telefono || pedido.usuario?.telefono || '-'}</div>
+              <div style="min-width:180px;"><strong>Total:</strong> Bs ${total}</div>
+            </div>
+            <div style="padding:16px;background:var(--bg-gray);border-radius:var(--radius-lg);">
+              <p style="margin:0 0 6px;font-weight:600;">Dirección</p>
+              <p style="margin:0;color:var(--text-muted);">${pedido.direccion || 'Sin dirección registrada'}</p>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin:0 0 10px;font-size:1rem;">Productos</h3>
+            ${pedido.items.map(crearItemHtml).join('')}
+          </div>
+          ${['NUEVO', 'EN_PROCESO'].includes(pedido.estado) ? `<div style="margin-top:16px;display:flex;justify-content:flex-end;">
+            <button class="btn btn-secondary btn-sm cancel-order-btn" data-pedido-id="${pedido.id}" type="button">Cancelar pedido</button>
+          </div>` : ''}
+        `
+        fragment.appendChild(pedidoCard)
+      })
+      pedidosListEl.appendChild(fragment)
+      pedidosListEl.querySelectorAll('.cancel-order-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const pedidoId = btn.getAttribute('data-pedido-id')
+          if (!pedidoId || !window.confirm('¿Deseas cancelar este pedido?')) return
+          try {
+            await api.patch(`/api/pedidos/${pedidoId}/cancelar`, {})
+            mostrarAlerta('Pedido cancelado correctamente', 'exito')
+            await cargarPedidos()
+          } catch (err) {
+            mostrarAlerta(err.message || 'No se pudo cancelar el pedido')
+          }
+        })
+      })
+    }
+
+    async function cargarPedidos() {
+      limpiarAlerta()
+      cargandoEl.style.display = 'block'
+      try {
+        const data = await api.pedidos.mios()
+        renderPedidos(data.pedidos)
+        actualizarIndicadorUltimaActualizacion()
+      } catch (err) {
+        if (err.message && err.message.includes('401')) {
+          await api.auth.logout()
+          window.location.href = '/cliente-login.html'
+          return
+        }
+        mostrarAlerta(err.message || 'No se pudo cargar los pedidos')
+      } finally {
+        cargandoEl.style.display = 'none'
+      }
+    }
+
+    btnRefrescar.addEventListener('click', cargarPedidos)
+    btnCerrarSesion.addEventListener('click', async () => {
+      await api.auth.logout()
+      window.location.href = '/'
+    })
+
+    function verificarSesionCliente() {
+      const token = localStorage.getItem('token')
+      const rol = localStorage.getItem('rol')
+      if (!token || rol !== 'CLIENTE') {
+        window.location.href = '/cliente-login.html'
+        return false
+      }
+      return true
+    }
+
+    if (verificarSesionCliente()) {
+      cargarPedidos()
+      setInterval(cargarPedidos, POLL_INTERVAL_MS)
+    }
+  </script>
+</body>
+</html>

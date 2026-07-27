@@ -1,12 +1,22 @@
-const { crear, listar, obtener } = require('./pedidos.service')
+const { crear, listar, listarPorUsuario, obtener, cambiarEstado, cancelarPedido } = require('./pedidos.service')
 
 async function crearPedido(req, res) {
   try {
-    const pedido = await crear(req.body)
+    const pedido = await crear(req.body, req.usuario.id)
     res.status(201).json({ mensaje: 'Pedido creado', pedido })
   } catch (error) {
     console.error('Error crearPedido:', error)
     res.status(400).json({ error: error.message })
+  }
+}
+
+async function listarPedidosUsuario(req, res) {
+  try {
+    const pedidos = await listarPorUsuario(req.usuario.id)
+    res.json({ pedidos })
+  } catch (error) {
+    console.error('Error listarPedidosUsuario:', error)
+    res.status(500).json({ error: 'Error al listar pedidos del usuario' })
   }
 }
 
@@ -26,8 +36,50 @@ async function obtenerPedido(req, res) {
     res.json({ pedido })
   } catch (error) {
     console.error('Error obtenerPedido:', error)
+    if (error.message.includes('inválido')) {
+      return res.status(400).json({ error: error.message })
+    }
     res.status(404).json({ error: error.message })
   }
 }
 
-module.exports = { crearPedido, listarPedidos, obtenerPedido }
+async function cambiarEstadoPedido(req, res) {
+  try {
+    const { estado } = req.body
+    if (!estado) {
+      return res.status(400).json({ error: 'Estado requerido' })
+    }
+    const pedido = await cambiarEstado(req.params.id, estado)
+    res.json({ mensaje: 'Estado actualizado', pedido })
+  } catch (error) {
+    console.error('Error cambiarEstadoPedido:', error)
+    if (error.message.includes('inválido')) {
+      return res.status(400).json({ error: error.message })
+    }
+    if (error.message.includes('no encontrado')) {
+      return res.status(404).json({ error: error.message })
+    }
+    return res.status(400).json({ error: error.message })
+  }
+}
+
+async function cancelarPedidoController(req, res) {
+  try {
+    const pedido = await cancelarPedido(req.params.id, req.usuario?.id, { esAdmin: req.usuario?.rol === 'ADMIN' })
+    res.json({ mensaje: 'Pedido cancelado', pedido })
+  } catch (error) {
+    console.error('Error cancelarPedidoController:', error)
+    if (error.message.includes('inválido')) {
+      return res.status(400).json({ error: error.message })
+    }
+    if (error.message.includes('No tienes permiso')) {
+      return res.status(403).json({ error: error.message })
+    }
+    if (error.message.includes('no encontrado')) {
+      return res.status(404).json({ error: error.message })
+    }
+    return res.status(400).json({ error: error.message })
+  }
+}
+
+module.exports = { crearPedido, listarPedidos, listarPedidosUsuario, obtenerPedido, cambiarEstadoPedido, cancelarPedidoController }

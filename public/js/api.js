@@ -86,4 +86,10 @@ api.direcciones = {
   }
 }
 
+api.pedidos = {
+  async mios() {
+    return await api.get('/api/pedidos/mios')
+  }
+}
+
 window.api = api

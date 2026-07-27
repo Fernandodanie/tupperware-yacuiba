@@ -154,14 +154,38 @@ function renderCarritoItems() {
 
 // ==================== CHECKOUT ====================
 function abrirCheckout() {
+  const token = localStorage.getItem('token');
   cerrarCarrito();
   const modal = document.getElementById('checkoutModal');
-  if (modal) {
-    modal.classList.add('abierto');
-    document.body.style.overflow = 'hidden';
-    renderResumenCheckout();
-    precargaDatosCheckout();
+  if (!modal) return;
+
+  modal.classList.add('abierto');
+  document.body.style.overflow = 'hidden';
+  renderResumenCheckout();
+
+  const alerta = document.getElementById('ckAlerta');
+  const btn = document.getElementById('ckConfirmarBtn');
+
+  if (!token) {
+    if (alerta) {
+      alerta.innerHTML = 'Debes iniciar sesión o registrarte para completar el pedido. <a href="/cliente-login.html" style="color: var(--coral); font-weight: 600;">Iniciar sesión</a> o <a href="/registro.html" style="color: var(--coral); font-weight: 600;">Crear cuenta</a>.'
+      alerta.style.display = 'block';
+    }
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Inicia sesión para continuar';
+    }
+    return;
   }
+
+  if (alerta) {
+    alerta.style.display = 'none';
+  }
+  if (btn) {
+    btn.disabled = false;
+    btn.textContent = 'Confirmar y enviar por WhatsApp';
+  }
+  precargaDatosCheckout();
 }
 
 function cerrarCheckout() {
@@ -244,9 +268,8 @@ function renderSelectorDirecciones(direcciones) {
       <select id="ckDireccion" style="width: 100%; border: 1px solid #dbe2ee; border-radius: 14px; padding: 12px 14px; font-size: 0.95rem; color: var(--carrito-text); background: #f8fbff; cursor: pointer;">
         <option value="">— Elige una dirección (opcional) —</option>`;
   
-  direcciones.forEach((dir, idx) => {
-    const selected = idx === 0 ? ' selected' : '';
-    html += `<option value="${idx}"${selected}>${dir.alias} • ${dir.calle}, ${dir.zona}</option>`;
+  direcciones.forEach((dir) => {
+    html += `<option value="${dir.id}">${dir.alias} • ${dir.calle}, ${dir.zona}</option>`;
   });
   
   html += `
@@ -259,7 +282,6 @@ function renderSelectorDirecciones(direcciones) {
 
   campoDiv.innerHTML = html;
 
-  // Manejar cambios en el selector
   const select = document.getElementById('ckDireccion');
   const otraContainer = document.getElementById('ckDireccionOtraContainer');
   const otraInput = document.getElementById('ckDireccionOtra');
@@ -276,48 +298,55 @@ function renderSelectorDirecciones(direcciones) {
 
 function obtenerDireccionSeleccionada(direcciones) {
   const select = document.getElementById('ckDireccion');
-  if (!select) return '';
+  if (!select) return { direccionTexto: '', direccionId: null };
 
   const valor = select.value;
-  
-  if (valor === '' || valor === 'otra') {
-    // Leer el campo de texto libre si existe
+  if (valor === 'otra') {
     const otraInput = document.getElementById('ckDireccionOtra');
-    return otraInput ? otraInput.value.trim() : '';
+    return { direccionTexto: otraInput ? otraInput.value.trim() : '', direccionId: null };
   }
 
-  // Obtener la dirección seleccionada del índice
-  const idx = parseInt(valor);
-  if (idx >= 0 && idx < direcciones.length) {
-    const dir = direcciones[idx];
-    return `${dir.calle}, ${dir.zona}`;
+  if (valor === '') {
+    return { direccionTexto: '', direccionId: null };
   }
 
-  return '';
+  const dirId = parseInt(valor)
+  const dir = direcciones.find(d => d.id === dirId)
+  if (dir) {
+    return {
+      direccionTexto: `${dir.calle}, ${dir.zona}${dir.referencia ? ` (${dir.referencia})` : ''}`,
+      direccionId: dir.id
+    }
+  }
+
+  return { direccionTexto: '', direccionId: null };
 }
 
 async function confirmarPedido() {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    alertCheckout('Debes iniciar sesión o registrarte para completar el pedido.');
+    return;
+  }
+
   const nombre = document.getElementById('ckNombre')?.value.trim();
   const telefono = document.getElementById('ckTelefono')?.value.trim();
-  
-  // Obtener dirección (puede ser del selector o del input de texto libre)
+
   let direccion = '';
+  let direccionId = null;
   const selectEl = document.getElementById('ckDireccion');
-  
+
   if (selectEl?.tagName === 'SELECT') {
-    // Si es un selector (usuario logueado con direcciones)
-    const token = localStorage.getItem('token');
-    if (token) {
-      try {
-        const direcciones = await api.direcciones.listar();
-        direccion = obtenerDireccionSeleccionada(direcciones);
-      } catch (err) {
-        console.error('Error obteniendo dirección:', err);
-        direccion = '';
-      }
+    try {
+      const direcciones = await api.direcciones.listar();
+      const seleccion = obtenerDireccionSeleccionada(direcciones);
+      direccion = seleccion.direccionTexto;
+      direccionId = seleccion.direccionId;
+    } catch (err) {
+      console.error('Error obteniendo dirección:', err);
+      direccion = document.getElementById('ckDireccion')?.value.trim() || '';
     }
   } else {
-    // Si es un input de texto (usuario invitado)
     direccion = document.getElementById('ckDireccion')?.value.trim() || '';
   }
 
@@ -327,7 +356,6 @@ async function confirmarPedido() {
   const carrito = getCarrito();
   if (carrito.length === 0) { alertCheckout('El carrito está vacío'); return; }
 
-  const { total } = getTotales();
   const btn = document.getElementById('ckConfirmarBtn');
   if (btn) { btn.disabled = true; btn.textContent = 'Procesando...'; }
 
@@ -338,20 +366,18 @@ async function confirmarPedido() {
       precioUnitario: i.precio
     }));
 
-    const r = await fetch('/api/pedidos', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nombreCliente: nombre, telefono, direccion, items, total })
+    const d = await window.api.post('/api/pedidos', {
+      direccion,
+      direccionId,
+      items
     });
-
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || 'Error al procesar');
 
     const pedidoId = d.pedido.id;
     const lineas = carrito.map(i =>
       `• ${i.nombre} x${i.cantidad} = Bs. ${(i.precio * i.cantidad).toFixed(2)}`
     ).join('\n');
 
+    const total = getTotales().total;
     const mensaje = `Hola! Acabo de realizar el Pedido #${pedidoId} en TupperWare Yacuiba 🛍️\n\n` +
       `*Datos:*\nNombre: ${nombre}\nTeléfono: ${telefono}\n${direccion ? `Dirección: ${direccion}\n` : ''}` +
       `\n*Productos:*\n${lineas}\n\n*Total: Bs. ${total.toFixed(2)}*\n\n¡Por favor confirmar disponibilidad!`;
