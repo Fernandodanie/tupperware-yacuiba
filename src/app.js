@@ -17,6 +17,8 @@ app.use('/api/direcciones', require('./modules/direcciones/direcciones.routes'))
 app.use('/api/banner', require('./modules/banner/banner.routes'))
 app.use('/api/categorias', require('./modules/categorias/categorias.routes'))
 app.use('/api/productos', require('./modules/productos/productos.routes'))
+app.use('/api/favoritos', require('./modules/favoritos/favoritos.routes'))
+app.use('/api/cupones', require('./modules/cupones/cupones.routes'))
 app.use('/api/pedidos', require('./modules/pedidos/pedidos.routes'))
 
 app.use((err, req, res, next) => {

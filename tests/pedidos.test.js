@@ -73,6 +73,38 @@ describe('Pedidos API', () => {
     expect(resOther.body.pedidos.every(p => p.usuarioId !== clienteId)).toBe(true)
   })
 
+  test('GET /api/pedidos/mios acepta filtro por estado', async () => {
+    const createRes = await request(app)
+      .post('/api/pedidos')
+      .set('Authorization', `Bearer ${clienteToken}`)
+      .send({ items: [{ productoId: productId, nombre: 'Test Producto', cantidad: 1, precioUnitario: 10.5 }] })
+
+    const pedidoId = createRes.body.pedido.id
+
+    await request(app)
+      .patch(`/api/pedidos/${pedidoId}/estado`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ estado: 'EN_PROCESO' })
+
+    await request(app)
+      .patch(`/api/pedidos/${pedidoId}/estado`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ estado: 'ENVIADO' })
+
+    await request(app)
+      .patch(`/api/pedidos/${pedidoId}/estado`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ estado: 'ENTREGADO' })
+
+    const res = await request(app)
+      .get('/api/pedidos/mios?estado=ENTREGADO')
+      .set('Authorization', `Bearer ${clienteToken}`)
+
+    expect(res.status).toBe(200)
+    expect(Array.isArray(res.body.pedidos)).toBe(true)
+    expect(res.body.pedidos.every(p => p.estado === 'ENTREGADO')).toBe(true)
+  })
+
   test('GET /api/pedidos/:id con id inválido retorna 400', async () => {
     const res = await request(app)
       .get('/api/pedidos/not-a-number')

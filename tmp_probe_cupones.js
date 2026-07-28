@@ -1,0 +1,11 @@
+require('dotenv').config({ path: '.env.test' })
+const request = require('supertest')
+const app = require('./src/app')
+const jwt = require('jsonwebtoken')
+;(async () => {
+  const reg = await request(app).post('/api/auth/registro').send({ nombre: 'Tmp Admin', telefono: '5558880999', password: 'AdminPass123' })
+  const token = jwt.sign({ id: reg.body.usuario.id, nombre: reg.body.usuario.nombre, rol: 'ADMIN' }, process.env.JWT_SECRET, { expiresIn: '7d' })
+  const res = await request(app).post('/api/cupones').set('Authorization', `Bearer ${token}`).send({ codigo: 'X', descripcion: 'd', porcentajeDescuento: 10, activo: true, fechaVencimiento: '2030-12-31T23:59:59.000Z', usosMaximos: 5 })
+  console.log('status', res.status)
+  console.log(JSON.stringify(res.body, null, 2))
+})().catch(err => { console.error(err); process.exit(1) })

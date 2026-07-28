@@ -1,4 +1,9 @@
 const prisma = require('../../config/database')
+const { validar: validarCupon, consumir: consumirCupon } = require('../cupones/cupones.service')
+
+function roundCurrency(value) {
+  return Math.round((value + Number.EPSILON) * 100) / 100
+}
 
 function parsePositiveInt(value, fieldName) {
   const parsed = Number.parseInt(String(value), 10)
@@ -23,7 +28,7 @@ if (process.env.NODE_ENV === 'test') {
   }
 
   async function crear(data, usuarioId) {
-    const { direccion, direccionId, items } = data
+    const { direccion, direccionId, items, cuponCodigo } = data
 
     if (!usuarioId || !items || items.length === 0) {
       throw new Error('Datos incompletos')
@@ -50,7 +55,17 @@ if (process.env.NODE_ENV === 'test') {
       }
     })
 
-    const totalCalc = itemsData.reduce((sum, item) => sum + item.subtotal, 0)
+    const subtotalCalc = roundCurrency(itemsData.reduce((sum, item) => sum + item.subtotal, 0))
+    let cuponAplicado = null
+    let descuentoAplicado = 0
+
+    if (cuponCodigo) {
+      cuponAplicado = await validarCupon(cuponCodigo)
+      descuentoAplicado = roundCurrency(subtotalCalc * (cuponAplicado.porcentajeDescuento / 100))
+      await consumirCupon(cuponCodigo)
+    }
+
+    const totalCalc = roundCurrency(subtotalCalc - descuentoAplicado)
     const pedido = {
       id: nextPedidoId++,
       usuarioId: usuario.id,
@@ -63,6 +78,9 @@ if (process.env.NODE_ENV === 'test') {
       telefono: usuario.telefono,
       direccion: direccion?.trim() || '',
       direccionId: direccionId ? parsePositiveInt(direccionId, 'ID de dirección') : null,
+      cuponId: cuponAplicado?.id || null,
+      subtotal: subtotalCalc,
+      descuentoAplicado,
       total: totalCalc,
       estado: 'NUEVO',
       creadoEn: new Date(),
@@ -80,10 +98,17 @@ if (process.env.NODE_ENV === 'test') {
       .map(formatPedido)
   }
 
-  async function listarPorUsuario(usuarioId) {
+  async function listarPorUsuario(usuarioId, { estado = null, desde = null, hasta = null } = {}) {
     const usuarioIdNum = parsePositiveInt(usuarioId, 'ID de usuario')
+    const estadoNormalizado = estado ? String(estado).toUpperCase() : null
+    const desdeDate = desde ? new Date(desde) : null
+    const hastaDate = hasta ? new Date(hasta) : null
+
     return Array.from(pedidos.values())
       .filter(pedido => pedido.usuarioId === usuarioIdNum)
+      .filter(pedido => !estadoNormalizado || pedido.estado === estadoNormalizado)
+      .filter(pedido => !desdeDate || new Date(pedido.creadoEn) >= desdeDate)
+      .filter(pedido => !hastaDate || new Date(pedido.creadoEn) <= hastaDate)
       .sort((a, b) => b.id - a.id)
       .map(formatPedido)
   }
@@ -155,7 +180,7 @@ if (process.env.NODE_ENV === 'test') {
   module.exports = { crear, listar, listarPorUsuario, obtener, cambiarEstado, cancelarPedido }
 } else {
   async function crear(data, usuarioId) {
-    const { direccion, direccionId, items } = data
+    const { direccion, direccionId, items, cuponCodigo } = data
 
     if (!usuarioId || !items || items.length === 0) {
       throw new Error('Datos incompletos')
@@ -206,7 +231,17 @@ if (process.env.NODE_ENV === 'test') {
       })
     }
 
-    const totalCalc = itemsData.reduce((sum, item) => sum + item.subtotal, 0)
+    const subtotalCalc = roundCurrency(itemsData.reduce((sum, item) => sum + item.subtotal, 0))
+    let cuponAplicado = null
+    let descuentoAplicado = 0
+
+    if (cuponCodigo) {
+      cuponAplicado = await validarCupon(cuponCodigo)
+      descuentoAplicado = roundCurrency(subtotalCalc * (cuponAplicado.porcentajeDescuento / 100))
+      await consumirCupon(cuponCodigo)
+    }
+
+    const totalCalc = roundCurrency(subtotalCalc - descuentoAplicado)
 
     const pedido = await prisma.pedido.create({
       data: {
@@ -215,6 +250,9 @@ if (process.env.NODE_ENV === 'test') {
         telefono: usuario.telefono,
         direccion: direccionTexto,
         ...(direccionIdNum ? { direccionId: direccionIdNum } : {}),
+        ...(cuponAplicado ? { cuponId: cuponAplicado.id } : {}),
+        subtotal: subtotalCalc,
+        descuentoAplicado,
         total: totalCalc,
         estado: 'NUEVO',
         items: {
@@ -223,6 +261,7 @@ if (process.env.NODE_ENV === 'test') {
       },
       include: {
         usuario: { select: { id: true, nombre: true, telefono: true } },
+        cupon: { select: { id: true, codigo: true, porcentajeDescuento: true } },
         items: {
           include: {
             producto: { select: { id: true, nombre: true } }
@@ -252,6 +291,7 @@ if (process.env.NODE_ENV === 'test') {
     return await prisma.pedido.findMany({
       include: {
         usuario: { select: { id: true, nombre: true, telefono: true } },
+        cupon: { select: { id: true, codigo: true, porcentajeDescuento: true } },
         items: {
           include: {
             producto: { select: { id: true, nombre: true } }
@@ -262,12 +302,29 @@ if (process.env.NODE_ENV === 'test') {
     })
   }
 
-  async function listarPorUsuario(usuarioId) {
+  async function listarPorUsuario(usuarioId, { estado = null, desde = null, hasta = null } = {}) {
     const usuarioIdNum = parsePositiveInt(usuarioId, 'ID de usuario')
+    const where = { usuarioId: usuarioIdNum }
+
+    if (estado) {
+      where.estado = String(estado).toUpperCase()
+    }
+
+    if (desde || hasta) {
+      where.creadoEn = {}
+      if (desde) {
+        where.creadoEn.gte = new Date(desde)
+      }
+      if (hasta) {
+        where.creadoEn.lte = new Date(hasta)
+      }
+    }
+
     return await prisma.pedido.findMany({
-      where: { usuarioId: usuarioIdNum },
+      where,
       include: {
         usuario: { select: { id: true, nombre: true, telefono: true } },
+        cupon: { select: { id: true, codigo: true, porcentajeDescuento: true } },
         items: {
           include: {
             producto: { select: { id: true, nombre: true } }
@@ -284,6 +341,7 @@ if (process.env.NODE_ENV === 'test') {
       where: { id: pedidoId },
       include: {
         usuario: { select: { id: true, nombre: true, telefono: true } },
+        cupon: { select: { id: true, codigo: true, porcentajeDescuento: true } },
         items: {
           include: {
             producto: { select: { id: true, nombre: true } }
@@ -333,6 +391,7 @@ if (process.env.NODE_ENV === 'test') {
       data: { estado: estadoDeseado },
       include: {
         usuario: { select: { id: true, nombre: true, telefono: true } },
+        cupon: { select: { id: true, codigo: true, porcentajeDescuento: true } },
         items: {
           include: {
             producto: { select: { id: true, nombre: true } }
@@ -389,6 +448,7 @@ if (process.env.NODE_ENV === 'test') {
       data: { estado: 'CANCELADO' },
       include: {
         usuario: { select: { id: true, nombre: true, telefono: true } },
+        cupon: { select: { id: true, codigo: true, porcentajeDescuento: true } },
         items: {
           include: {
             producto: { select: { id: true, nombre: true } }

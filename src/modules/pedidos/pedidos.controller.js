@@ -12,7 +12,8 @@ async function crearPedido(req, res) {
 
 async function listarPedidosUsuario(req, res) {
   try {
-    const pedidos = await listarPorUsuario(req.usuario.id)
+    const { estado, desde, hasta } = req.query
+    const pedidos = await listarPorUsuario(req.usuario.id, { estado, desde, hasta })
     res.json({ pedidos })
   } catch (error) {
     console.error('Error listarPedidosUsuario:', error)

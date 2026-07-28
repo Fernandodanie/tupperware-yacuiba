@@ -64,6 +64,12 @@ Resumen de endpoints y uso cliente para obtener y actualizar perfil de clientes 
   - Validación de formato inválido.
   - Verificación de que password nunca se expone.
 
+## Favoritos
+- Endpoint protegido: GET /api/favoritos, POST /api/favoritos, DELETE /api/favoritos/:productoId
+- Requiere JWT de cliente para listar/agregar/eliminar.
+- Cada usuario puede marcar un producto como favorito una sola vez (constraint unique por usuario/producto).
+- En el catálogo, el botón de corazón permite alternar el estado y el perfil muestra la lista guardada.
+
 ## Próximos pasos recomendados
 - Implementar cambio de contraseña (endpoint PUT /api/usuarios/me/password).
 - Agregar opción de confirmar cambios de teléfono vía SMS.

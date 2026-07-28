@@ -61,6 +61,12 @@
 
       <div style="margin-top:40px;padding-top:28px;border-top:1px solid var(--border);">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <h2 style="font-size:1.2rem;margin:0;">Mis Favoritos</h2>
+        </div>
+
+        <div id="listaFavoritos" class="favoritos-list" style="margin-bottom:28px;"></div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
           <h2 style="font-size:1.2rem;margin:0;">Mis Direcciones</h2>
           <span id="countDirecciones" style="background:var(--accent);color:white;padding:4px 8px;border-radius:var(--radius-sm);font-size:0.85rem;">0/3</span>
         </div>
@@ -128,6 +134,7 @@
     const listaDirsEl = document.getElementById('listaDirecciones')
     const sinDirsEl = document.getElementById('sinDirecciones')
     const dirsListEl = document.getElementById('direccionesList')
+    const listaFavoritosEl = document.getElementById('listaFavoritos')
     const formDirDiv = document.getElementById('formDireccionDiv')
     const formDirEl = document.getElementById('formDireccion')
     const btnAgrDirs = document.querySelectorAll('[id^="btnAgregarDireccion"]')
@@ -250,6 +257,7 @@
         document.getElementById('editTelefono').value = data.telefono
 
         await cargarDirecciones()
+        await cargarFavoritosPerfil()
 
         cargandoEl.style.display = 'none'
         contenidoEl.style.display = 'block'
@@ -273,6 +281,44 @@
         actualizarListaDirecciones()
       } catch (err) {
         mostrarAlerta(err.message || 'Error al cargar direcciones')
+      }
+    }
+
+    async function cargarFavoritosPerfil() {
+      try {
+        const res = await api.favoritos.listar()
+        const favoritos = res.favoritos || []
+        if (!favoritos.length) {
+          listaFavoritosEl.innerHTML = '<div class="favorito-card"><div class="favorito-info"><span class="favorito-name">Aún no guardaste favoritos</span><span class="favorito-meta">Podés marcar productos desde el catálogo.</span></div></div>'
+          return
+        }
+
+        listaFavoritosEl.innerHTML = favoritos.map(f => `
+          <div class="favorito-card">
+            <div class="favorito-info">
+              <span class="favorito-name">${f.producto?.nombre || 'Producto'}</span>
+              <span class="favorito-meta">${f.producto?.categoria?.nombre || ''}</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+              <a class="btn btn-secondary" href="/producto.html?id=${f.productoId}">Ver producto</a>
+              <button type="button" class="btn btn-secondary" onclick="eliminarFavorito(${f.productoId})">Quitar</button>
+            </div>
+          </div>
+        `).join('')
+      } catch (err) {
+        listaFavoritosEl.innerHTML = '<div class="favorito-card"><div class="favorito-info"><span class="favorito-name">No se pudieron cargar tus favoritos</span><span class="favorito-meta">Intentá nuevamente más tarde.</span></div></div>'
+      }
+    }
+
+    async function eliminarFavorito(productoId) {
+      if (!confirm('¿Querés quitar este producto de tus favoritos?')) return
+
+      try {
+        await api.favoritos.eliminar(productoId)
+        mostrarAlerta('Favorito eliminado', 'exito')
+        await cargarFavoritosPerfil()
+      } catch (err) {
+        mostrarAlerta(err.message || 'Error al quitar favorito')
       }
     }
 

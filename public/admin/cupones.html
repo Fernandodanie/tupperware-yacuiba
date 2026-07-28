@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cupones · Admin</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <header class="admin-topbar">
+      <div class="topbar-left"><div class="topbar-brand">Tupper<span>Ware</span></div></div>
+      <nav class="topbar-nav">
+        <a href="/admin/dashboard.html" class="pill">Dashboard</a>
+        <a href="/admin/productos.html" class="pill">Productos</a>
+        <a href="/admin/pedidos.html" class="pill">Pedidos</a>
+        <a href="/admin/cupones.html" class="pill activo">Cupones</a>
+      </nav>
+      <div class="topbar-right">
+        <div class="user-avatar">A</div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-content">
+        <section class="admin-section active">
+          <div class="section-header">
+            <div>
+              <h2>Gestión de cupones</h2>
+              <p>Creá descuentos para el checkout y controlá su uso</p>
+            </div>
+          </div>
+
+          <div class="admin-card" style="padding:20px;">
+            <div style="display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 16px;">
+              <div>
+                <label for="cuponCodigo">Código</label>
+                <input id="cuponCodigo" type="text" placeholder="VERANO10" style="width:100%;margin-top:6px;">
+              </div>
+              <div>
+                <label for="cuponPorcentaje">Porcentaje</label>
+                <input id="cuponPorcentaje" type="number" min="1" max="100" value="10" style="width:100%;margin-top:6px;">
+              </div>
+              <div>
+                <label for="cuponVencimiento">Vencimiento</label>
+                <input id="cuponVencimiento" type="date" style="width:100%;margin-top:6px;">
+              </div>
+              <div>
+                <label for="cuponUsos">Usos máximos</label>
+                <input id="cuponUsos" type="number" min="1" value="10" style="width:100%;margin-top:6px;">
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center; margin-bottom:16px;">
+              <input id="cuponActivo" type="checkbox" checked>
+              <label for="cuponActivo">Activo</label>
+              <button class="btn btn-primario btn-sm" id="addCuponBtn">Crear cupón</button>
+            </div>
+            <div id="cuponesTableContainer"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    function showNotification(message, type = 'info') {
+      document.querySelectorAll('.admin-notification').forEach(n => n.remove());
+      const n = document.createElement('div'); n.className = `admin-notification ${type}`;
+      n.innerHTML = `<span>${message}</span>`; document.body.appendChild(n);
+      setTimeout(() => n.remove(), 3000);
+    }
+
+    async function loadCupones() {
+      try {
+        const response = await window.api.get('/api/cupones');
+        renderCupones(response.cupones || []);
+      } catch (error) {
+        showNotification('Error al cargar cupones', 'error');
+      }
+    }
+
+    function renderCupones(cupones) {
+      const container = document.getElementById('cuponesTableContainer');
+      if (!container) return;
+      if (!cupones.length) { container.innerHTML = '<p style="color: var(--text-soft);">No hay cupones creados todavía.</p>'; return }
+      container.innerHTML = `
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Descuento</th>
+                <th>Estado</th>
+                <th>Usos</th>
+                <th>Vencimiento</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${cupones.map(c => `
+                <tr>
+                  <td><strong>${c.codigo}</strong><br><small>${c.descripcion || 'Sin descripción'}</small></td>
+                  <td>${c.porcentajeDescuento}%</td>
+                  <td>${c.activo ? 'Activo' : 'Inactivo'}</td>
+                  <td>${c.usosActuales}/${c.usosMaximos ?? '∞'}</td>
+                  <td>${c.fechaVencimiento ? new Date(c.fechaVencimiento).toLocaleDateString('es-ES') : 'Sin límite'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    document.getElementById('addCuponBtn').addEventListener('click', async () => {
+      const codigo = document.getElementById('cuponCodigo').value.trim().toUpperCase();
+      const porcentaje = document.getElementById('cuponPorcentaje').value;
+      const fechaVencimiento = document.getElementById('cuponVencimiento').value;
+      const usosMaximos = document.getElementById('cuponUsos').value;
+      const activo = document.getElementById('cuponActivo').checked;
+
+      if (!codigo) { showNotification('Ingresá un código para el cupón', 'error'); return }
+
+      try {
+        await window.api.post('/api/cupones', {
+          codigo,
+          descripcion: `Cupón ${codigo}`,
+          porcentajeDescuento: Number(porcentaje),
+          activo,
+          fechaVencimiento: fechaVencimiento ? new Date(fechaVencimiento).toISOString() : null,
+          usosMaximos: usosMaximos ? Number(usosMaximos) : null
+        });
+        showNotification('Cupón creado correctamente', 'success');
+        document.getElementById('cuponCodigo').value = '';
+        document.getElementById('cuponPorcentaje').value = '10';
+        document.getElementById('cuponVencimiento').value = '';
+        document.getElementById('cuponUsos').value = '10';
+        loadCupones();
+      } catch (error) {
+        showNotification('Error: ' + error.message, 'error');
+      }
+    });
+
+    // init
+    loadCupones();
+  </script>
+</body>
+</html>

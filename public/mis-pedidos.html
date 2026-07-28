@@ -55,19 +55,28 @@
       <a href="/" class="btn btn-primario">Ver catálogo</a>
     </div>
 
-    <div id="pedidosList"></div>
+    <div class="ordenes-selector" role="tablist" aria-label="Resumen de pedidos" style="margin-bottom:20px;">
+      <button class="ordenes-tab is-active" data-view="activos" type="button">Pedidos activos</button>
+      <button class="ordenes-tab" data-view="historial" type="button">Historial</button>
+    </div>
+
+    <div id="seccionActivos" class="ordenes-seccion"></div>
+    <div id="seccionHistorial" class="ordenes-seccion" style="display:none;"></div>
   </main>
 
   <script src="/js/api.js"></script>
   <script>
     const cargandoEl = document.getElementById('cargando')
-    const pedidosListEl = document.getElementById('pedidosList')
+    const seccionActivosEl = document.getElementById('seccionActivos')
+    const seccionHistorialEl = document.getElementById('seccionHistorial')
     const sinPedidosEl = document.getElementById('sinPedidos')
     const alertaEl = document.getElementById('alerta')
     const btnRefrescar = document.getElementById('btnRefrescar')
     const btnCerrarSesion = document.getElementById('btnCerrarSesion')
     const ultimaActualizacionEl = document.getElementById('ultimaActualizacion')
+    const tabs = Array.from(document.querySelectorAll('.ordenes-tab'))
     const POLL_INTERVAL_MS = 20000
+    let vistaActual = 'activos'
 
     function mostrarAlerta(mensaje, tipo = 'error') {
       alertaEl.textContent = mensaje
@@ -94,6 +103,14 @@
       }
     }
 
+    function formatearFechaCorta(fecha) {
+      try {
+        return new Date(fecha).toLocaleDateString('es-BO', { day: '2-digit', month: 'short', year: 'numeric' })
+      } catch (e) {
+        return fecha
+      }
+    }
+
     function actualizarIndicadorUltimaActualizacion() {
       const ahora = new Date()
       const texto = ahora.toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit' })
@@ -102,76 +119,123 @@
       }
     }
 
-    function crearEtiquetaEstado(estado) {
+    function obtenerEtiquetaEstado(estado) {
       const etiquetas = {
-        NUEVO: { label: 'Nuevo', color: 'var(--accent)' },
-        EN_PROCESO: { label: 'En proceso', color: 'var(--coral)' },
-        ENVIADO: { label: 'Enviado', color: 'var(--primary)' },
-        ENTREGADO: { label: 'Entregado', color: 'var(--success)' },
-        CANCELADO: { label: 'Cancelado', color: 'var(--danger)' }
+        NUEVO: { label: 'Nuevo', className: 'badge-info' },
+        EN_PROCESO: { label: 'En proceso', className: 'badge-warning' },
+        ENVIADO: { label: 'Enviado', className: 'badge-info' },
+        ENTREGADO: { label: 'Entregado', className: 'badge-success' },
+        CANCELADO: { label: 'Cancelado', className: 'badge-error' }
       }
-      const data = etiquetas[estado] || { label: estado, color: 'var(--text)' }
-      return `<span style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;font-size:0.85rem;font-weight:600;background:${data.color}22;color:${data.color};border:1px solid ${data.color};">${data.label}</span>`
+      const data = etiquetas[estado] || { label: estado, className: 'badge-neutral' }
+      return `<span class="badge ${data.className}">${data.label}</span>`
     }
 
     function crearItemHtml(item) {
-      return `<div style="display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid var(--border);">
+      return `<div class="ordenes-producto">
         <div>
-          <p style="margin:0;font-weight:600;">${item.productoNombre || item.nombre || 'Producto'}</p>
-          <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.9rem;">Cantidad: ${item.cantidad}</p>
+          <p>${item.productoNombre || item.nombre || 'Producto'}</p>
+          <span>Cantidad: ${item.cantidad} · Precio unitario: Bs ${Number(item.precioUnitario || 0).toFixed(2)}</span>
         </div>
-        <div style="text-align:right;font-weight:700;color:var(--text);">Bs ${item.subtotal.toFixed(2)}</div>
+        <strong>Bs ${Number(item.subtotal || 0).toFixed(2)}</strong>
       </div>`
     }
 
-    function renderPedidos(pedidos) {
-      pedidosListEl.innerHTML = ''
+    function obtenerHistorialPedido(pedido) {
+      if (Array.isArray(pedido.cambios) && pedido.cambios.length) return pedido.cambios
+      if (Array.isArray(pedido.historialCambios) && pedido.historialCambios.length) return pedido.historialCambios
+      return [
+        { label: 'Creado', fecha: pedido.creadoEn || pedido.creadoAt || pedido.creado },
+        { label: 'Última actualización', fecha: pedido.actualizadoEn || pedido.creadoEn || pedido.creadoAt || pedido.creado }
+      ]
+    }
+
+    function crearDetallePedido(pedido) {
+      const historial = obtenerHistorialPedido(pedido)
+      const detalleItems = (pedido.items || []).map(crearItemHtml).join('')
+      const detalle = `
+        <div class="ordenes-detalle">
+          <div class="ordenes-detalle-block">
+            <h4>Detalle del pedido</h4>
+            <div class="ordenes-meta-grid">
+              <div><strong>Dirección</strong><p>${pedido.direccion || 'Sin dirección registrada'}</p></div>
+              <div><strong>Total</strong><p>Bs ${Number(pedido.total || 0).toFixed(2)}</p></div>
+              <div><strong>Cliente</strong><p>${pedido.nombreCliente || pedido.usuario?.nombre || '-'}</p></div>
+              <div><strong>Teléfono</strong><p>${pedido.telefono || pedido.usuario?.telefono || '-'}</p></div>
+            </div>
+            <div class="ordenes-productos-list">${detalleItems || '<p class="ordenes-vacio">Sin productos registrados.</p>'}</div>
+          </div>
+          <div class="ordenes-detalle-block">
+            <h4>Historial</h4>
+            <ul class="ordenes-historial">
+              ${historial.map(item => `<li><span>${item.label}</span><strong>${formatearFecha(item.fecha)}</strong></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `
+      return detalle
+    }
+
+    function renderPedidoCard(pedido) {
+      const pedidoId = Number.isFinite(Number(pedido.id)) && Number(pedido.id) > 0 ? `Pedido #${pedido.id}` : 'Pedido sin identificar'
+      const total = Number.isFinite(Number(pedido.total)) ? Number(pedido.total).toFixed(2) : '0.00'
+      const esFinal = ['ENTREGADO', 'CANCELADO'].includes(pedido.estado)
+      const esCancelable = ['NUEVO', 'EN_PROCESO'].includes(pedido.estado)
+      const idDetalle = `detalle-${pedido.id}`
+      const detalleHtml = crearDetallePedido(pedido)
+      return `
+        <article class="card ordenes-card ${esFinal ? 'ordenes-card--final' : ''}">
+          <div class="ordenes-card-header">
+            <div>
+              <h2>${pedidoId}</h2>
+              <p>${formatearFecha(pedido.creadoEn || pedido.creadoAt || pedido.creado)}</p>
+            </div>
+            ${obtenerEtiquetaEstado(pedido.estado)}
+          </div>
+          <div class="ordenes-card-summary">
+            <div><strong>Estado</strong><span>${esFinal ? 'Finalizado' : 'En curso'}</span></div>
+            <div><strong>Total</strong><span>Bs ${total}</span></div>
+            <div><strong>Productos</strong><span>${(pedido.items || []).length}</span></div>
+          </div>
+          <div class="ordenes-card-actions">
+            <button class="btn btn-secondary btn-sm ordenes-toggle" data-target="${idDetalle}" type="button">${document.getElementById(idDetalle) ? 'Ocultar detalle' : 'Ver detalle'}</button>
+            ${esCancelable ? `<button class="btn btn-secondary btn-sm cancel-order-btn" data-pedido-id="${pedido.id}" type="button">Cancelar pedido</button>` : ''}
+          </div>
+          <div id="${idDetalle}" class="ordenes-detalle-wrapper" style="display:none;">${detalleHtml}</div>
+        </article>
+      `
+    }
+
+    function renderSeccion(pedidos, contenedor, tipo) {
+      contenedor.innerHTML = ''
       if (!pedidos || pedidos.length === 0) {
-        sinPedidosEl.style.display = 'block'
-        pedidosListEl.style.display = 'none'
+        const vacio = document.createElement('div')
+        vacio.className = 'ordenes-vacio-card'
+        vacio.innerHTML = `<p>${tipo === 'activos' ? 'No tienes pedidos en curso por el momento.' : 'Aún no cerraste ningún pedido.'}</p>`
+        contenedor.appendChild(vacio)
         return
       }
-      sinPedidosEl.style.display = 'none'
-      pedidosListEl.style.display = 'block'
 
       const fragment = document.createDocumentFragment()
       pedidos.forEach(pedido => {
-        const pedidoCard = document.createElement('article')
-        pedidoCard.className = 'card'
-        pedidoCard.style.marginBottom = '24px'
-        const pedidoId = Number.isFinite(Number(pedido.id)) && Number(pedido.id) > 0 ? `Pedido #${pedido.id}` : 'Pedido sin identificar'
-        const total = Number.isFinite(Number(pedido.total)) ? Number(pedido.total).toFixed(2) : '0.00'
-        pedidoCard.innerHTML = `
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
-            <div>
-              <h2 style="margin:0 0 4px;font-size:1.1rem;">${pedidoId}</h2>
-              <p style="margin:0;color:var(--text-muted);font-size:0.95rem;">${formatearFecha(pedido.creadoEn || pedido.creadoAt || pedido.creado)}</p>
-            </div>
-            ${crearEtiquetaEstado(pedido.estado)}
-          </div>
-          <div style="display:grid;gap:12px;margin-bottom:16px;">
-            <div style="display:flex;gap:12px;flex-wrap:wrap;">
-              <div style="min-width:180px;"><strong>Cliente:</strong> ${pedido.nombreCliente || pedido.usuario?.nombre || '-'}</div>
-              <div style="min-width:180px;"><strong>Teléfono:</strong> ${pedido.telefono || pedido.usuario?.telefono || '-'}</div>
-              <div style="min-width:180px;"><strong>Total:</strong> Bs ${total}</div>
-            </div>
-            <div style="padding:16px;background:var(--bg-gray);border-radius:var(--radius-lg);">
-              <p style="margin:0 0 6px;font-weight:600;">Dirección</p>
-              <p style="margin:0;color:var(--text-muted);">${pedido.direccion || 'Sin dirección registrada'}</p>
-            </div>
-          </div>
-          <div>
-            <h3 style="margin:0 0 10px;font-size:1rem;">Productos</h3>
-            ${pedido.items.map(crearItemHtml).join('')}
-          </div>
-          ${['NUEVO', 'EN_PROCESO'].includes(pedido.estado) ? `<div style="margin-top:16px;display:flex;justify-content:flex-end;">
-            <button class="btn btn-secondary btn-sm cancel-order-btn" data-pedido-id="${pedido.id}" type="button">Cancelar pedido</button>
-          </div>` : ''}
-        `
-        fragment.appendChild(pedidoCard)
+        const card = document.createElement('div')
+        card.innerHTML = renderPedidoCard(pedido)
+        fragment.appendChild(card.firstElementChild)
       })
-      pedidosListEl.appendChild(fragment)
-      pedidosListEl.querySelectorAll('.cancel-order-btn').forEach(btn => {
+      contenedor.appendChild(fragment)
+
+      contenedor.querySelectorAll('.ordenes-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-target')
+          const target = document.getElementById(targetId)
+          if (!target) return
+          const isOpen = target.style.display === 'block'
+          target.style.display = isOpen ? 'none' : 'block'
+          btn.textContent = isOpen ? 'Ver detalle' : 'Ocultar detalle'
+        })
+      })
+
+      contenedor.querySelectorAll('.cancel-order-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
           const pedidoId = btn.getAttribute('data-pedido-id')
           if (!pedidoId || !window.confirm('¿Deseas cancelar este pedido?')) return
@@ -184,6 +248,34 @@
           }
         })
       })
+    }
+
+    function renderPedidos(pedidos) {
+      const activos = (pedidos || []).filter(pedido => ['NUEVO', 'EN_PROCESO', 'ENVIADO'].includes(pedido.estado))
+      const historial = (pedidos || []).filter(pedido => ['ENTREGADO', 'CANCELADO'].includes(pedido.estado))
+
+      if ((!pedidos || pedidos.length === 0) && sinPedidosEl) {
+        sinPedidosEl.style.display = 'block'
+        seccionActivosEl.style.display = 'none'
+        seccionHistorialEl.style.display = 'none'
+        return
+      }
+
+      sinPedidosEl.style.display = 'none'
+      seccionActivosEl.style.display = 'block'
+      seccionHistorialEl.style.display = vistaActual === 'historial' ? 'block' : 'none'
+
+      renderSeccion(activos, seccionActivosEl, 'activos')
+      renderSeccion(historial, seccionHistorialEl, 'historial')
+    }
+
+    function cambiarVista(vista) {
+      vistaActual = vista
+      tabs.forEach(tab => {
+        tab.classList.toggle('is-active', tab.getAttribute('data-view') === vista)
+      })
+      seccionActivosEl.style.display = vista === 'activos' ? 'block' : 'none'
+      seccionHistorialEl.style.display = vista === 'historial' ? 'block' : 'none'
     }
 
     async function cargarPedidos() {
@@ -209,6 +301,10 @@
     btnCerrarSesion.addEventListener('click', async () => {
       await api.auth.logout()
       window.location.href = '/'
+    })
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => cambiarVista(tab.getAttribute('data-view')))
     })
 
     function verificarSesionCliente() {

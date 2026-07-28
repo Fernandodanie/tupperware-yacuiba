@@ -209,6 +209,34 @@ function renderResumenCheckout() {
   if (totalEl) totalEl.textContent = `Bs. ${total.toFixed(2)}`;
 }
 
+async function validarCuponCheckout() {
+  const input = document.getElementById('ckCupon');
+  const msgEl = document.getElementById('ckCuponMsg');
+  const codigo = input?.value?.trim();
+  if (!codigo) {
+    if (msgEl) {
+      msgEl.textContent = '';
+      msgEl.style.display = 'none';
+    }
+    return null;
+  }
+
+  try {
+    const data = await api.cupones.validar(codigo);
+    if (msgEl) {
+      msgEl.textContent = `Cupón aplicado: ${data.cupon.codigo} (${data.cupon.porcentajeDescuento}% de descuento)`;
+      msgEl.style.display = 'block';
+    }
+    return data.cupon;
+  } catch (error) {
+    if (msgEl) {
+      msgEl.textContent = error.message;
+      msgEl.style.display = 'block';
+    }
+    return null;
+  }
+}
+
 function findDireccionCampoDiv() {
   const campos = document.querySelectorAll('.ck-seccion .campo');
   return Array.from(campos).find(c => c.querySelector('label[for="ckDireccion"]'));
@@ -356,6 +384,11 @@ async function confirmarPedido() {
   const carrito = getCarrito();
   if (carrito.length === 0) { alertCheckout('El carrito está vacío'); return; }
 
+  const cupon = await validarCuponCheckout();
+  if (document.getElementById('ckCupon')?.value?.trim() && !cupon) {
+    return;
+  }
+
   const btn = document.getElementById('ckConfirmarBtn');
   if (btn) { btn.disabled = true; btn.textContent = 'Procesando...'; }
 
@@ -369,7 +402,8 @@ async function confirmarPedido() {
     const d = await window.api.post('/api/pedidos', {
       direccion,
       direccionId,
-      items
+      items,
+      cuponCodigo: cupon?.codigo || undefined
     });
 
     const pedidoId = d.pedido.id;
@@ -377,10 +411,11 @@ async function confirmarPedido() {
       `• ${i.nombre} x${i.cantidad} = Bs. ${(i.precio * i.cantidad).toFixed(2)}`
     ).join('\n');
 
-    const total = getTotales().total;
+    const total = d.pedido?.total ?? getTotales().total;
     const mensaje = `Hola! Acabo de realizar el Pedido #${pedidoId} en TupperWare Yacuiba 🛍️\n\n` +
       `*Datos:*\nNombre: ${nombre}\nTeléfono: ${telefono}\n${direccion ? `Dirección: ${direccion}\n` : ''}` +
-      `\n*Productos:*\n${lineas}\n\n*Total: Bs. ${total.toFixed(2)}*\n\n¡Por favor confirmar disponibilidad!`;
+      `${cupon ? `\n*Cupón:* ${cupon.codigo} (${cupon.porcentajeDescuento}% de descuento)` : ''}` +
+      `\n*Productos:*\n${lineas}\n\n*Total: Bs. ${Number(total).toFixed(2)}*\n\n¡Por favor confirmar disponibilidad!`;
 
     vaciarCarrito();
     cerrarCheckout();
@@ -503,6 +538,11 @@ function initCarrito() {
             <div class="campo">
               <label for="ckDireccion">Dirección de entrega (opcional)</label>
               <input type="text" id="ckDireccion" placeholder="Ej: Calle Comercio #123">
+            </div>
+            <div class="campo">
+              <label for="ckCupon">Cupón de descuento</label>
+              <input type="text" id="ckCupon" placeholder="Ej: VERANO10" autocomplete="off">
+              <div id="ckCuponMsg" style="display:none;font-size:0.8rem;margin-top:6px;color:var(--coral)"></div>
             </div>
           </div>
         </div>

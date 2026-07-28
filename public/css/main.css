@@ -314,6 +314,66 @@ h4, h5, h6 {
   height: 18px;
 }
 
+.btn-favorito {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.92);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--duration) var(--ease-out), background var(--duration) var(--ease-out), color var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out);
+  z-index: 2;
+}
+
+.btn-favorito:hover {
+  transform: translateY(-1px);
+  background: white;
+}
+
+.btn-favorito.activo {
+  color: var(--coral);
+  border-color: var(--coral);
+  background: rgba(255, 229, 229, 0.95);
+}
+
+.favoritos-list {
+  display: grid;
+  gap: 14px;
+}
+
+.favorito-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.favorito-info {
+  display: grid;
+  gap: 4px;
+}
+
+.favorito-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.favorito-meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
 /* ==================== FORMULARIOS ==================== */
 .campo {
   display: flex;
@@ -522,6 +582,202 @@ h4, h5, h6 {
   color: var(--text-soft);
 }
 
+/* ==================== PEDIDOS CLIENTE ==================== */
+.ordenes-selector {
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-gray);
+  flex-wrap: wrap;
+}
+
+.ordenes-tab {
+  border: 0;
+  background: transparent;
+  color: var(--text-soft);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ordenes-tab.is-active {
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.ordenes-card {
+  margin-bottom: 18px;
+}
+
+.ordenes-card--final {
+  border: 1px solid var(--success-bg);
+}
+
+.ordenes-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.ordenes-card-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.ordenes-card-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.ordenes-card-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ordenes-card-summary > div {
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--bg-gray);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ordenes-card-summary strong {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.ordenes-card-summary span {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ordenes-card-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.ordenes-detalle-wrapper {
+  margin-top: 8px;
+}
+
+.ordenes-detalle {
+  display: grid;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.ordenes-detalle-block {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-gray);
+}
+
+.ordenes-detalle-block h4 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.ordenes-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ordenes-meta-grid p,
+.ordenes-vacio-card p {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+}
+
+.ordenes-productos-list {
+  display: grid;
+  gap: 8px;
+}
+
+.ordenes-producto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.ordenes-producto:last-child {
+  border-bottom: 0;
+}
+
+.ordenes-producto p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.ordenes-producto span {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.ordenes-historial {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.ordenes-historial li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.ordenes-historial li:last-child {
+  border-bottom: 0;
+}
+
+.ordenes-historial span {
+  color: var(--text-muted);
+}
+
+.ordenes-vacio-card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-gray);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .ordenes-card-summary,
+  .ordenes-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==================== ALERTAS / TOASTS ==================== */
 .alerta {
   padding: 14px 18px;
@@ -608,21 +864,34 @@ h4, h5, h6 {
 
 /* Transparent state (over hero) */
 .header--transparent {
-  background-color: transparent;
+  background-color: rgba(26, 46, 74, 0.96);
 }
 
 .header--transparent .header-logo {
   color: var(--white);
 }
 
-.header--transparent .header-nav-link {
+#headerAccount,
+.header-account-name {
+  font-family: var(--font-display) !important;
+  font-weight: 600;
+}
+
+.header--transparent .header-nav-link,
+.header--transparent .header-account-name {
   color: rgba(255, 255, 255, 0.95);
   /* Improve legibility over variable hero backgrounds */
   text-shadow: 0 1px 2px rgba(0,0,0,0.45);
 }
 
-.header--transparent .header-nav-link:hover {
+.header--transparent .header-nav-link:hover,
+.header--transparent .header-account-name:hover {
   color: var(--white);
+}
+
+.header--solid .header-account-name,
+.header--transparent.scrolled .header-account-name {
+  color: var(--text);
 }
 
 /* Solid state (scrolled) */

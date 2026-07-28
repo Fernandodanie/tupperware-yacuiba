@@ -70,6 +70,18 @@ api.perfil = {
   }
 }
 
+api.favoritos = {
+  async listar() {
+    return await api.get('/api/favoritos')
+  },
+  async crear(productoId) {
+    return await api.post('/api/favoritos', { productoId })
+  },
+  async eliminar(productoId) {
+    return await api.delete(`/api/favoritos/${productoId}`)
+  }
+}
+
 // Direcciones helpers (client-side address management)
 api.direcciones = {
   async listar() {
@@ -87,8 +99,25 @@ api.direcciones = {
 }
 
 api.pedidos = {
-  async mios() {
-    return await api.get('/api/pedidos/mios')
+  async mios({ estado, desde, hasta } = {}) {
+    const params = new URLSearchParams()
+    if (estado) params.set('estado', estado)
+    if (desde) params.set('desde', desde)
+    if (hasta) params.set('hasta', hasta)
+    const query = params.toString()
+    return await api.get(`/api/pedidos/mios${query ? `?${query}` : ''}`)
+  }
+}
+
+api.cupones = {
+  async listar() {
+    return await api.get('/api/cupones')
+  },
+  async crear(data) {
+    return await api.post('/api/cupones', data)
+  },
+  async validar(codigo) {
+    return await api.post('/api/cupones/validar', { codigo })
   }
 }
 
