@@ -864,11 +864,11 @@ h4, h5, h6 {
 
 /* Transparent state (over hero) */
 .header--transparent {
-  background-color: rgba(26, 46, 74, 0.96);
+  background-color: var(--cream);
 }
 
 .header--transparent .header-logo {
-  color: var(--white);
+  color: var(--navy);
 }
 
 #headerAccount,
@@ -879,43 +879,49 @@ h4, h5, h6 {
 
 .header--transparent .header-nav-link,
 .header--transparent .header-account-name {
-  color: rgba(255, 255, 255, 0.95);
-  /* Improve legibility over variable hero backgrounds */
-  text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+  color: var(--navy) !important;
+  text-shadow: none;
 }
 
 .header--transparent .header-nav-link:hover,
 .header--transparent .header-account-name:hover {
-  color: var(--white);
+  color: var(--coral);
 }
 
 .header--solid .header-account-name,
 .header--transparent.scrolled .header-account-name {
-  color: var(--text);
+  color: var(--white) !important;
 }
 
 /* Solid state (scrolled) */
 .header--solid,
 .header--transparent.scrolled {
-  background-color: rgba(255, 255, 255, 0.88);
+  background-color: #1A2E4A !important;
   backdrop-filter: blur(16px) saturate(180%);
   -webkit-backdrop-filter: blur(16px) saturate(180%);
-  box-shadow: 0 1px 0 var(--border), var(--shadow-xs);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-xs);
 }
 
 .header--solid .header-logo,
 .header--transparent.scrolled .header-logo {
-  color: var(--navy);
-}
-
-.header--transparent.scrolled .header-nav-link {
-  color: var(--text);
-}
-
-/* Ensure transparent header logo also remains legible */
-.header--transparent .header-logo {
   color: var(--white);
-  text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+}
+
+.header--solid .header-nav-link,
+.header--transparent.scrolled .header-nav-link,
+.header--solid .header-account-name,
+.header--transparent.scrolled .header-account-name {
+  color: var(--white);
+}
+
+/* Remove shadow when solid/scrolled to keep text crisp on dark bg */
+.header--solid .header-logo,
+.header--transparent.scrolled .header-logo,
+.header--solid .header-nav-link,
+.header--transparent.scrolled .header-nav-link,
+.header--solid .header-account-name,
+.header--transparent.scrolled .header-account-name {
+  text-shadow: none;
 }
 
 /* Remove shadow when solid/scrolled to keep text crisp on light bg */
