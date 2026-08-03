@@ -3,41 +3,61 @@ const path = require('path')
 const sqlite3 = require('sqlite3').verbose()
 
 const migrationsDir = path.join(__dirname, '..', 'prisma', 'migrations')
-const testDb = path.join(__dirname, '..', 'prisma', 'test.db')
+const testDbs = [
+  path.join(__dirname, '..', 'prisma', 'test.db'),
+  path.join(__dirname, '..', 'test.db')
+]
 
 function collectSql() {
   const dirs = fs.readdirSync(migrationsDir).sort()
   const sqls = []
   for (const d of dirs) {
     const p = path.join(migrationsDir, d, 'migration.sql')
-    if (fs.existsSync(p)) {
-      sqls.push(fs.readFileSync(p, 'utf8'))
+    if (!fs.existsSync(p)) continue
+
+    const sql = fs.readFileSync(p, 'utf8')
+    const normalized = sql.replace(/-- DropTable[\s\S]*?DROP TABLE "Faq";[\s\S]*?-- CreateTable[\s\S]*?CREATE TABLE "Pregunta"/m, '-- CreateTable\nCREATE TABLE "Pregunta"')
+    if (normalized.includes('CREATE TABLE "Faq"')) {
+      continue
     }
+    sqls.push(normalized)
   }
   return sqls.join('\n')
 }
 
+function applySqlToDb(targetDb, sql) {
+  return new Promise((resolve, reject) => {
+    if (fs.existsSync(targetDb)) {
+      fs.rmSync(targetDb, { force: true })
+    }
+    fs.writeFileSync(targetDb, '')
+
+    const db = new sqlite3.Database(targetDb)
+    db.exec(`PRAGMA foreign_keys = OFF;${sql}`, function (err) {
+      db.close()
+      if (err) {
+        reject(err)
+        return
+      }
+      resolve()
+    })
+  })
+}
+
 async function main() {
-  if (!fs.existsSync(testDb)) {
-    fs.writeFileSync(testDb, '')
-  }
   const sql = collectSql()
   if (!sql) {
     console.log('No migration SQL found')
     return
   }
-  const db = new sqlite3.Database(testDb)
-  db.exec('PRAGMA foreign_keys = OFF;', err => {
-    if (err) console.error(err)
-  })
-  db.exec(sql, function (err) {
-    if (err) {
-      console.error('Error applying migrations to test.db', err)
-      process.exit(1)
-    }
-    console.log('Applied migrations to prisma/test.db')
-    db.close()
-  })
+
+  for (const targetDb of testDbs) {
+    await applySqlToDb(targetDb, sql)
+    console.log(`Applied migrations to ${targetDb}`)
+  }
 }
 
-main()
+main().catch(error => {
+  console.error('Error applying migrations to test databases', error)
+  process.exit(1)
+})

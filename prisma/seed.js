@@ -7,7 +7,9 @@ async function main() {
     await prisma.categoria.deleteMany()
     await prisma.usuario.deleteMany()
 
-    const password = await bcrypt.hash('Admin123!', 10)
+    const adminPassword = process.env.SEED_ADMIN_PASSWORD
+    if (!adminPassword) throw new Error('SEED_ADMIN_PASSWORD not set; aborting seed to avoid embedding plaintext passwords')
+    const password = await bcrypt.hash(adminPassword, 10)
 
     // Crear usuario administrador
     await prisma.usuario.create({

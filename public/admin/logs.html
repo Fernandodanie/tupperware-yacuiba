@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditoría · TupperWare Yacuiba Admin</title>
+  <meta name="description" content="Auditoría — seguimiento de accesos y acciones administrativas." />
+
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/animations.css">
+
+  <style>
+    /* =============================================
+       MEJORA VISUAL admin/auditoria.html
+       Antes: paleta propia (--accent azul, --navy #1f3d5b)
+       y sin el topbar compartido del admin.
+       Ahora: mismo shell (.admin-layout / .admin-topbar)
+       y mismos tokens de marca que el resto del panel.
+       Coral #E8501A / Navy #1A2E4A
+       Ningún ID ni función usada por el JS fue modificado.
+    ============================================= */
+
+    .page-header { margin-bottom: 1.5rem; }
+    .page-header .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #E8501A;
+      margin: 0 0 0.3rem;
+    }
+    .page-header h1 { margin: 0 0 0.35rem; }
+    .page-header p { margin: 0; color: var(--text-soft); }
+    .page-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text-soft);
+      font-weight: 600;
+      font-size: 0.85rem;
+      background: rgba(0,0,0,0.03);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .back-pill:hover {
+      background: rgba(232, 80, 26, 0.08);
+      color: #E8501A;
+    }
+
+    /* ── Toolbar de filtros ── */
+    .audit-toolbar {
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .audit-filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+      align-items: end;
+    }
+    .audit-filters label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+    }
+    .audit-filters input,
+    .audit-filters select {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.2s ease;
+    }
+    .audit-filters input:focus,
+    .audit-filters select:focus {
+      outline: none;
+      border-color: #E8501A;
+    }
+    .audit-search-btn {
+      border: none;
+      cursor: pointer;
+      color: white;
+      background: #E8501A;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      height: 42px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(232, 80, 26, 0.25);
+    }
+    .audit-search-btn:hover {
+      background: #d14314;
+      box-shadow: 0 4px 14px rgba(232, 80, 26, 0.35);
+    }
+
+    /* ── Tabla ── */
+    .audit-card {
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      padding: 0.5rem 1.4rem 1.4rem;
+      overflow: hidden;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td { padding: 14px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      text-align: left;
+      color: var(--text-soft);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      position: sticky;
+      top: 0;
+      background: var(--white);
+    }
+    tbody tr:hover { background: rgba(232, 80, 26, 0.03); }
+    td { font-size: 0.9rem; color: var(--text); }
+    td.fecha-col { color: var(--text-soft); white-space: nowrap; font-size: 0.85rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .badge-success { background: rgba(16, 185, 129, 0.12); color: #0f7a5c; }
+    .badge-danger  { background: rgba(220, 53, 69, 0.12); color: #b02a37; }
+    .badge-info    { background: rgba(26, 46, 74, 0.08); color: #1A2E4A; }
+    .badge-warning { background: rgba(245, 158, 11, 0.14); color: #92400e; }
+    .badge-neutral { background: rgba(0,0,0,0.05); color: var(--text-soft); }
+
+    .metadata-pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      max-width: 260px;
+    }
+
+    .empty { padding: 2.5rem 1.5rem; text-align: center; color: var(--text-soft); }
+    .empty.error-row { color: var(--error); }
+
+    @media (max-width: 640px) {
+      .audit-toolbar, .audit-card { padding: 1rem; }
+      .page-header-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <a href="/" class="topbar-brand">Tupper<span>Ware</span></a>
+      </div>
+      <nav class="topbar-nav">
+        <a href="/admin/dashboard.html" class="pill" id="nav-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          Banner
+        </a>
+        <a href="/admin/dashboard.html" class="pill" id="nav-categorias">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Categorías
+        </a>
+        <a href="/admin/productos.html" class="pill" id="nav-productos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          Productos
+        </a>
+        <a href="/admin/pedidos.html" class="pill" id="nav-pedidos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10m-10 6h16"/></svg>
+          Pedidos
+        </a>
+        <a href="/admin/reportes.html" class="pill" id="nav-reportes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 16V8"/><path d="M12 16V5"/><path d="M17 16v-4"/></svg>
+          Reportes
+        </a>
+        <a href="/admin/auditoria.html" class="pill activo" id="nav-auditoria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Auditoría
+        </a>
+      </nav>
+      <div class="topbar-right">
+        <button class="user-menu-trigger" id="userMenuTrigger">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <span class="user-name" id="userName">Administrador</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="user-dropdown-info">
+            <div class="name" id="dropdownUserName">Administrador</div>
+            <div class="role">Admin</div>
+          </div>
+          <button id="logoutBtn">Cerrar Sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-content">
+        <div class="page-header">
+          <div class="page-header-row">
+            <div>
+              <p class="eyebrow">Administración</p>
+              <h1>Auditoría</h1>
+              <p>Seguimiento de accesos y acciones administrativas.</p>
+            </div>
+            <a class="back-pill" href="/admin/dashboard.html">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              Volver al panel
+            </a>
+          </div>
+        </div>
+
+        <div class="audit-toolbar">
+          <div class="audit-filters">
+            <label>
+              Acción
+              <select id="tipoAccion">
+                <option value="">Todas</option>
+                <option value="LOGIN_FALLIDO">Login fallido</option>
+                <option value="LOGIN_EXITOSO">Login exitoso</option>
+                <option value="CREAR_PRODUCTO">Crear producto</option>
+                <option value="CREAR_BANNER">Crear banner</option>
+                <option value="CREAR_CATEGORIA">Crear categoría</option>
+                <option value="CAMBIAR_ESTADO_PEDIDO">Cambiar estado pedido</option>
+              </select>
+            </label>
+            <label>
+              Desde
+              <input id="desde" type="datetime-local" />
+            </label>
+            <label>
+              Hasta
+              <input id="hasta" type="datetime-local" />
+            </label>
+            <label>
+              <span style="visibility:hidden">.</span>
+              <button id="buscarBtn" class="audit-search-btn">Buscar</button>
+            </label>
+          </div>
+        </div>
+
+        <div class="audit-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Usuario</th>
+                  <th>Acción</th>
+                  <th>Entidad</th>
+                  <th>Detalle</th>
+                  <th>Metadata</th>
+                </tr>
+              </thead>
+              <tbody id="logsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    // ────────────────────────────────────────────────
+    // LÓGICA FUNCIONAL 100% INTACTA
+    // checkAuth, formatDate y cargarLogs no cambian de
+    // nombre ni de comportamiento. Los IDs tipoAccion,
+    // desde, hasta, buscarBtn y logsBody son los mismos.
+    // Se agregó getAccionBadge() (nuevo, no reemplaza nada)
+    // para colorear el badge según el tipo de acción, y
+    // el menú de usuario/logout del topbar compartido
+    // (nuevo, siguiendo el mismo patrón de admin/pedidos.html).
+    // ────────────────────────────────────────────────
+
+    function checkAuth() {
+      const token = localStorage.getItem('token')
+      const rol = localStorage.getItem('rol')
+      if (!token || rol !== 'ADMIN') {
+        window.location.href = '/login.html'
+        return false
+      }
+      return true
+    }
+
+    function formatDate(value) {
+      const date = new Date(value)
+      return Number.isNaN(date.getTime()) ? value : date.toLocaleString('es-BO')
+    }
+
+    // ── Agregado: variante de color del badge según el tipo de acción ──
+    function getAccionBadge(accion) {
+      const variantes = {
+        LOGIN_EXITOSO: 'badge-success',
+        LOGIN_FALLIDO: 'badge-danger',
+        CREAR_PRODUCTO: 'badge-info',
+        CREAR_BANNER: 'badge-info',
+        CREAR_CATEGORIA: 'badge-info',
+        CAMBIAR_ESTADO_PEDIDO: 'badge-warning'
+      }
+      const variante = variantes[accion] || 'badge-neutral'
+      return `<span class="badge ${variante}">${accion}</span>`
+    }
+
+    async function cargarLogs() {
+      const params = new URLSearchParams()
+      const tipoAccion = document.getElementById('tipoAccion').value
+      const desde = document.getElementById('desde').value
+      const hasta = document.getElementById('hasta').value
+      if (tipoAccion) params.set('tipoAccion', tipoAccion)
+      if (desde) params.set('desde', new Date(desde).toISOString())
+      if (hasta) params.set('hasta', new Date(hasta).toISOString())
+
+      const body = document.getElementById('logsBody')
+      body.innerHTML = '<tr><td colspan="6" class="empty">Cargando…</td></tr>'
+
+      try {
+        const logs = await window.api.get(`/api/admin/logs${params.toString() ? `?${params.toString()}` : ''}`)
+        if (!logs.length) {
+          body.innerHTML = '<tr><td colspan="6" class="empty">No hay registros aún.</td></tr>'
+          return
+        }
+
+        body.innerHTML = logs.map(log => `
+          <tr>
+            <td class="fecha-col">${formatDate(log.fechaHora)}</td>
+            <td>${log.usuarioNombre || log.usuarioId || '—'}</td>
+            <td>${getAccionBadge(log.accion)}</td>
+            <td>${log.entidad}</td>
+            <td>${log.detalle || '—'}</td>
+            <td>${log.metadata ? `<pre class="metadata-pre">${log.metadata}</pre>` : '—'}</td>
+          </tr>
+        `).join('')
+      } catch (error) {
+        body.innerHTML = `<tr><td colspan="6" class="empty error-row">${error.message}</td></tr>`
+      }
+    }
+
+    // ── Agregado: menú de usuario/logout, mismo patrón que admin/pedidos.html ──
+    const userMenuTriggerEl = document.getElementById('userMenuTrigger')
+    const userDropdownEl = document.getElementById('userDropdown')
+    const logoutBtnEl = document.getElementById('logoutBtn')
+
+    if (userMenuTriggerEl && userDropdownEl) {
+      userMenuTriggerEl.addEventListener('click', e => {
+        e.stopPropagation()
+        userDropdownEl.classList.toggle('open')
+      })
+      document.addEventListener('click', () => {
+        userDropdownEl.classList.remove('open')
+      })
+    }
+
+    if (logoutBtnEl) {
+      logoutBtnEl.addEventListener('click', () => {
+        localStorage.removeItem('token')
+        localStorage.removeItem('rol')
+        window.location.href = '/login.html'
+      })
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!checkAuth()) return
+      document.getElementById('buscarBtn').addEventListener('click', cargarLogs)
+      cargarLogs()
+    })
+  </script>
+</body>
+</html>

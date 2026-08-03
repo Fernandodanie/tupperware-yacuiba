@@ -104,6 +104,41 @@ async function desactivarBanner(id) {
 }
 
 /**
+ * Actualiza los campos editables de un banner.
+ * @param {number|string} id ID del banner
+ * @param {Object} datos Campos a actualizar
+ * @returns {Promise<Object>} El banner actualizado
+ */
+async function actualizarBanner(id, datos) {
+  try {
+    const idNum = parseInt(id)
+    const updateData = {}
+
+    if (datos.imagenUrl !== undefined) {
+      updateData.imagenUrl = datos.imagenUrl
+    }
+    if (datos.activo !== undefined) {
+      updateData.activo = Boolean(datos.activo)
+    }
+
+    const bannerActualizado = await prisma.banner.update({
+      where: { id: idNum },
+      data: updateData,
+      include: {
+        admin: {
+          select: { id: true, nombre: true, telefono: true }
+        }
+      }
+    })
+
+    return bannerActualizado
+  } catch (error) {
+    console.error('Error al actualizar banner:', error)
+    throw error
+  }
+}
+
+/**
  * Reordena los banners activos dado un array de IDs en el nuevo orden.
  * @param {number[]} ids Array de IDs en el orden deseado
  * @returns {Promise<void>}
@@ -129,5 +164,6 @@ module.exports = {
   obtenerTodosLosBanners,
   subirBanner,
   desactivarBanner,
+  actualizarBanner,
   reordenarBanners
 }

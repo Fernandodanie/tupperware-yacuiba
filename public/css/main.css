@@ -904,14 +904,14 @@ h4, h5, h6 {
 
 .header--solid .header-logo,
 .header--transparent.scrolled .header-logo {
-  color: var(--white);
+  color: var(--white) !important;
 }
 
 .header--solid .header-nav-link,
 .header--transparent.scrolled .header-nav-link,
 .header--solid .header-account-name,
 .header--transparent.scrolled .header-account-name {
-  color: var(--white);
+  color: var(--white) !important;
 }
 
 /* Remove shadow when solid/scrolled to keep text crisp on dark bg */
@@ -977,6 +977,14 @@ h4, h5, h6 {
 }
 
 .header-nav-link:hover::after {
+  width: 100%;
+}
+
+.header-nav-link.active {
+  color: var(--coral);
+}
+
+.header-nav-link.active::after {
   width: 100%;
 }
 

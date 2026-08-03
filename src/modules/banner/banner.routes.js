@@ -6,6 +6,7 @@ const {
   obtenerBanner,
   listarTodos,
   crearBanner,
+  editarBanner,
   eliminarBanner,
   reordenar
 } = require('./banner.controller')
@@ -21,6 +22,9 @@ router.post('/', uploadBanner, verifyToken, requireRole('ADMIN'), crearBanner)
 
 // PATCH /api/banner/reordenar — Reordenar (admin)
 router.patch('/reordenar', verifyToken, requireRole('ADMIN'), reordenar)
+
+// PUT /api/banner/:id — Editar banner (admin)
+router.put('/:id', uploadBanner, verifyToken, requireRole('ADMIN'), editarBanner)
 
 // DELETE /api/banner/:id  — Desactivar banner (admin)
 router.delete('/:id', verifyToken, requireRole('ADMIN'), eliminarBanner)

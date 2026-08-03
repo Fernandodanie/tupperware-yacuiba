@@ -1,3 +1,4 @@
+const { setAuditContext } = require('../../middlewares/audit')
 const { listar, crear, editar, eliminar } = require('./categorias.service')
 
 /**
@@ -23,6 +24,13 @@ async function crearCategoria(req, res) {
     const { nombre } = req.body
 
     const categoria = await crear(nombre)
+
+    setAuditContext(req, {
+      action: 'CREAR_CATEGORIA',
+      entity: 'Categoria',
+      detail: 'Categoría creada por el administrador',
+      metadata: { nombre }
+    })
 
     res.status(201).json({
       mensaje: 'Categoría creada exitosamente',
@@ -50,6 +58,13 @@ async function editarCategoria(req, res) {
     const { nombre } = req.body
 
     const categoria = await editar(id, nombre)
+
+    setAuditContext(req, {
+      action: 'EDITAR_CATEGORIA',
+      entity: 'Categoria',
+      detail: 'Categoría editada por el administrador',
+      metadata: { categoriaId: id, nombre }
+    })
 
     res.json({
       mensaje: 'Categoría actualizada exitosamente',
@@ -80,6 +95,13 @@ async function eliminarCategoria(req, res) {
     const { id } = req.params
 
     const categoria = await eliminar(id)
+
+    setAuditContext(req, {
+      action: 'ELIMINAR_CATEGORIA',
+      entity: 'Categoria',
+      detail: 'Categoría eliminada por el administrador',
+      metadata: { categoriaId: id }
+    })
 
     res.json({
       mensaje: 'Categoría eliminada exitosamente',

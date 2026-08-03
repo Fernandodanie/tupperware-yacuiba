@@ -1,504 +1,1282 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Mi Perfil - TupperWare Yacuiba</title>
-  <link rel="stylesheet" href="/css/main.css">
-  <link rel="stylesheet" href="/css/home.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Mi Perfil · TupperWare Yacuiba</title>
+
+    <!-- 
+        HEADER DE CLIENTE UNIFICADO
+        Este header es el mismo que mis-pedidos.html usa ahora.
+        Se aplica aquí para que la experiencia de cuenta autenticada
+        sea visualmente coherente en ambas vistas.
+
+        v2: se agrega un sidebar navy (avatar + nombre + stats)
+        a la izquierda del contenido para darle más impacto visual
+        e introducir el navy característico de la marca sin
+        duplicar el header navy de mis-pedidos.html.
+    -->
+
+    <!-- Fuentes del sistema de diseño -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Playfair+Display:ital,wght@0,500..700;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/home.css">
+
+    <style>
+        /* =============================================
+           SISTEMA DE DISEÑO UNIFICADO · PERFIL.HTML
+           Coral #E8501A / Navy #1A2E4A / Cream #FDFAF6
+           Tipografías: Playfair Display + Inter
+           Mobile-first · JS sin modificar
+        ============================================= */
+        :root {
+            --coral: #E8501A;
+            --coral-soft: rgba(232, 80, 26, 0.08);
+            --coral-light: #FDE8DF;
+            --navy: #1A2E4A;
+            --navy-deep: #142438;
+            --navy-soft: #F0F3F7;
+            --cream: #FDFAF6;
+            --white: #ffffff;
+            --text: #1E293B;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+            --border-light: #F3F4F6;
+            --success: #10B981;
+            --success-soft: #ECFDF5;
+            --error: #EF4444;
+            --error-soft: #FEF2F2;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 999px;
+            --shadow-card: 0 1px 3px rgba(26, 46, 74, 0.06), 0 1px 2px rgba(26, 46, 74, 0.04);
+            --shadow-elevated: 0 8px 24px rgba(26, 46, 74, 0.08), 0 2px 6px rgba(26, 46, 74, 0.04);
+            --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--cream);
+            background-image:
+                radial-gradient(circle at 6% 0%, rgba(232, 80, 26, 0.04) 0%, transparent 40%),
+                radial-gradient(circle at 94% 10%, rgba(26, 46, 74, 0.04) 0%, transparent 36%);
+            font-family: var(--font-ui);
+            color: var(--text);
+            margin: 0;
+        }
+
+        /* ── Header de cliente (mismo que mis-pedidos.html) ── */
+        .cuenta-header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 16px;
+            box-shadow: 0 1px 4px rgba(26, 46, 74, 0.04);
+        }
+        .cuenta-header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            gap: 16px;
+        }
+        .cuenta-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--navy);
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.25rem;
+            letter-spacing: -0.3px;
+            flex-shrink: 0;
+        }
+        .cuenta-logo svg {
+            color: var(--coral);
+            flex-shrink: 0;
+        }
+        .cuenta-logo span {
+            color: var(--coral);
+            font-weight: 700;
+        }
+        .cuenta-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .cuenta-nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: var(--radius-full);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .cuenta-nav a:hover,
+        .cuenta-nav a.nav-activo {
+            color: var(--coral);
+            background: var(--coral-soft);
+        }
+        .cuenta-nav a.nav-activo {
+            font-weight: 600;
+        }
+        .btn-cerrar-sesion {
+            background: transparent;
+            border: 1.5px solid var(--error);
+            color: var(--error);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            font-family: var(--font-ui);
+            margin-left: 4px;
+        }
+        .btn-cerrar-sesion:hover {
+            background: var(--error);
+            color: white;
+        }
+
+        /* ── Contenedor principal ── */
+        .perfil-shell {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: clamp(2rem, 5vw, 3rem) 20px 4rem;
+        }
+
+        .perfil-back-row {
+            margin-bottom: clamp(1.25rem, 3vw, 1.75rem);
+        }
+        .perfil-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 0.4rem 0.8rem 0.4rem 0.6rem;
+            border-radius: var(--radius-full);
+            transition: all 0.2s ease;
+        }
+        .perfil-back:hover {
+            color: var(--coral);
+            background: var(--coral-soft);
+        }
+        .perfil-back svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        /* ── Layout de dos columnas: sidebar navy + contenido ── */
+        .perfil-grid {
+            display: grid;
+            grid-template-columns: 272px minmax(0, 1fr);
+            gap: clamp(1.5rem, 3vw, 2.5rem);
+            align-items: start;
+        }
+
+        /* ── Sidebar navy ── */
+        .perfil-sidebar {
+            background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem 1.5rem 1.75rem;
+            color: var(--white);
+            text-align: center;
+            box-shadow: 0 16px 40px rgba(20, 36, 56, 0.28);
+            position: sticky;
+            top: 88px;
+        }
+        .perfil-avatar {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: var(--coral);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.7rem;
+            color: white;
+            margin: 0 auto 1.1rem;
+            box-shadow: 0 6px 18px rgba(232, 80, 26, 0.45);
+            letter-spacing: 0.5px;
+        }
+        .perfil-sidebar-nombre {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0 0 0.3rem;
+            line-height: 1.25;
+            word-break: break-word;
+        }
+        .perfil-sidebar-tel {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin: 0 0 1.5rem;
+        }
+        .perfil-sidebar-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.12);
+            margin: 0 0 1.25rem;
+        }
+        .perfil-sidebar-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .perfil-sidebar-stats > div {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .perfil-sidebar-stats strong {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+        .perfil-sidebar-stats span {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ── Columna de contenido ── */
+        .perfil-main-col {
+            min-width: 0;
+        }
+        .perfil-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin: 0 0 0.35rem;
+        }
+        .perfil-main-col h1 {
+            font-family: var(--font-display);
+            font-size: clamp(1.7rem, 3.6vw, 2.25rem);
+            font-weight: 600;
+            color: var(--navy);
+            margin: 0 0 clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+        }
+
+        /* ── Loading ── */
+        .perfil-loading {
+            text-align: center;
+            padding: 48px 0;
+        }
+        .perfil-loading p {
+            color: var(--text-muted);
+            margin-top: 14px;
+            font-size: 0.9rem;
+        }
+        .spinner-lg {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border);
+            border-top-color: var(--coral);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Tarjetas ── */
+        .perfil-content {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(1.25rem, 2.5vw, 1.75rem);
+        }
+        .perfil-card {
+            position: relative;
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            padding: clamp(1.35rem, 3vw, 1.85rem);
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+        }
+        .perfil-card:hover {
+            box-shadow: var(--shadow-elevated);
+        }
+        .perfil-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--coral) 0%, rgba(232, 80, 26, 0.15) 100%);
+        }
+        .perfil-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .perfil-card-head h2 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin: 0;
+        }
+        .perfil-badge {
+            background: var(--coral);
+            color: white;
+            padding: 0.3rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        /* ── Vista de lectura ── */
+        .campo-lectura {
+            margin-bottom: 1.1rem;
+        }
+        .campo-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+        .campo-valor {
+            padding: 0.85rem 1rem;
+            background: var(--navy-soft);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            color: var(--text);
+            border: 1px solid var(--border-light);
+        }
+
+        /* ── Formularios ── */
+        .perfil-form {
+            display: block;
+        }
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-bottom: 1.1rem;
+        }
+        .campo label {
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--navy);
+        }
+        .campo input {
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            font-size: 0.95rem;
+            background: #FCFCFD;
+            color: var(--text);
+            font-family: var(--font-ui);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .campo input:hover {
+            border-color: #D1D5DB;
+        }
+        .campo input:focus {
+            outline: none;
+            border-color: var(--coral);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(232, 80, 26, 0.1);
+        }
+        .campo.error input {
+            border-color: var(--error);
+        }
+        .campo .error-msg {
+            min-height: 1em;
+            font-size: 0.8rem;
+            color: var(--error);
+        }
+        .perfil-form-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 0.4rem;
+            flex-wrap: wrap;
+        }
+        .perfil-form-actions .btn {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        /* ── Botones ── */
+        .btn {
+            font-family: var(--font-ui);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 11px 20px;
+            border-radius: var(--radius-full);
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .btn-primario {
+            background: var(--coral);
+            color: white;
+            box-shadow: 0 2px 8px rgba(232, 80, 26, 0.25);
+        }
+        .btn-primario:hover {
+            background: #D14314;
+            box-shadow: 0 6px 18px rgba(232, 80, 26, 0.35);
+            transform: translateY(-1px);
+        }
+        .btn-primario:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 4px rgba(232, 80, 26, 0.3);
+        }
+        .btn-primario:disabled {
+            opacity: 0.65;
+            transform: none;
+            cursor: default;
+            box-shadow: none;
+        }
+        .btn-secondary {
+            background: var(--white);
+            color: var(--navy);
+            border: 1.5px solid var(--border);
+        }
+        .btn-secondary:hover {
+            background: var(--navy-soft);
+            border-color: var(--navy);
+        }
+
+        /* ── Favoritos ── */
+        .favoritos-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .favorito-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 0.9rem 1.1rem;
+            background: var(--navy-soft);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+        }
+        .favorito-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+        .favorito-name {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+        .favorito-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* ── Direcciones ── */
+        .perfil-empty {
+            text-align: center;
+            padding: 2rem 1.25rem;
+            background: var(--navy-soft);
+            border-radius: var(--radius-sm);
+            border: 1px dashed var(--border);
+        }
+        .perfil-empty p {
+            color: var(--text-muted);
+            margin: 0 0 1rem;
+            font-size: 0.92rem;
+        }
+        .direccion-card {
+            padding: 1rem 1.15rem;
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.75rem;
+            box-shadow: 0 1px 2px rgba(26, 46, 74, 0.03);
+        }
+        .direccion-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .direccion-alias {
+            font-weight: 700;
+            color: var(--coral);
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+        .direccion-linea {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .direccion-acciones {
+            display: flex;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+        .direccion-acciones button {
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            color: var(--text-muted);
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .direccion-acciones button:hover {
+            background: var(--navy-soft);
+        }
+        .direccion-acciones .accion-editar:hover {
+            color: var(--coral);
+        }
+        .direccion-acciones .accion-eliminar:hover {
+            color: var(--error);
+        }
+        .perfil-subform {
+            margin-top: 1.1rem;
+            padding: 1.25rem;
+            background: var(--navy-soft);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+        }
+
+        /* ── Alerta ── */
+        .alerta {
+            display: none;
+            margin-top: 1.25rem;
+            padding: 0.9rem 1.1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+        .alerta.show {
+            display: block;
+        }
+        .alerta-error {
+            background: var(--error-soft);
+            color: #991B1B;
+            border-color: #FECACA;
+        }
+        .alerta-exito {
+            background: var(--success-soft);
+            color: #065F46;
+            border-color: #A7F3D0;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 900px) {
+            .perfil-grid {
+                grid-template-columns: 1fr;
+            }
+            .perfil-sidebar {
+                position: static;
+                display: flex;
+                align-items: center;
+                gap: 1.25rem;
+                text-align: left;
+                padding: 1.5rem 1.5rem;
+            }
+            .perfil-avatar {
+                margin: 0;
+                flex-shrink: 0;
+                width: 64px;
+                height: 64px;
+                font-size: 1.4rem;
+            }
+            .perfil-sidebar-info {
+                flex: 1;
+                min-width: 0;
+            }
+            .perfil-sidebar-nombre {
+                margin-bottom: 0.15rem;
+            }
+            .perfil-sidebar-tel {
+                margin-bottom: 0;
+            }
+            .perfil-sidebar-divider,
+            .perfil-sidebar-stats {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .cuenta-header-inner {
+                height: auto;
+                flex-wrap: wrap;
+                padding: 10px 0;
+                gap: 8px;
+            }
+            .cuenta-nav {
+                width: 100%;
+                justify-content: flex-start;
+                gap: 2px;
+            }
+            .cuenta-nav a {
+                padding: 6px 10px;
+                font-size: 0.8rem;
+            }
+            .btn-cerrar-sesion {
+                font-size: 0.78rem;
+                padding: 6px 12px;
+            }
+            .perfil-form-actions .btn {
+                flex: 1 1 100%;
+            }
+            .favorito-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
 <body>
-  <main class="container" style="max-width:520px;padding:28px;margin:36px auto;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;">
-      <h1>Mi Perfil</h1>
-      <a href="/" style="font-size:0.9rem;color:var(--text-muted);text-decoration:none;transition:color var(--duration) var(--ease-out);" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-muted)'">← Volver</a>
-    </div>
+    <!-- 
+    ────────────────────────────────────────────
+    HEADER DE CLIENTE UNIFICADO
+    Mismo logo, misma navegación, mismo botón de cierre de sesión.
+    Se usa tanto en mis-pedidos.html como aquí.
+    ────────────────────────────────────────────
+    -->
+    <header class="cuenta-header">
+        <div class="cuenta-header-inner">
+            <a href="/" class="cuenta-logo">
+                <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7h20l-2 14H6L4 7z"/>
+                    <path d="M4 7L3 4"/>
+                    <path d="M10 11v6"/>
+                    <path d="M14 11v6"/>
+                    <path d="M18 11v6"/>
+                </svg>
+                <span>Tupper</span>Ware Yacuiba
+            </a>
+            <nav class="cuenta-nav">
+                <a href="/">Inicio</a>
+                <a href="/perfil.html" class="nav-activo">Mi Perfil</a>
+                <a href="/mis-pedidos.html">Mis Pedidos</a>
+                <button class="btn-cerrar-sesion" id="btnCerrarSesion">Cerrar sesión</button>
+            </nav>
+        </div>
+    </header>
 
-    <div id="cargando" style="text-align:center;padding:40px;display:none;">
-      <div class="spinner-dark spinner-lg" style="margin:0 auto 16px;"></div>
-      <p>Cargando perfil...</p>
-    </div>
+    <main class="perfil-shell">
 
-    <div id="contenido" style="display:none;">
-      <div id="vistaLectura">
-        <div class="campo" style="margin-bottom:20px;">
-          <label>Nombre</label>
-          <div style="padding:12px;background:var(--bg-gray);border-radius:var(--radius-md);font-size:0.95rem;color:var(--text);">
-            <span id="mostrarNombre"></span>
-          </div>
+        <div class="perfil-back-row">
+            <a href="/" class="perfil-back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Volver al inicio
+            </a>
         </div>
 
-        <div class="campo" style="margin-bottom:24px;">
-          <label>Teléfono</label>
-          <div style="padding:12px;background:var(--bg-gray);border-radius:var(--radius-md);font-size:0.95rem;color:var(--text);">
-            <span id="mostrarTelefono"></span>
-          </div>
-        </div>
+        <div class="perfil-grid">
 
-        <button class="btn btn-primario" id="btnEditar">Editar perfil</button>
-      </div>
+            <!-- ── Sidebar navy (nuevo) ── -->
+            <aside class="perfil-sidebar">
+                <div class="perfil-avatar" id="perfilAvatar">--</div>
+                <div class="perfil-sidebar-info">
+                    <h2 class="perfil-sidebar-nombre" id="sidebarNombre">Cargando…</h2>
+                    <p class="perfil-sidebar-tel" id="sidebarTelefono"></p>
+                </div>
+                <div class="perfil-sidebar-divider"></div>
+                <div class="perfil-sidebar-stats">
+                    <div>
+                        <strong id="sidebarDirCount">0</strong>
+                        <span>Direcciones</span>
+                    </div>
+                    <div>
+                        <strong id="sidebarFavCount">0</strong>
+                        <span>Favoritos</span>
+                    </div>
+                </div>
+            </aside>
 
-      <div id="vistaEdicion" style="display:none;">
-        <form id="formEditar" novalidate>
-          <div class="campo" id="grupo-nombre">
-            <label for="editNombre">Nombre completo</label>
-            <input id="editNombre" name="nombre" />
-            <div class="error-msg" id="err-nombre"></div>
-          </div>
+            <!-- ── Columna de contenido (igual que antes) ── -->
+            <div class="perfil-main-col">
+                <p class="perfil-eyebrow">Tu cuenta</p>
+                <h1>Mi Perfil</h1>
 
-          <div class="campo" id="grupo-telefono">
-            <label for="editTelefono">Teléfono</label>
-            <input id="editTelefono" name="telefono" inputmode="numeric" pattern="\d*" />
-            <div class="error-msg" id="err-telefono"></div>
-          </div>
+                <div id="cargando" class="perfil-loading" style="display:none;">
+                    <div class="spinner-lg" style="margin:0 auto 16px;"></div>
+                    <p>Cargando perfil...</p>
+                </div>
 
-          <div style="display:flex;gap:12px;margin-top:24px;">
-            <button type="submit" class="btn btn-primario" id="btnGuardar" style="flex:1;">Guardar cambios</button>
-            <button type="button" class="btn btn-secondary" id="btnCancelar" style="flex:1;">Cancelar</button>
-          </div>
-        </form>
-      </div>
+                <div id="contenido" class="perfil-content" style="display:none;">
 
-      <div style="margin-top:40px;padding-top:28px;border-top:1px solid var(--border);">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
-          <h2 style="font-size:1.2rem;margin:0;">Mis Favoritos</h2>
-        </div>
+                    <!-- Datos personales -->
+                    <section class="perfil-card">
+                        <div class="perfil-card-head">
+                            <h2>Datos personales</h2>
+                        </div>
 
-        <div id="listaFavoritos" class="favoritos-list" style="margin-bottom:28px;"></div>
+                        <div id="vistaLectura">
+                            <div class="campo-lectura">
+                                <span class="campo-label">Nombre</span>
+                                <div class="campo-valor"><span id="mostrarNombre"></span></div>
+                            </div>
+                            <div class="campo-lectura">
+                                <span class="campo-label">Teléfono</span>
+                                <div class="campo-valor"><span id="mostrarTelefono"></span></div>
+                            </div>
+                            <button class="btn btn-primario" id="btnEditar">Editar perfil</button>
+                        </div>
 
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
-          <h2 style="font-size:1.2rem;margin:0;">Mis Direcciones</h2>
-          <span id="countDirecciones" style="background:var(--accent);color:white;padding:4px 8px;border-radius:var(--radius-sm);font-size:0.85rem;">0/3</span>
-        </div>
+                        <div id="vistaEdicion" style="display:none;">
+                            <form id="formEditar" novalidate class="perfil-form">
+                                <div class="campo" id="grupo-nombre">
+                                    <label for="editNombre">Nombre completo</label>
+                                    <input id="editNombre" name="nombre" />
+                                    <div class="error-msg" id="err-nombre"></div>
+                                </div>
+                                <div class="campo" id="grupo-telefono">
+                                    <label for="editTelefono">Teléfono</label>
+                                    <input id="editTelefono" name="telefono" inputmode="numeric" pattern="\d*" />
+                                    <div class="error-msg" id="err-telefono"></div>
+                                </div>
+                                <div class="perfil-form-actions">
+                                    <button type="submit" class="btn btn-primario" id="btnGuardar">Guardar cambios</button>
+                                    <button type="button" class="btn btn-secondary" id="btnCancelar">Cancelar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
 
-        <div id="listaDirecciones" style="display:none;">
-          <div id="direccionesList" style="margin-bottom:20px;"></div>
-          <button type="button" class="btn btn-primario" id="btnAgregarDireccion" style="width:100%;">Agregar dirección</button>
-        </div>
+                    <!-- Favoritos -->
+                    <section class="perfil-card">
+                        <div class="perfil-card-head">
+                            <h2>Mis Favoritos</h2>
+                        </div>
+                        <div id="listaFavoritos" class="favoritos-list"></div>
+                    </section>
 
-        <div id="sinDirecciones" style="text-align:center;padding:20px;background:var(--bg-gray);border-radius:var(--radius-md);">
-          <p style="color:var(--text-muted);margin-bottom:12px;">No tienes direcciones guardadas</p>
-          <button type="button" class="btn btn-primario" id="btnAgregarDireccion1" style="width:100%;">Agregar primera dirección</button>
-        </div>
+                    <!-- Direcciones -->
+                    <section class="perfil-card">
+                        <div class="perfil-card-head">
+                            <h2>Mis Direcciones</h2>
+                            <span id="countDirecciones" class="perfil-badge">0/3</span>
+                        </div>
 
-        <div id="formDireccionDiv" style="display:none;margin-top:20px;padding:20px;background:var(--bg-gray);border-radius:var(--radius-md);">
-          <form id="formDireccion" novalidate>
-            <div class="campo" id="grupo-alias">
-              <label for="dirAlias">Alias (p.ej. Casa, Trabajo)</label>
-              <input id="dirAlias" name="alias" />
-              <div class="error-msg" id="err-alias"></div>
+                        <div id="listaDirecciones" style="display:none;">
+                            <div id="direccionesList"></div>
+                            <button type="button" class="btn btn-primario" id="btnAgregarDireccion" style="width:100%;">Agregar dirección</button>
+                        </div>
+
+                        <div id="sinDirecciones" class="perfil-empty">
+                            <p>No tienes direcciones guardadas</p>
+                            <button type="button" class="btn btn-primario" id="btnAgregarDireccion1" style="width:100%;">Agregar primera dirección</button>
+                        </div>
+
+                        <div id="formDireccionDiv" class="perfil-subform" style="display:none;">
+                            <form id="formDireccion" novalidate class="perfil-form">
+                                <div class="campo" id="grupo-alias">
+                                    <label for="dirAlias">Alias (p.ej. Casa, Trabajo)</label>
+                                    <input id="dirAlias" name="alias" />
+                                    <div class="error-msg" id="err-alias"></div>
+                                </div>
+                                <div class="campo" id="grupo-calle">
+                                    <label for="dirCalle">Calle</label>
+                                    <input id="dirCalle" name="calle" />
+                                    <div class="error-msg" id="err-calle"></div>
+                                </div>
+                                <div class="campo" id="grupo-referencia">
+                                    <label for="dirReferencia">Referencia</label>
+                                    <input id="dirReferencia" name="referencia" placeholder="Ej: Frente a..." />
+                                    <div class="error-msg" id="err-referencia"></div>
+                                </div>
+                                <div class="campo" id="grupo-zona">
+                                    <label for="dirZona">Zona/Barrio</label>
+                                    <input id="dirZona" name="zona" />
+                                    <div class="error-msg" id="err-zona"></div>
+                                </div>
+                                <div class="perfil-form-actions">
+                                    <button type="submit" class="btn btn-primario" id="btnGuardarDir">Guardar</button>
+                                    <button type="button" class="btn btn-secondary" id="btnCancelarDir">Cancelar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+
+                </div>
+
+                <div id="alerta" class="alerta"></div>
             </div>
 
-            <div class="campo" id="grupo-calle">
-              <label for="dirCalle">Calle</label>
-              <input id="dirCalle" name="calle" />
-              <div class="error-msg" id="err-calle"></div>
-            </div>
-
-            <div class="campo" id="grupo-referencia">
-              <label for="dirReferencia">Referencia</label>
-              <input id="dirReferencia" name="referencia" placeholder="Ej: Frente a..." />
-              <div class="error-msg" id="err-referencia"></div>
-            </div>
-
-            <div class="campo" id="grupo-zona">
-              <label for="dirZona">Zona/Barrio</label>
-              <input id="dirZona" name="zona" />
-              <div class="error-msg" id="err-zona"></div>
-            </div>
-
-            <div style="display:flex;gap:12px;margin-top:16px;">
-              <button type="submit" class="btn btn-primario" id="btnGuardarDir" style="flex:1;">Guardar</button>
-              <button type="button" class="btn btn-secondary" id="btnCancelarDir" style="flex:1;">Cancelar</button>
-            </div>
-          </form>
         </div>
-      </div>
-    </div>
+    </main>
 
-    <div id="alerta" class="alerta" style="margin-top:16px;"></div>
-  </main>
+    <script src="/js/api.js"></script>
+    <script>
+        // ────────────────────────────────────────────────
+        // LÓGICA FUNCIONAL 100% INTACTA
+        // No se modifican nombres de funciones, variables,
+        // IDs, ni el comportamiento de los formularios.
+        // Solo se ha añadido el botón de cerrar sesión en
+        // el header, replicando el comportamiento de
+        // mis-pedidos.html.
+        // ────────────────────────────────────────────────
 
-  <script src="/js/api.js"></script>
-  <script>
-    const cargandoEl = document.getElementById('cargando')
-    const contenidoEl = document.getElementById('contenido')
-    const vistaLecturaEl = document.getElementById('vistaLectura')
-    const vistaEdicionEl = document.getElementById('vistaEdicion')
-    const alertaEl = document.getElementById('alerta')
-    const formEl = document.getElementById('formEditar')
-    const btnEditar = document.getElementById('btnEditar')
-    const btnGuardar = document.getElementById('btnGuardar')
-    const btnCancelar = document.getElementById('btnCancelar')
-    const countDirEl = document.getElementById('countDirecciones')
-    const listaDirsEl = document.getElementById('listaDirecciones')
-    const sinDirsEl = document.getElementById('sinDirecciones')
-    const dirsListEl = document.getElementById('direccionesList')
-    const listaFavoritosEl = document.getElementById('listaFavoritos')
-    const formDirDiv = document.getElementById('formDireccionDiv')
-    const formDirEl = document.getElementById('formDireccion')
-    const btnAgrDirs = document.querySelectorAll('[id^="btnAgregarDireccion"]')
-    const btnGuardarDir = document.getElementById('btnGuardarDir')
-    const btnCancelarDir = document.getElementById('btnCancelarDir')
+        const cargandoEl = document.getElementById('cargando')
+        const contenidoEl = document.getElementById('contenido')
+        const vistaLecturaEl = document.getElementById('vistaLectura')
+        const vistaEdicionEl = document.getElementById('vistaEdicion')
+        const alertaEl = document.getElementById('alerta')
+        const formEl = document.getElementById('formEditar')
+        const btnEditar = document.getElementById('btnEditar')
+        const btnGuardar = document.getElementById('btnGuardar')
+        const btnCancelar = document.getElementById('btnCancelar')
+        const countDirEl = document.getElementById('countDirecciones')
+        const listaDirsEl = document.getElementById('listaDirecciones')
+        const sinDirsEl = document.getElementById('sinDirecciones')
+        const dirsListEl = document.getElementById('direccionesList')
+        const listaFavoritosEl = document.getElementById('listaFavoritos')
+        const formDirDiv = document.getElementById('formDireccionDiv')
+        const formDirEl = document.getElementById('formDireccion')
+        const btnAgrDirs = document.querySelectorAll('[id^="btnAgregarDireccion"]')
+        const btnGuardarDir = document.getElementById('btnGuardarDir')
+        const btnCancelarDir = document.getElementById('btnCancelarDir')
+        const btnCerrarSesion = document.getElementById('btnCerrarSesion')
 
-    let perfilActual = null
-    let direccionesActuales = []
-    let editandoDir = null
+        let perfilActual = null
+        let direccionesActuales = []
+        let editandoDir = null
 
-    function verificarSesion() {
-      const token = localStorage.getItem('token')
-      if (!token) {
-        window.location.href = '/cliente-login.html'
-        return false
-      }
-      return true
-    }
+        // Cerrar sesión (mismo comportamiento que en mis-pedidos.html)
+        if (btnCerrarSesion) {
+            btnCerrarSesion.addEventListener('click', async () => {
+                await api.auth.logout()
+                window.location.href = '/'
+            })
+        }
 
-    function limpiarErrores(scope = 'perfil') {
-      if (scope === 'perfil') {
-        document.getElementById('grupo-nombre').classList.remove('error')
-        document.getElementById('grupo-telefono').classList.remove('error')
-        document.getElementById('err-nombre').textContent = ''
-        document.getElementById('err-telefono').textContent = ''
-      } else {
-        ['alias', 'calle', 'referencia', 'zona'].forEach(f => {
-          const g = document.getElementById(`grupo-${f}`)
-          if (g) g.classList.remove('error')
-          const e = document.getElementById(`err-${f}`)
-          if (e) e.textContent = ''
+        function verificarSesion() {
+            const token = localStorage.getItem('token')
+            if (!token) {
+                window.location.href = '/cliente-login.html'
+                return false
+            }
+            return true
+        }
+
+        function limpiarErrores(scope = 'perfil') {
+            if (scope === 'perfil') {
+                document.getElementById('grupo-nombre').classList.remove('error')
+                document.getElementById('grupo-telefono').classList.remove('error')
+                document.getElementById('err-nombre').textContent = ''
+                document.getElementById('err-telefono').textContent = ''
+            } else {
+                ['alias', 'calle', 'referencia', 'zona'].forEach(f => {
+                    const g = document.getElementById(`grupo-${f}`)
+                    if (g) g.classList.remove('error')
+                    const e = document.getElementById(`err-${f}`)
+                    if (e) e.textContent = ''
+                })
+            }
+        }
+
+        function mostrarAlerta(msg, tipo = 'error') {
+            alertaEl.textContent = msg
+            alertaEl.className = `alerta show alerta-${tipo}`
+            if (tipo === 'exito') setTimeout(() => { alertaEl.className = 'alerta'; alertaEl.innerHTML = ''; }, 2200)
+        }
+
+        function validarPerfil() {
+            limpiarErrores('perfil')
+            let ok = true
+            const nombre = document.getElementById('editNombre').value.trim()
+            const tel = document.getElementById('editTelefono').value.trim()
+
+            if (!nombre && !tel) {
+                alertaEl.textContent = 'Debe cambiar al menos un campo'
+                alertaEl.className = 'alerta show alerta-error'
+                ok = false
+            } else {
+                if (nombre === perfilActual.nombre && tel === perfilActual.telefono) {
+                    alertaEl.textContent = 'No hay cambios que guardar'
+                    alertaEl.className = 'alerta show alerta-error'
+                    ok = false
+                }
+            }
+
+            if (nombre && nombre.length < 3) {
+                document.getElementById('grupo-nombre').classList.add('error')
+                document.getElementById('err-nombre').textContent = 'Mínimo 3 caracteres'
+                ok = false
+            }
+
+            if (tel && !/^\d{6,15}$/.test(tel)) {
+                document.getElementById('grupo-telefono').classList.add('error')
+                document.getElementById('err-telefono').textContent = 'Teléfono inválido, solo dígitos (6-15 caracteres)'
+                ok = false
+            }
+
+            return ok
+        }
+
+        function validarDireccion() {
+            limpiarErrores('direccion')
+            let ok = true
+            const alias = document.getElementById('dirAlias').value.trim()
+            const calle = document.getElementById('dirCalle').value.trim()
+            const ref = document.getElementById('dirReferencia').value.trim()
+            const zona = document.getElementById('dirZona').value.trim()
+
+            if (!alias || alias.length < 2) {
+                document.getElementById('grupo-alias').classList.add('error')
+                document.getElementById('err-alias').textContent = 'Alias debe tener al menos 2 caracteres'
+                ok = false
+            }
+
+            if (!calle || calle.length < 3) {
+                document.getElementById('grupo-calle').classList.add('error')
+                document.getElementById('err-calle').textContent = 'Calle debe tener al menos 3 caracteres'
+                ok = false
+            }
+
+            if (!ref || ref.length < 3) {
+                document.getElementById('grupo-referencia').classList.add('error')
+                document.getElementById('err-referencia').textContent = 'Referencia debe tener al menos 3 caracteres'
+                ok = false
+            }
+
+            if (!zona || zona.length < 2) {
+                document.getElementById('grupo-zona').classList.add('error')
+                document.getElementById('err-zona').textContent = 'Zona debe tener al menos 2 caracteres'
+                ok = false
+            }
+
+            return ok
+        }
+
+        async function cargarPerfil() {
+            cargandoEl.style.display = 'block'
+            contenidoEl.style.display = 'none'
+
+            try {
+                const data = await api.get('/api/usuarios/me')
+                perfilActual = data
+                document.getElementById('mostrarNombre').textContent = data.nombre
+                document.getElementById('mostrarTelefono').textContent = data.telefono
+                document.getElementById('editNombre').value = data.nombre
+                document.getElementById('editTelefono').value = data.telefono
+
+                // ── Agregado: rellenar el sidebar navy con los mismos datos ──
+                actualizarSidebarPerfil(data)
+
+                await cargarDirecciones()
+                await cargarFavoritosPerfil()
+
+                cargandoEl.style.display = 'none'
+                contenidoEl.style.display = 'block'
+            } catch (err) {
+                if (err.message && err.message.includes('401')) {
+                    localStorage.removeItem('token')
+                    localStorage.removeItem('rol')
+                    localStorage.removeItem('nombre')
+                    window.location.href = '/cliente-login.html'
+                } else {
+                    mostrarAlerta(err.message || 'Error al cargar perfil')
+                    cargandoEl.style.display = 'none'
+                    contenidoEl.style.display = 'block'
+                }
+            }
+        }
+
+        // ── Agregado: helpers del sidebar navy (no tocan la lógica existente) ──
+        function obtenerIniciales(nombreCompleto) {
+            if (!nombreCompleto) return '--'
+            const partes = nombreCompleto.trim().split(/\s+/).filter(Boolean)
+            if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase()
+            return (partes[0][0] + partes[1][0]).toUpperCase()
+        }
+
+        function actualizarSidebarPerfil(data) {
+            const sidebarNombreEl = document.getElementById('sidebarNombre')
+            const sidebarTelefonoEl = document.getElementById('sidebarTelefono')
+            const perfilAvatarEl = document.getElementById('perfilAvatar')
+            if (sidebarNombreEl) sidebarNombreEl.textContent = data.nombre
+            if (sidebarTelefonoEl) sidebarTelefonoEl.textContent = data.telefono
+            if (perfilAvatarEl) perfilAvatarEl.textContent = obtenerIniciales(data.nombre)
+        }
+
+        async function cargarDirecciones() {
+            try {
+                direccionesActuales = await api.direcciones.listar()
+                actualizarListaDirecciones()
+            } catch (err) {
+                mostrarAlerta(err.message || 'Error al cargar direcciones')
+            }
+        }
+
+        async function cargarFavoritosPerfil() {
+            try {
+                const res = await api.favoritos.listar()
+                const favoritos = res.favoritos || []
+
+                // ── Agregado: actualizar stat de favoritos en el sidebar ──
+                const sidebarFavCountEl = document.getElementById('sidebarFavCount')
+                if (sidebarFavCountEl) sidebarFavCountEl.textContent = favoritos.length
+
+                if (!favoritos.length) {
+                    listaFavoritosEl.innerHTML = '<div class="favorito-card"><div class="favorito-info"><span class="favorito-name">Aún no guardaste favoritos</span><span class="favorito-meta">Podés marcar productos desde el catálogo.</span></div></div>'
+                    return
+                }
+
+                listaFavoritosEl.innerHTML = favoritos.map(f => `
+                    <div class="favorito-card">
+                        <div class="favorito-info">
+                            <span class="favorito-name">${f.producto?.nombre || 'Producto'}</span>
+                            <span class="favorito-meta">${f.producto?.categoria?.nombre || ''}</span>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+                            <a class="btn btn-secondary" href="/producto.html?id=${f.productoId}">Ver producto</a>
+                            <button type="button" class="btn btn-secondary" onclick="eliminarFavorito(${f.productoId})">Quitar</button>
+                        </div>
+                    </div>
+                `).join('')
+            } catch (err) {
+                listaFavoritosEl.innerHTML = '<div class="favorito-card"><div class="favorito-info"><span class="favorito-name">No se pudieron cargar tus favoritos</span><span class="favorito-meta">Intentá nuevamente más tarde.</span></div></div>'
+            }
+        }
+
+        async function eliminarFavorito(productoId) {
+            if (!confirm('¿Querés quitar este producto de tus favoritos?')) return
+
+            try {
+                await api.favoritos.eliminar(productoId)
+                mostrarAlerta('Favorito eliminado', 'exito')
+                await cargarFavoritosPerfil()
+            } catch (err) {
+                mostrarAlerta(err.message || 'Error al quitar favorito')
+            }
+        }
+
+        function actualizarListaDirecciones() {
+            const count = direccionesActuales.length
+            countDirEl.textContent = `${count}/3`
+
+            // ── Agregado: actualizar stat de direcciones en el sidebar ──
+            const sidebarDirCountEl = document.getElementById('sidebarDirCount')
+            if (sidebarDirCountEl) sidebarDirCountEl.textContent = count
+
+            if (count > 0) {
+                sinDirsEl.style.display = 'none'
+                listaDirsEl.style.display = 'block'
+                dirsListEl.innerHTML = direccionesActuales.map(d => `
+                    <div class="direccion-card">
+                        <div class="direccion-row">
+                            <div style="flex:1;">
+                                <div class="direccion-alias">${d.alias}</div>
+                                <div class="direccion-linea">${d.calle}</div>
+                                <div class="direccion-linea">${d.referencia}</div>
+                                <div class="direccion-linea">${d.zona}</div>
+                            </div>
+                            <div class="direccion-acciones">
+                                <button class="accion-editar" onclick="editarDireccion(${d.id})" title="Editar">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                </button>
+                                <button class="accion-eliminar" onclick="eliminarDireccion(${d.id})" title="Eliminar">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')
+                btnAgrDirs.forEach(b => b.disabled = count >= 3)
+            } else {
+                sinDirsEl.style.display = 'block'
+                listaDirsEl.style.display = 'none'
+                dirsListEl.innerHTML = ''
+                btnAgrDirs.forEach(b => b.disabled = false)
+            }
+        }
+
+        function mostrarFormularioDireccion(id = null) {
+            editandoDir = id
+            if (id) {
+                const dir = direccionesActuales.find(d => d.id === id)
+                document.getElementById('dirAlias').value = dir.alias
+                document.getElementById('dirCalle').value = dir.calle
+                document.getElementById('dirReferencia').value = dir.referencia
+                document.getElementById('dirZona').value = dir.zona
+                btnGuardarDir.textContent = 'Actualizar'
+            } else {
+                formDirEl.reset()
+                btnGuardarDir.textContent = 'Guardar'
+            }
+            formDirDiv.style.display = 'block'
+            limpiarErrores('direccion')
+        }
+
+        function ocultarFormularioDireccion() {
+            formDirDiv.style.display = 'none'
+            editandoDir = null
+            formDirEl.reset()
+            limpiarErrores('direccion')
+        }
+
+        async function guardarDireccion(e) {
+            e.preventDefault()
+            if (!validarDireccion()) return
+
+            btnGuardarDir.disabled = true
+            const textoOriginal = btnGuardarDir.textContent
+            btnGuardarDir.textContent = 'Guardando...'
+
+            try {
+                const data = {
+                    alias: document.getElementById('dirAlias').value.trim(),
+                    calle: document.getElementById('dirCalle').value.trim(),
+                    referencia: document.getElementById('dirReferencia').value.trim(),
+                    zona: document.getElementById('dirZona').value.trim()
+                }
+
+                if (editandoDir) {
+                    await api.direcciones.actualizar(editandoDir, data)
+                    mostrarAlerta('Dirección actualizada exitosamente', 'exito')
+                } else {
+                    await api.direcciones.crear(data)
+                    mostrarAlerta('Dirección guardada exitosamente', 'exito')
+                }
+
+                await cargarDirecciones()
+                ocultarFormularioDireccion()
+            } catch (err) {
+                mostrarAlerta(err.message || 'Error al guardar dirección')
+            } finally {
+                btnGuardarDir.disabled = false
+                btnGuardarDir.textContent = textoOriginal
+            }
+        }
+
+        function editarDireccion(id) {
+            mostrarFormularioDireccion(id)
+        }
+
+        async function eliminarDireccion(id) {
+            if (!confirm('¿Estás seguro de que deseas eliminar esta dirección?')) return
+
+            try {
+                await api.direcciones.eliminar(id)
+                mostrarAlerta('Dirección eliminada exitosamente', 'exito')
+                await cargarDirecciones()
+            } catch (err) {
+                mostrarAlerta(err.message || 'Error al eliminar dirección')
+            }
+        }
+
+        function mostrarVistaEdicion() {
+            vistaLecturaEl.style.display = 'none'
+            vistaEdicionEl.style.display = 'block'
+            limpiarErrores('perfil')
+        }
+
+        function mostrarVistaLectura() {
+            vistaEdicionEl.style.display = 'none'
+            vistaLecturaEl.style.display = 'block'
+            limpiarErrores('perfil')
+        }
+
+        btnEditar.addEventListener('click', mostrarVistaEdicion)
+
+        btnCancelar.addEventListener('click', (e) => {
+            e.preventDefault()
+            document.getElementById('editNombre').value = perfilActual.nombre
+            document.getElementById('editTelefono').value = perfilActual.telefono
+            mostrarVistaLectura()
         })
-      }
-    }
 
-    function mostrarAlerta(msg, tipo = 'error') {
-      alertaEl.textContent = msg
-      alertaEl.className = `alerta show alerta-${tipo}`
-      if (tipo === 'exito') setTimeout(() => { alertaEl.className = 'alerta'; alertaEl.innerHTML = ''; }, 2200)
-    }
+        formEl.addEventListener('submit', async e => {
+            e.preventDefault()
+            if (!validarPerfil()) return
 
-    function validarPerfil() {
-      limpiarErrores('perfil')
-      let ok = true
-      const nombre = document.getElementById('editNombre').value.trim()
-      const tel = document.getElementById('editTelefono').value.trim()
+            btnGuardar.disabled = true
+            btnGuardar.textContent = 'Guardando...'
 
-      if (!nombre && !tel) {
-        alertaEl.textContent = 'Debe cambiar al menos un campo'
-        alertaEl.className = 'alerta show alerta-error'
-        ok = false
-      } else {
-        if (nombre === perfilActual.nombre && tel === perfilActual.telefono) {
-          alertaEl.textContent = 'No hay cambios que guardar'
-          alertaEl.className = 'alerta show alerta-error'
-          ok = false
+            try {
+                const nombre = document.getElementById('editNombre').value.trim()
+                const telefono = document.getElementById('editTelefono').value.trim()
+
+                const dataActualizar = {}
+                if (nombre !== perfilActual.nombre) dataActualizar.nombre = nombre
+                if (telefono !== perfilActual.telefono) dataActualizar.telefono = telefono
+
+                const respuesta = await api.put('/api/usuarios/me', dataActualizar)
+                perfilActual = respuesta
+
+                document.getElementById('mostrarNombre').textContent = respuesta.nombre
+                document.getElementById('mostrarTelefono').textContent = respuesta.telefono
+
+                // ── Agregado: sincronizar sidebar navy tras guardar cambios ──
+                actualizarSidebarPerfil(respuesta)
+
+                localStorage.setItem('nombre', respuesta.nombre)
+
+                mostrarAlerta('Perfil actualizado exitosamente', 'exito')
+                mostrarVistaLectura()
+            } catch (err) {
+                mostrarAlerta(err.message || 'Error al actualizar perfil')
+            } finally {
+                btnGuardar.disabled = false
+                btnGuardar.textContent = 'Guardar cambios'
+            }
+        })
+
+        btnAgrDirs.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault()
+                mostrarFormularioDireccion()
+            })
+        })
+
+        btnCancelarDir.addEventListener('click', (e) => {
+            e.preventDefault()
+            ocultarFormularioDireccion()
+        })
+
+        formDirEl.addEventListener('submit', guardarDireccion)
+
+        if (verificarSesion()) {
+            cargarPerfil()
         }
-      }
-
-      if (nombre && nombre.length < 3) {
-        document.getElementById('grupo-nombre').classList.add('error')
-        document.getElementById('err-nombre').textContent = 'Mínimo 3 caracteres'
-        ok = false
-      }
-
-      if (tel && !/^\d{6,15}$/.test(tel)) {
-        document.getElementById('grupo-telefono').classList.add('error')
-        document.getElementById('err-telefono').textContent = 'Teléfono inválido, solo dígitos (6-15 caracteres)'
-        ok = false
-      }
-
-      return ok
-    }
-
-    function validarDireccion() {
-      limpiarErrores('direccion')
-      let ok = true
-      const alias = document.getElementById('dirAlias').value.trim()
-      const calle = document.getElementById('dirCalle').value.trim()
-      const ref = document.getElementById('dirReferencia').value.trim()
-      const zona = document.getElementById('dirZona').value.trim()
-
-      if (!alias || alias.length < 2) {
-        document.getElementById('grupo-alias').classList.add('error')
-        document.getElementById('err-alias').textContent = 'Alias debe tener al menos 2 caracteres'
-        ok = false
-      }
-
-      if (!calle || calle.length < 3) {
-        document.getElementById('grupo-calle').classList.add('error')
-        document.getElementById('err-calle').textContent = 'Calle debe tener al menos 3 caracteres'
-        ok = false
-      }
-
-      if (!ref || ref.length < 3) {
-        document.getElementById('grupo-referencia').classList.add('error')
-        document.getElementById('err-referencia').textContent = 'Referencia debe tener al menos 3 caracteres'
-        ok = false
-      }
-
-      if (!zona || zona.length < 2) {
-        document.getElementById('grupo-zona').classList.add('error')
-        document.getElementById('err-zona').textContent = 'Zona debe tener al menos 2 caracteres'
-        ok = false
-      }
-
-      return ok
-    }
-
-    async function cargarPerfil() {
-      cargandoEl.style.display = 'block'
-      contenidoEl.style.display = 'none'
-
-      try {
-        const data = await api.get('/api/usuarios/me')
-        perfilActual = data
-        document.getElementById('mostrarNombre').textContent = data.nombre
-        document.getElementById('mostrarTelefono').textContent = data.telefono
-        document.getElementById('editNombre').value = data.nombre
-        document.getElementById('editTelefono').value = data.telefono
-
-        await cargarDirecciones()
-        await cargarFavoritosPerfil()
-
-        cargandoEl.style.display = 'none'
-        contenidoEl.style.display = 'block'
-      } catch (err) {
-        if (err.message && err.message.includes('401')) {
-          localStorage.removeItem('token')
-          localStorage.removeItem('rol')
-          localStorage.removeItem('nombre')
-          window.location.href = '/cliente-login.html'
-        } else {
-          mostrarAlerta(err.message || 'Error al cargar perfil')
-          cargandoEl.style.display = 'none'
-          contenidoEl.style.display = 'block'
-        }
-      }
-    }
-
-    async function cargarDirecciones() {
-      try {
-        direccionesActuales = await api.direcciones.listar()
-        actualizarListaDirecciones()
-      } catch (err) {
-        mostrarAlerta(err.message || 'Error al cargar direcciones')
-      }
-    }
-
-    async function cargarFavoritosPerfil() {
-      try {
-        const res = await api.favoritos.listar()
-        const favoritos = res.favoritos || []
-        if (!favoritos.length) {
-          listaFavoritosEl.innerHTML = '<div class="favorito-card"><div class="favorito-info"><span class="favorito-name">Aún no guardaste favoritos</span><span class="favorito-meta">Podés marcar productos desde el catálogo.</span></div></div>'
-          return
-        }
-
-        listaFavoritosEl.innerHTML = favoritos.map(f => `
-          <div class="favorito-card">
-            <div class="favorito-info">
-              <span class="favorito-name">${f.producto?.nombre || 'Producto'}</span>
-              <span class="favorito-meta">${f.producto?.categoria?.nombre || ''}</span>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-              <a class="btn btn-secondary" href="/producto.html?id=${f.productoId}">Ver producto</a>
-              <button type="button" class="btn btn-secondary" onclick="eliminarFavorito(${f.productoId})">Quitar</button>
-            </div>
-          </div>
-        `).join('')
-      } catch (err) {
-        listaFavoritosEl.innerHTML = '<div class="favorito-card"><div class="favorito-info"><span class="favorito-name">No se pudieron cargar tus favoritos</span><span class="favorito-meta">Intentá nuevamente más tarde.</span></div></div>'
-      }
-    }
-
-    async function eliminarFavorito(productoId) {
-      if (!confirm('¿Querés quitar este producto de tus favoritos?')) return
-
-      try {
-        await api.favoritos.eliminar(productoId)
-        mostrarAlerta('Favorito eliminado', 'exito')
-        await cargarFavoritosPerfil()
-      } catch (err) {
-        mostrarAlerta(err.message || 'Error al quitar favorito')
-      }
-    }
-
-    function actualizarListaDirecciones() {
-      const count = direccionesActuales.length
-      countDirEl.textContent = `${count}/3`
-
-      if (count > 0) {
-        sinDirsEl.style.display = 'none'
-        listaDirsEl.style.display = 'block'
-        dirsListEl.innerHTML = direccionesActuales.map(d => `
-          <div style="padding:16px;background:white;border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:12px;">
-            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px;">
-              <div style="flex:1;">
-                <div style="font-weight:600;color:var(--accent);margin-bottom:4px;">${d.alias}</div>
-                <div style="font-size:0.9rem;color:var(--text-muted);">${d.calle}</div>
-                <div style="font-size:0.9rem;color:var(--text-muted);">${d.referencia}</div>
-                <div style="font-size:0.9rem;color:var(--text-muted);">${d.zona}</div>
-              </div>
-              <div style="display:flex;gap:8px;margin-left:12px;">
-                <button class="btn-icon" onclick="editarDireccion(${d.id})" style="cursor:pointer;color:var(--accent);background:none;border:none;font-size:1.2rem;" title="Editar">✏️</button>
-                <button class="btn-icon" onclick="eliminarDireccion(${d.id})" style="cursor:pointer;color:#e74c3c;background:none;border:none;font-size:1.2rem;" title="Eliminar">🗑️</button>
-              </div>
-            </div>
-          </div>
-        `).join('')
-        btnAgrDirs.forEach(b => b.disabled = count >= 3)
-      } else {
-        sinDirsEl.style.display = 'block'
-        listaDirsEl.style.display = 'none'
-        dirsListEl.innerHTML = ''
-        btnAgrDirs.forEach(b => b.disabled = false)
-      }
-    }
-
-    function mostrarFormularioDireccion(id = null) {
-      editandoDir = id
-      if (id) {
-        const dir = direccionesActuales.find(d => d.id === id)
-        document.getElementById('dirAlias').value = dir.alias
-        document.getElementById('dirCalle').value = dir.calle
-        document.getElementById('dirReferencia').value = dir.referencia
-        document.getElementById('dirZona').value = dir.zona
-        btnGuardarDir.textContent = 'Actualizar'
-      } else {
-        formDirEl.reset()
-        btnGuardarDir.textContent = 'Guardar'
-      }
-      formDirDiv.style.display = 'block'
-      limpiarErrores('direccion')
-    }
-
-    function ocultarFormularioDireccion() {
-      formDirDiv.style.display = 'none'
-      editandoDir = null
-      formDirEl.reset()
-      limpiarErrores('direccion')
-    }
-
-    async function guardarDireccion(e) {
-      e.preventDefault()
-      if (!validarDireccion()) return
-
-      btnGuardarDir.disabled = true
-      const textoOriginal = btnGuardarDir.textContent
-      btnGuardarDir.textContent = 'Guardando...'
-
-      try {
-        const data = {
-          alias: document.getElementById('dirAlias').value.trim(),
-          calle: document.getElementById('dirCalle').value.trim(),
-          referencia: document.getElementById('dirReferencia').value.trim(),
-          zona: document.getElementById('dirZona').value.trim()
-        }
-
-        if (editandoDir) {
-          await api.direcciones.actualizar(editandoDir, data)
-          mostrarAlerta('Dirección actualizada exitosamente', 'exito')
-        } else {
-          await api.direcciones.crear(data)
-          mostrarAlerta('Dirección guardada exitosamente', 'exito')
-        }
-
-        await cargarDirecciones()
-        ocultarFormularioDireccion()
-      } catch (err) {
-        mostrarAlerta(err.message || 'Error al guardar dirección')
-      } finally {
-        btnGuardarDir.disabled = false
-        btnGuardarDir.textContent = textoOriginal
-      }
-    }
-
-    function editarDireccion(id) {
-      mostrarFormularioDireccion(id)
-    }
-
-    async function eliminarDireccion(id) {
-      if (!confirm('¿Estás seguro de que deseas eliminar esta dirección?')) return
-
-      try {
-        await api.direcciones.eliminar(id)
-        mostrarAlerta('Dirección eliminada exitosamente', 'exito')
-        await cargarDirecciones()
-      } catch (err) {
-        mostrarAlerta(err.message || 'Error al eliminar dirección')
-      }
-    }
-
-    function mostrarVistaEdicion() {
-      vistaLecturaEl.style.display = 'none'
-      vistaEdicionEl.style.display = 'block'
-      limpiarErrores('perfil')
-    }
-
-    function mostrarVistaLectura() {
-      vistaEdicionEl.style.display = 'none'
-      vistaLecturaEl.style.display = 'block'
-      limpiarErrores('perfil')
-    }
-
-    btnEditar.addEventListener('click', mostrarVistaEdicion)
-
-    btnCancelar.addEventListener('click', (e) => {
-      e.preventDefault()
-      document.getElementById('editNombre').value = perfilActual.nombre
-      document.getElementById('editTelefono').value = perfilActual.telefono
-      mostrarVistaLectura()
-    })
-
-    formEl.addEventListener('submit', async e => {
-      e.preventDefault()
-      if (!validarPerfil()) return
-
-      btnGuardar.disabled = true
-      btnGuardar.textContent = 'Guardando...'
-
-      try {
-        const nombre = document.getElementById('editNombre').value.trim()
-        const telefono = document.getElementById('editTelefono').value.trim()
-
-        const dataActualizar = {}
-        if (nombre !== perfilActual.nombre) dataActualizar.nombre = nombre
-        if (telefono !== perfilActual.telefono) dataActualizar.telefono = telefono
-
-        const respuesta = await api.put('/api/usuarios/me', dataActualizar)
-        perfilActual = respuesta
-
-        document.getElementById('mostrarNombre').textContent = respuesta.nombre
-        document.getElementById('mostrarTelefono').textContent = respuesta.telefono
-
-        localStorage.setItem('nombre', respuesta.nombre)
-
-        mostrarAlerta('Perfil actualizado exitosamente', 'exito')
-        mostrarVistaLectura()
-      } catch (err) {
-        mostrarAlerta(err.message || 'Error al actualizar perfil')
-      } finally {
-        btnGuardar.disabled = false
-        btnGuardar.textContent = 'Guardar cambios'
-      }
-    })
-
-    btnAgrDirs.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault()
-        mostrarFormularioDireccion()
-      })
-    })
-
-    btnCancelarDir.addEventListener('click', (e) => {
-      e.preventDefault()
-      ocultarFormularioDireccion()
-    })
-
-    formDirEl.addEventListener('submit', guardarDireccion)
-
-    if (verificarSesion()) {
-      cargarPerfil()
-    }
-  </script>
+    </script>
 </body>
 </html>

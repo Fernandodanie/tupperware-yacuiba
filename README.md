@@ -1,6 +1,6 @@
 # TupperWare Yacuiba
 
-Plataforma web para la distribuidora de productos Tupperware en Yacuiba, Bolivia. Incluye catálogo público con carrusel de banners, sistema de productos por categorías, filtros dinámicos, cuentas de cliente (registro, login, perfil, direcciones, favoritos), gestión completa de pedidos (creación, seguimiento, cancelación, historial), cupones de descuento, y panel de administración completo.
+Plataforma web para la distribuidora de productos Tupperware en Yacuiba, Bolivia. Incluye catálogo público con carrusel de banners, sistema de productos por categorías, filtros dinámicos, cuentas de cliente (registro, login, perfil, direcciones, favoritos), gestión completa de pedidos (creación, seguimiento, cancelación, historial), cupones de descuento, contenido institucional (Sobre Nosotros, FAQ, Contacto), reportes de ventas, auditoría de acceso admin, y panel de administración completo.
 
 ## 🛠️ Stack tecnológico
 
@@ -70,7 +70,7 @@ npx prisma migrate deploy
 ```bash
 npm run seed
 ```
-**Credenciales por defecto (solo en base NUEVA/vacía):** teléfono `0000000000`, contraseña `Admin123!`
+Note: The seed script requires a password for creating an initial admin. Set `SEED_ADMIN_PASSWORD` in your environment before running the seed. Do NOT commit plaintext credentials into the repository.
 
 🚨 **NUNCA corras `npm run seed` en una base con datos reales** — hace `deleteMany()` sobre usuarios y categorías.
 
@@ -86,6 +86,10 @@ npm start        # producción
 | URL | Descripción |
 |---|---|
 | http://localhost:3000 | Catálogo público (con favoritos) |
+| http://localhost:3000/contacto.html | Formulario de contacto (envío por WhatsApp) |
+| http://localhost:3000/sobrenosotros.html | Sección institucional Sobre Nosotros |
+| http://localhost:3000/faq.html | Preguntas frecuentes (acordeón) |
+| http://localhost:3000/producto.html?id=... | Detalle de un producto |
 | http://localhost:3000/login.html | Login **admin** |
 | http://localhost:3000/cliente-login.html | Login **cliente** |
 | http://localhost:3000/registro.html | Registro de clientes |
@@ -95,6 +99,8 @@ npm start        # producción
 | http://localhost:3000/admin/productos.html | Panel admin (productos) |
 | http://localhost:3000/admin/pedidos.html | Panel admin (gestión de pedidos) |
 | http://localhost:3000/admin/cupones.html | Panel admin (cupones de descuento) |
+| http://localhost:3000/admin/reportes.html | Panel admin (reportes de ventas + exportación) |
+| http://localhost:3000/admin/logs.html | Panel admin (auditoría de acceso) |
 
 ### Detener el servidor
 `Ctrl + C`
@@ -109,15 +115,18 @@ npm test
 
 Store en memoria (`NODE_ENV=test`), nunca toca `prisma/dev.db`.
 
-Suites actuales:
+Suites actuales (10 suites, 86 tests):
 - `auth.test.js` — registro, login, logout
 - `usuarios.test.js` — GET/PUT de perfil
 - `direcciones.test.js` — CRUD + límite de 3 + aislamiento
 - `pedidos.test.js` — creación, listado, "mis pedidos", historial, cambio de estado, cancelación con restauración de stock
 - `favoritos.test.js` — agregar/quitar, unicidad, aislamiento entre usuarios
 - `cupones.test.js` — crear, código duplicado, vigencia, expiración, agotamiento, cálculo de descuento
+- `faq.test.js` — GET público (solo visibles, orden correcto), CRUD admin
+- `reportes.test.js` — ventas totales, pedidos por mes, top productos, filtros de fecha/categoría, exportación PDF/Excel
+- `auditoria.test.js` — registro de acciones (crear/editar/eliminar en Producto, Banner, Cupón, FAQ, SobreNosotros, Pedido), login fallido/exitoso, filtros por tipo de acción y fecha, sanitización de datos sensibles
 
-🚨 **Regla del proyecto — verificación manual obligatoria:** los tests en verde NO garantizan que algo funcione en el navegador real. En Sprints 5 y 6 hubo múltiples casos de "100% tests pasando, funcionalidad rota en producción" (ID `NaN` en pedidos, `.env` no cargado, campo no destructurado causando `ReferenceError`, tabla faltante por migración no aplicada en la base real). **Ninguna historia se cierra solo con `npm test` en verde — siempre hace falta probarla a mano en el navegador**, idealmente con números/datos concretos verificables (no solo "funcionó").
+🚨 **Regla del proyecto — verificación manual obligatoria:** los tests en verde NO garantizan que algo funcione en el navegador real. A lo largo de los Sprints 5, 6 y 7 hubo múltiples casos de "100% tests pasando, funcionalidad rota en producción" (ID `NaN` en pedidos, `.env` no cargado, campo no destructurado causando `ReferenceError`, tabla faltante por migración no aplicada en la base real, rutas de edición ejecutando la lógica equivocada — ver "Bugs encontrados y corregidos"). **Ninguna historia se cierra solo con `npm test` en verde — siempre hace falta probarla a mano en el navegador**, idealmente con números/datos concretos verificables (no solo "funcionó").
 
 ---
 
@@ -127,14 +136,19 @@ Suites actuales:
 tupperware-yacuiba/
 ├── prisma/
 │   ├── schema.prisma        # Usuario, Categoria, Banner, Producto, Foto, Direccion,
-│   │                         # Pedido, ItemPedido, Favorito, Cupon
+│   │                         # Pedido, ItemPedido, Favorito, Cupon, Pregunta,
+│   │                         # SobreNosotros, LogAuditoria
 │   ├── seed.js
 │   ├── migrations/
 │   ├── dev.db                # NUNCA se sube a git — ES LA BASE REAL usada por el servidor
 │   └── README.md             # Explica cuál dev.db es el real (evitar duplicados)
 │
 ├── public/
-│   ├── index.html             # Catálogo + header dinámico + favoritos + carrito/checkout
+│   ├── index.html             # Catálogo + header unificado + favoritos + carrito/checkout
+│   ├── contacto.html           # Formulario de contacto (envío por WhatsApp, wa.me)
+│   ├── sobrenosotros.html      # Sección institucional Sobre Nosotros
+│   ├── faq.html                # Preguntas frecuentes (acordeón)
+│   ├── producto.html           # Detalle de producto individual
 │   ├── login.html              # Login ADMIN
 │   ├── registro.html           # Registro CLIENTE
 │   ├── cliente-login.html      # Login CLIENTE
@@ -144,12 +158,18 @@ tupperware-yacuiba/
 │   │   ├── dashboard.html      # Banners y categorías
 │   │   ├── productos.html      # Productos
 │   │   ├── pedidos.html        # Gestión de pedidos
-│   │   └── cupones.html        # Gestión de cupones de descuento
+│   │   ├── cupones.html        # Gestión de cupones de descuento
+│   │   ├── reportes.html       # Reportes de ventas + exportación PDF/Excel
+│   │   └── logs.html           # Auditoría de acceso admin (solo lectura)
 │   ├── css/
 │   └── js/
 │       ├── api.js              # api.auth.*, api.perfil.*, api.direcciones.*,
-│       │                        # api.pedidos.*, api.favoritos.*, api.cupones.*
+│       │                        # api.pedidos.*, api.favoritos.*, api.cupones.*,
+│       │                        # api.faq.*, api.sobreNosotros.*, api.reportes.*, api.logs.*
 │       ├── carrito.js           # Carrito + checkout (requiere login, soporta cupón)
+│       ├── header.js            # Header público unificado: nav activo por ruta,
+│       │                        # menú mobile, menú de cuenta (compartido entre
+│       │                        # index, contacto, sobrenosotros, faq, producto)
 │       └── animations.js
 │
 ├── src/
@@ -165,7 +185,11 @@ tupperware-yacuiba/
 │       ├── cupones/
 │       ├── banners/
 │       ├── categorias/
-│       └── productos/
+│       ├── productos/
+│       ├── faq/                # Pregunta: CRUD admin + GET público
+│       ├── sobre-nosotros/     # contenido único (id fijo), GET público + PUT admin
+│       ├── reportes/           # agregaciones de ventas + exportación PDF/Excel
+│       └── auditoria/          # LogAuditoria: middleware central + GET admin
 │
 ├── docs/
 │   ├── AUTH.md
@@ -174,6 +198,12 @@ tupperware-yacuiba/
 │   ├── ORDERS.md               # Pedidos, estados, cancelación, stock, historial
 │   ├── FAVORITES.md
 │   ├── COUPONS.md
+│   ├── CONTACT.md              # Formulario de contacto y armado de link wa.me
+│   ├── ABOUT.md                 # Sobre Nosotros: modelo único, edición sin reinicio
+│   ├── FAQ.md                   # Preguntas frecuentes: orden, visibilidad, acordeón
+│   ├── REPORTS.md               # Reporte de ventas: criterio de "venta", exportación
+│   ├── AUDIT.md                 # Auditoría: alcance, campos sensibles excluidos,
+│   │                            # bugs encontrados durante su implementación
 │   └── descartado/
 │
 ├── backups/db/                  # NO se sube a git — incluye residuales de dev.db duplicados
@@ -192,6 +222,8 @@ tupperware-yacuiba/
 **Coral** `#E8501A` · **Navy** `#1A2E4A` · **Cream** `#FDFAF6`
 **Tipografías:** `Playfair Display` (títulos) + `Inter` (UI/body)
 Regla: sin comentarios inline — documentación en `/docs`.
+
+**Header público unificado (Sprint 7):** todas las páginas públicas (`index.html`, `contacto.html`, `sobrenosotros.html`, `faq.html`, `producto.html`) comparten el mismo bloque de navegación completo (¿Por qué elegirnos?, Catálogo, Contacto, Sobre Nosotros, FAQ, botón Contactar, Iniciar sesión). Antes de este ajuste, cada página tenía un subconjunto distinto de links, lo cual resultaba confuso al navegar. `js/header.js` centraliza la detección de ruta activa (vía `routeMap`, normalizando `/`, `/index.html`, hashes como `/#features` y `/#catalogo`), el menú mobile y el menú de cuenta. Se optó por HTML duplicado por página + lógica compartida en JS, en vez de fetch de un partial e inyección dinámica, por ser un proyecto 100% estático sin templating de servidor.
 
 ---
 
@@ -249,8 +281,26 @@ total, estado, creadoEn, actualizadoEn
 id, pedidoId (FK), productoId (FK), productoNombre (snapshot), cantidad, precioUnitario, subtotal
 ```
 
+### Pregunta (Sprint 7 — FAQ)
+```
+id, pregunta, respuesta, orden (Int), visible (Boolean, default true), createdAt, updatedAt
+```
+El público solo ve las `visible=true`, ordenadas por `orden`. El admin ve todas, incluidas las ocultas.
+
+### SobreNosotros (Sprint 7)
+```
+id (fijo, siempre 1 — es contenido único del sitio, no una lista), texto, imagenUrl (opcional), actualizadoEn
+```
+
+### LogAuditoria (Sprint 7)
+```
+id, usuarioId (FK), accion (String, ej. "CREAR_PRODUCTO", "LOGIN_FALLIDO"),
+entidad (String), entidadId (Int, opcional), detalle (String, opcional, sin datos sensibles), fechaHora
+```
+Solo lectura desde el panel admin. Middleware central sanitiza cualquier campo que contenga `password`, `token`, `authorization`, `jwt`, `secret` o `hash` (redacción recursiva, incluida detección de tokens tipo Bearer/JWT en strings).
+
 ### Categoria / Banner / Producto / Foto
-(sin cambios)
+(sin cambios de modelo respecto a versiones anteriores)
 
 ---
 
@@ -282,6 +332,21 @@ id, pedidoId (FK), productoId (FK), productoNombre (snapshot), cantidad, precioU
 - CRUD admin: `GET/POST/PUT/DELETE`
 - `POST /validar` — valida un código (cliente), devuelve porcentaje si es válido
 
+### FAQ (Sprint 7)
+- `GET /api/faq` — público, solo `visible=true`, ordenadas por `orden`
+- CRUD admin: `GET/POST/PUT/DELETE /api/admin/faq`
+
+### Sobre Nosotros (Sprint 7)
+- `GET /api/sobre-nosotros` — público, sin auth
+- `PUT /api/sobre-nosotros` — admin only, con Multer para imagen (mismo patrón que banners/productos)
+
+### Reportes de Ventas (Sprint 7) — admin only
+- `GET /api/admin/reportes/ventas` — ventas totales, pedidos por mes, top productos, filtros `?desde=&hasta=&categoriaId=`. Solo cuenta pedidos `ENTREGADO`.
+- `GET /api/admin/reportes/ventas/exportar?formato=pdf|excel` — mismos datos y filtros, exportados a archivo
+
+### Auditoría (Sprint 7) — admin only, solo lectura
+- `GET /api/admin/logs` — filtros opcionales `?tipoAccion=&desde=&hasta=`
+
 ### Banners / Categorías / Productos
 Sin cambios.
 
@@ -307,6 +372,24 @@ Panel admin en `/admin/cupones.html` (página separada, con link en la navegaci�
 
 ---
 
+## ❓ Preguntas Frecuentes (Sprint 7)
+
+Sección pública en formato acordeón (`/faq.html`), cargada dinámicamente desde `GET /api/faq`. Solo se muestran las preguntas con `visible=true`, en el orden definido por el campo `orden`. Panel admin con CRUD completo, control de orden y toggle de visibilidad. Verificado con datos reales: 3 preguntas de prueba con distinto orden, una marcada no visible — el público mostró solo 2 en el orden correcto, y el reordenamiento entre preguntas visibles se reflejó correctamente al consultar de nuevo el endpoint público.
+
+## ℹ️ Sobre Nosotros (Sprint 7)
+
+Contenido institucional único (texto + imagen), editable desde el panel admin sin necesidad de reiniciar el servidor — se carga dinámicamente vía fetch en la vista pública.
+
+## 📊 Reportes de Ventas (Sprint 7)
+
+Dashboard admin (`/admin/reportes.html`) con ventas totales, cantidad de pedidos, ticket promedio, tendencia mensual y top de productos más vendidos. Criterio de "venta": solo pedidos en estado `ENTREGADO` (no cuenta `CANCELADO` ni pedidos en curso). Soporta filtros por rango de fechas y categoría, y exportación a PDF y Excel respetando esos mismos filtros. Verificado con datos reales de pedidos de prueba (Bs. 100 + 150 + 175 = Bs. 425 total, ticket promedio Bs. 141.67), confirmado igual en el dashboard y en los archivos exportados.
+
+## 🔍 Auditoría de Acceso Admin (Sprint 7)
+
+Panel de solo lectura (`/admin/logs.html`) con registro de acciones administrativas: login (exitoso y fallido), y creación/edición/eliminación sobre Producto, Banner, Categoría, Cupón, FAQ, Pedido (cambio de estado y cancelación) y Sobre Nosotros. Middleware central sanitiza campos sensibles (contraseñas, tokens JWT, secrets) antes de persistir cualquier log, con redacción recursiva en objetos anidados. Filtros disponibles por tipo de acción y rango de fechas.
+
+---
+
 ## 💡 Historias completadas
 
 ### Sprint 4
@@ -325,6 +408,25 @@ Panel admin en `/admin/cupones.html` (página separada, con link en la navegaci�
 - **TW-C04** — Lista de Favoritos — 3 pts ✅
 - **TW-A08** — Gestión de Cupones de Descuento — 3 pts ✅
 
+### Sprint 7 — Contenido institucional, soporte al cliente, reportes y auditoría (cierre del producto)
+- **TW-A06** — Reporte de Ventas — 5 pts ✅ (dashboard + filtros + exportación PDF/Excel)
+- **TW-K02** — Formulario de Contacto — 2 pts ✅ (envío directo por WhatsApp, sin backend nuevo)
+- **TW-K03** — Sección Sobre Nosotros — 2 pts ✅ (contenido único, editable sin reiniciar servidor)
+- **TW-K04** — Preguntas Frecuentes — 2 pts ✅ (acordeón público + CRUD admin con orden y visibilidad)
+- **TW-K05** — Auditoría de Acceso Admin — 3 pts ✅ (registro de acciones, sanitización de datos sensibles)
+- Ajuste adicional: header público unificado entre todas las páginas (index, contacto, sobrenosotros, faq, producto)
+
+---
+
+## 🐛 Bugs encontrados y corregidos durante el desarrollo
+
+Estos bugs se descubrieron durante el trabajo del Sprint 7 y valen la pena quedar documentados porque no fueron detectados por los tests automatizados en su momento — solo aparecieron con verificación manual real:
+
+- **Cupones (arrastrado desde Sprint 6, TW-A08):** las rutas de editar y eliminar cupón ejecutaban por error la misma lógica de consumo/validación que usa `POST /api/cupones/validar`, incrementando `usosActuales` en vez de editar o eliminar el registro. No se encontró evidencia de que esto afectara datos reales fuera de pruebas, pero el bug estuvo presente desde que se creó el CRUD de cupones. Corregido en Sprint 7 conectando las rutas a la lógica de negocio real.
+- **Banner:** la ruta de edición (`PUT /api/banner/:id`) ejecutaba `reordenarBanners` en vez de una actualización real de los campos del banner (`imagenUrl`, `activo`). Es decir, nunca existió una forma real de editar un banner desde que se creó el módulo — solo se podía reordenar. Corregido agregando una función de actualización real y separando claramente "editar" de "reordenar" como operaciones distintas. También se corrigió un bug de re-render en el panel admin: el guardado persistía bien en la base, pero el DOM no reflejaba el cambio hasta recargar la página manualmente.
+
+**Lección para futuros sprints:** ambos bugs pasaron desapercibidos con tests en verde porque los tests probaban que la ruta respondía y generaba un log, no que la operación de negocio esperada ocurriera realmente. Ver la regla de verificación manual obligatoria más arriba.
+
 ---
 
 ## 🧭 Decisiones de arquitectura (contexto para futuras sesiones)
@@ -335,8 +437,10 @@ Panel admin en `/admin/cupones.html` (página separada, con link en la navegaci�
 - **Comprar requiere cuenta de cliente** desde Sprint 5. `Pedido.usuarioId` es obligatorio.
 - **Sin sistema de notificaciones real** (email/push) para cambios de estado o cancelaciones — quedó como TODO simple. Evaluar en un sprint futuro si se necesita.
 - **Multi-máquina:** no hay base de datos compartida remota.
-- **Verificación manual obligatoria, con datos concretos:** ninguna historia se cierra solo con tests en verde. Sprint 5 y 6 mostraron varias veces que "tests pasando" no significa "funciona en el navegador real". Pedir siempre números/evidencia específica (ej. stock antes/después, montos exactos de descuento), no solo confirmaciones genéricas tipo "se verificó correctamente".
-- **Puede haber datos de prueba residuales** en la base (usuarios, pedidos, cupones de testing) — el proyecto sigue en modo de pruebas, no producción real. Antes de lanzar con datos reales del negocio, hacer una limpieza general.
+- **Verificación manual obligatoria, con datos concretos:** ninguna historia se cierra solo con tests en verde. Los Sprints 5, 6 y 7 mostraron varias veces que "tests pasando" no significa "funciona en el navegador real" — incluidos los dos bugs de Cupones y Banner documentados arriba, que pasaron tests automatizados sin problema. Pedir siempre números/evidencia específica (ej. stock antes/después, montos exactos de descuento, valores concretos antes/después de un PUT), no solo confirmaciones genéricas tipo "se verificó correctamente".
+- **Header público unificado (Sprint 7):** HTML duplicado por página + lógica de ruta activa centralizada en `js/header.js`, en vez de fetch de un partial e inyección dinámica — decisión tomada por ser un proyecto 100% estático sin templating de servidor.
+- **SobreNosotros usa un registro único con id fijo** (siempre `1`), en vez de una tabla de múltiples entradas, porque es contenido único del sitio.
+- **Puede haber datos de prueba residuales** en la base (usuarios, pedidos, cupones, preguntas de FAQ de testing) — el proyecto sigue en modo de pruebas, no producción real. Antes de lanzar con datos reales del negocio, hacer una limpieza general.
 
 ---
 
@@ -368,6 +472,9 @@ Un ID se está leyendo mal (parámetro undefined, o confundiendo IDs de distinto
 ### ❌ Los datos no coinciden entre lo que ves en el navegador y lo que confirma un script/reporte
 Puede haber más de un archivo `dev.db` en el proyecto (ver `prisma/README.md`). Confirmar con `PRAGMA database_list` desde el cliente Prisma cuál es el que realmente usa el servidor en ejecución antes de confiar en cualquier verificación.
 
+### ❌ Un test pasa pero la funcionalidad no se ve reflejada en el navegador
+Revisar si el test realmente ejercita la operación de negocio esperada, o si solo verifica que la ruta responde/genera un log (ver "Bugs encontrados y corregidos" — pasó con Cupones y con Banner en Sprint 7). Siempre confirmar con datos concretos en el navegador real antes de cerrar una historia.
+
 ---
 
 ## 📞 Contacto y soporte
@@ -376,5 +483,5 @@ Para reportar errores o sugerencias, contacta con el equipo de desarrollo.
 
 ---
 
-**Última actualización:** Julio 2026 — Sprint 6 completo
-**Versión:** 1.3.0
+**Última actualización:** Agosto 2026 — Sprint 7 completo
+**Versión:** 1.4.0

@@ -1,6 +1,7 @@
 require('dotenv').config({ path: '.env.test' })
 const request = require('supertest')
 const app = require('../src/app')
+const prisma = require('../src/config/database')
 
 describe('Pedidos API', () => {
   let clienteToken
@@ -24,7 +25,33 @@ describe('Pedidos API', () => {
     const adminPayload = jwt.verify(regAdmin.body.token, process.env.JWT_SECRET)
     adminToken = jwt.sign({ id: adminPayload.id, nombre: adminPayload.nombre, rol: 'ADMIN' }, process.env.JWT_SECRET, { expiresIn: '7d' })
 
-    productId = 1
+    const categoria = await prisma.categoria.findFirst({ where: { nombre: 'Pedidos Test' } })
+      || await prisma.categoria.create({ data: { nombre: 'Pedidos Test' } })
+
+    const adminUsuario = await prisma.usuario.findFirst({ where: { telefono: '5557770002' } })
+      || await prisma.usuario.create({
+        data: {
+          nombre: 'Pedido Admin DB',
+          telefono: '5557770002',
+          password: 'hashed-admin-password',
+          rol: 'ADMIN'
+        }
+      })
+
+    const productoExistente = await prisma.producto.findFirst({ where: { nombre: 'Producto de prueba' } })
+    const producto = productoExistente || await prisma.producto.create({
+      data: {
+        nombre: 'Producto de prueba',
+        descripcion: 'Producto creado para pruebas de pedidos',
+        precio: 10.5,
+        stock: 100,
+        estado: 'ACTIVO',
+        categoriaId: categoria.id,
+        creadoPor: adminUsuario.id
+      }
+    })
+
+    productId = producto.id
   })
 
   test('POST /api/pedidos sin token retorna 401', async () => {
@@ -35,6 +62,8 @@ describe('Pedidos API', () => {
   })
 
   test('POST /api/pedidos con token crea pedido', async () => {
+    const productoPersistido = await prisma.producto.findUnique({ where: { id: productId } })
+
     const res = await request(app)
       .post('/api/pedidos')
       .set('Authorization', `Bearer ${clienteToken}`)
@@ -44,7 +73,8 @@ describe('Pedidos API', () => {
     expect(res.body.pedido).toBeDefined()
     expect(res.body.pedido.usuarioId).toBe(clienteId)
     expect(res.body.pedido.nombreCliente).toBe('Pedido Cliente')
-    expect(res.body.pedido.items[0].productoNombre).toBe('Test Producto')
+    expect(productoPersistido).toBeDefined()
+    expect(res.body.pedido.items[0].productoNombre).toBe(productoPersistido.nombre)
     expect(res.body.pedido.estado).toBe('NUEVO')
   })
 

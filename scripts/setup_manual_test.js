@@ -5,8 +5,8 @@ require('dotenv').config({ path: path.resolve(__dirname, '../.env') })
 const prisma = require('../src/config/database')
 
 async function main() {
-  const adminPassword = 'Admin123!'
-  const clientPassword = 'TestPass123'
+  const adminPassword = process.env.ADMIN_PASSWORD || 'AdminTemp!'
+  const clientPassword = process.env.CLIENT_PASSWORD || 'TestPass123'
   const adminTelefono = '0000000001'
   const clienteTelefono = '900421459'
 

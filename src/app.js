@@ -4,10 +4,12 @@ const express = require('express')
 const cors = require('cors')
 
 const app = express()
+const auditMiddleware = require('./middlewares/audit')
 
 app.use(cors())
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
+app.use(auditMiddleware)
 app.use(express.static('public'))
 app.use('/uploads', express.static('uploads'))
 
@@ -20,6 +22,11 @@ app.use('/api/productos', require('./modules/productos/productos.routes'))
 app.use('/api/favoritos', require('./modules/favoritos/favoritos.routes'))
 app.use('/api/cupones', require('./modules/cupones/cupones.routes'))
 app.use('/api/pedidos', require('./modules/pedidos/pedidos.routes'))
+app.use('/api/sobre-nosotros', require('./modules/sobre-nosotros/sobre-nosotros.routes'))
+app.use('/api/faq', require('./modules/faq/faq.routes'))
+app.use('/api/faqs', require('./modules/faq/faq.routes'))
+app.use('/api/admin/logs', require('./modules/auditoria/auditoria.routes'))
+app.use('/api/admin/reportes', require('./modules/reportes/reportes.routes'))
 
 app.use((err, req, res, next) => {
   const status = err.status || err.statusCode || 500

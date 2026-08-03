@@ -1,3 +1,4 @@
+const { setAuditContext } = require('../../middlewares/audit')
 const {
   crear,
   agregarFotos,
@@ -34,6 +35,13 @@ async function crearProducto(req, res) {
       ...producto,
       fotos
     }
+
+    setAuditContext(req, {
+      action: 'CREAR_PRODUCTO',
+      entity: 'Producto',
+      detail: 'Producto creado desde el panel admin',
+      metadata: { nombre: req.body?.nombre, categoriaId: req.body?.categoriaId, precio: req.body?.precio }
+    })
 
     res.status(201).json({
       mensaje: 'Producto creado exitosamente',
@@ -132,6 +140,14 @@ async function editarProducto(req, res) {
   try {
     const { id } = req.params
     const producto = await editar(id, req.body, req.usuario.id)
+
+    setAuditContext(req, {
+      action: 'EDITAR_PRODUCTO',
+      entity: 'Producto',
+      detail: 'Producto editado por el administrador',
+      metadata: { entidadId: Number(id), nombre: req.body?.nombre }
+    })
+
     res.json({ mensaje: 'Producto actualizado', producto })
   } catch (error) {
     console.error('Error en editarProducto:', error)
@@ -148,6 +164,14 @@ async function eliminarProducto(req, res) {
   try {
     const { id } = req.params
     await eliminar(id)
+
+    setAuditContext(req, {
+      action: 'ELIMINAR_PRODUCTO',
+      entity: 'Producto',
+      detail: 'Producto eliminado por el administrador',
+      metadata: { entidadId: Number(id) }
+    })
+
     res.json({ mensaje: 'Producto eliminado correctamente' })
   } catch (error) {
     console.error('Error en eliminarProducto:', error)

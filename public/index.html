@@ -635,10 +635,6 @@
     }
 
     /* WhatsApp button flotante en card */
-    .card-imagen-wrap {
-      position: relative;
-    }
-
     .px-card-wa-btn {
       position: absolute;
       bottom: var(--space-md);
@@ -915,6 +911,53 @@
       }
     }
 
+    /* ---------- ACCESIBILIDAD ---------- */
+
+    /* Utilidad para texto solo-lectores (no visible, no afecta layout) */
+    .px-sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Foco visible por teclado en todos los elementos interactivos */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    .pill:focus-visible,
+    .carrusel-btn:focus-visible,
+    .carrusel-dot:focus-visible {
+      outline: 2px solid var(--coral);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .header-nav-link:focus-visible {
+      outline-offset: 5px;
+    }
+
+    /* Reemplaza los onmouseover/onmouseout inline del dropdown de cuenta */
+    .header-account-item:hover {
+      background-color: var(--navy-surface);
+    }
+
+    /* Respeta la preferencia de reducir movimiento del usuario */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
 
   </style>
 </head>
@@ -926,7 +969,7 @@
   <!-- ==================== HEADER ==================== -->
   <header class="header header--transparent" id="mainHeader">
     <a href="/" class="header-logo" id="headerLogo">
-      <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 7h20l-2 14H6L4 7z"/>
         <path d="M4 7L3 4"/>
         <path d="M10 11v6"/>
@@ -937,23 +980,26 @@
     </a>
 
     <!-- Hamburger (mobile) -->
-    <button class="header-burger" id="headerBurger" aria-label="Abrir menú">
+    <button class="header-burger" id="headerBurger" type="button" aria-label="Abrir menú">
       <span></span><span></span><span></span>
     </button>
 
     <nav class="header-nav" id="headerNav">
-      <a href="#features" class="header-nav-link">¿Por qué elegirnos?</a>
-      <a href="#catalogo" class="header-nav-link">Catálogo</a>
+      <a href="/#features" class="header-nav-link">¿Por qué elegirnos?</a>
+      <a href="/#catalogo" class="header-nav-link">Catálogo</a>
+      <a href="/contacto.html" class="header-nav-link">Contacto</a>
+      <a href="/sobrenosotros.html" class="header-nav-link">Sobre Nosotros</a>
+      <a href="/faq.html" class="header-nav-link">FAQ</a>
       <a href="https://wa.me/59172424383?text=Hola%2C%20quiero%20consultar%20sobre%20un%20producto" target="_blank" rel="noopener" class="btn btn-primario btn-sm" id="headerCta">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         Contactar
       </a>
       <div class="header-account" id="headerAccountContainer">
-        <button class="header-nav-link header-account-name" id="headerAccount" style="background:none;border:none;padding:6px 0;cursor:pointer;font-size:inherit;">Iniciar sesión</button>
+        <button class="header-nav-link header-account-name" id="headerAccount" type="button" style="background:none;border:none;padding:6px 0;cursor:pointer;font-size:inherit;">Iniciar sesión</button>
         <div class="header-account-dropdown" id="headerAccountDropdown" style="display:none;position:absolute;top:100%;right:0;background:white;border:1px solid var(--border);border-radius:var(--radius-md);min-width:180px;box-shadow:var(--shadow-md);overflow:hidden;z-index:100;">
-          <a href="/perfil.html" class="header-account-item" style="display:block;padding:12px 16px;text-decoration:none;color:var(--text);font-size:0.9rem;border-bottom:1px solid var(--border-light);transition:background var(--duration) var(--ease-out);" onmouseover="this.style.backgroundColor='var(--navy-surface)'" onmouseout="this.style.backgroundColor='transparent'">Mi Perfil</a>
-          <a href="/mis-pedidos.html" class="header-account-item" style="display:block;padding:12px 16px;text-decoration:none;color:var(--text);font-size:0.9rem;border-bottom:1px solid var(--border-light);transition:background var(--duration) var(--ease-out);" onmouseover="this.style.backgroundColor='var(--navy-surface)'" onmouseout="this.style.backgroundColor='transparent'">Mis Pedidos</a>
-          <button class="header-account-item" id="btnCerrarSesion" style="display:block;width:100%;text-align:left;padding:12px 16px;border:none;background:none;cursor:pointer;color:var(--text);font-size:0.9rem;font-family:inherit;transition:background var(--duration) var(--ease-out);" onmouseover="this.style.backgroundColor='var(--navy-surface)'" onmouseout="this.style.backgroundColor='transparent'">Cerrar sesión</button>
+          <a href="/perfil.html" class="header-account-item" style="display:block;padding:12px 16px;text-decoration:none;color:var(--text);font-size:0.9rem;border-bottom:1px solid var(--border-light);transition:background var(--duration) var(--ease-out);">Mi Perfil</a>
+          <a href="/mis-pedidos.html" class="header-account-item" style="display:block;padding:12px 16px;text-decoration:none;color:var(--text);font-size:0.9rem;border-bottom:1px solid var(--border-light);transition:background var(--duration) var(--ease-out);">Mis Pedidos</a>
+          <button class="header-account-item" id="btnCerrarSesion" type="button" style="display:block;width:100%;text-align:left;padding:12px 16px;border:none;background:none;cursor:pointer;color:var(--text);font-size:0.9rem;font-family:inherit;transition:background var(--duration) var(--ease-out);">Cerrar sesión</button>
         </div>
       </div>
     </nav>
@@ -1018,7 +1064,7 @@
       <div class="features-header reveal">
         <p class="eyebrow">¿Por qué elegirnos?</p>
         <h2>La confianza que tu hogar necesita</h2>
-        <p>Más de miles de familias en Yacuiba ya confían en nuestros productos. Descubrí por qué.</p>
+        <p>"En Yacuiba, cada vez más familias eligen Tupperware para su día a día. Descubrí por qué se quedan."</p>
       </div>
 
       <div class="features-grid stagger">
@@ -1067,6 +1113,7 @@
       <p id="px-contador" style="font-size:0.8rem; color:var(--text-muted); margin-top:var(--space-sm); font-weight:500; letter-spacing:0.04em;"></p>
       <div class="divider"></div>
       <div class="catalogo-search" style="margin-bottom: var(--space-lg)">
+        <label for="searchCatalogo" class="px-sr-only">Buscar producto</label>
         <input type="text" id="searchCatalogo" placeholder="Buscar producto…"
           style="width:100%;max-width:400px;padding:10px 16px;border:1.5px solid var(--border);border-radius:var(--radius-full);font-size:0.9rem;outline:none;transition:border-color 0.2s">
       </div>
@@ -1117,6 +1164,10 @@
       </div>
       <div class="footer-col">
         <h4>Contacto</h4>
+        <a href="/contacto.html" id="footerContactLink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+          Formulario de contacto
+        </a>
         <a href="https://wa.me/59172424383" target="_blank" rel="noopener" id="footerWhatsapp">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           WhatsApp: +591 72424383
@@ -1147,7 +1198,7 @@
      class="whatsapp-fab"
      aria-label="Contactar por WhatsApp"
      id="whatsappFab">
-    <svg viewBox="0 0 32 32" fill="currentColor">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
       <path d="M16.004 2.667C8.64 2.667 2.671 8.636 2.671 16c0 2.368.62 4.68 1.8 6.72L2.667 29.333l6.813-1.787A13.28 13.28 0 0 0 16.004 29.333C23.367 29.333 29.333 23.364 29.333 16S23.367 2.667 16.004 2.667zm0 24c-2.093 0-4.147-.567-5.933-1.64l-.427-.253-4.04 1.06 1.08-3.947-.28-.44A10.606 10.606 0 0 1 5.337 16c0-5.88 4.787-10.667 10.667-10.667S26.667 10.12 26.667 16 21.88 26.667 16.004 26.667zm5.853-7.987c-.32-.16-1.893-.933-2.187-1.04-.293-.107-.507-.16-.72.16s-.827 1.04-1.013 1.253c-.187.213-.373.24-.693.08-.32-.16-1.347-.497-2.567-1.587-.947-.847-1.587-1.893-1.773-2.213s-.02-.493.14-.653c.147-.147.32-.373.48-.56.16-.187.213-.32.32-.533.107-.213.053-.4-.027-.56s-.72-1.733-.987-2.373c-.26-.627-.527-.54-.72-.55l-.613-.01c-.213 0-.56.08-.853.4-.293.32-1.12 1.093-1.12 2.667s1.147 3.093 1.307 3.307c.16.213 2.253 3.44 5.467 4.827.76.333 1.36.527 1.827.673.767.24 1.467.207 2.02.127.613-.093 1.893-.773 2.16-1.52.267-.747.267-1.387.187-1.52-.08-.133-.293-.213-.613-.373z"/>
     </svg>
     <span class="whatsapp-fab-tooltip">¿Necesitas ayuda? ¡Escríbenos!</span>
@@ -1156,97 +1207,10 @@
   <!-- ==================== SCRIPTS ==================== -->
   <script src="/js/animations.js"></script>
   <script src="/js/api.js"></script>
+  <script src="/js/header.js"></script>
   <script src="/js/carrito.js"></script>
   <script>
     const API = window.API || 'http://localhost:3000';
-
-    // Header account link: show user name when logged in
-    (function headerAccount() {
-      try {
-        const el = document.getElementById('headerAccount')
-        const container = document.getElementById('headerAccountContainer')
-        const dropdown = document.getElementById('headerAccountDropdown')
-        const btnCerrar = document.getElementById('btnCerrarSesion')
-        const token = localStorage.getItem('token')
-        const rol = localStorage.getItem('rol')
-        const nombre = localStorage.getItem('nombre')
-        
-        if (!el || !container || !dropdown || !btnCerrar) return
-        
-        if (token && rol && rol !== 'ADMIN') {
-          el.textContent = nombre ? `Hola, ${nombre.split(' ')[0]}` : 'Mi cuenta'
-          container.style.position = 'relative'
-          dropdown.style.display = 'none'
-          
-          el.addEventListener('click', (e) => {
-            e.preventDefault()
-            e.stopPropagation()
-            const isVisible = dropdown.style.display !== 'none'
-            dropdown.style.display = isVisible ? 'none' : 'block'
-          })
-          
-          btnCerrar.addEventListener('click', async (e) => {
-            e.preventDefault()
-            try {
-              await api.auth.logout()
-              window.location.href = '/'
-            } catch (err) {
-              console.error(err)
-              localStorage.removeItem('token')
-              localStorage.removeItem('rol')
-              localStorage.removeItem('nombre')
-              window.location.href = '/'
-            }
-          })
-          
-          document.addEventListener('click', (e) => {
-            if (!container.contains(e.target)) {
-              dropdown.style.display = 'none'
-            }
-          })
-        } else {
-          el.textContent = 'Iniciar sesión'
-          el.style.display = 'inline-block'
-          dropdown.style.display = 'none'
-          el.addEventListener('click', (e) => {
-            e.preventDefault()
-            window.location.href = '/cliente-login.html'
-          })
-        }
-      } catch (e) {
-        // ignore
-      }
-    })();
-
-    // ==================== MOBILE NAV ====================
-    (function initMobileNav() {
-      const burger  = document.getElementById('headerBurger');
-      const nav     = document.getElementById('headerNav');
-      const overlay = document.getElementById('navOverlay');
-
-      if (!burger || !nav) return;
-
-      function toggle() {
-        const open = burger.classList.toggle('open');
-        nav.classList.toggle('open', open);
-        overlay.classList.toggle('active', open);
-        document.body.style.overflow = open ? 'hidden' : '';
-      }
-
-      function close() {
-        burger.classList.remove('open');
-        nav.classList.remove('open');
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-
-      burger.addEventListener('click', toggle);
-      overlay.addEventListener('click', close);
-
-      nav.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', close);
-      });
-    })();
 
     // ==================== CARRUSEL ====================
     let catActual = '';

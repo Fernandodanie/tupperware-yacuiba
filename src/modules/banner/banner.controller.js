@@ -1,8 +1,10 @@
+const { setAuditContext } = require('../../middlewares/audit')
 const {
   obtenerBannersActivos,
   obtenerTodosLosBanners,
   subirBanner,
   desactivarBanner,
+  actualizarBanner,
   reordenarBanners
 } = require('./banner.service')
 
@@ -47,6 +49,13 @@ async function crearBanner(req, res) {
     const imagenUrl = '/uploads/banner/' + req.file.filename
     const nuevoBanner = await subirBanner(imagenUrl, req.usuario.id)
 
+    setAuditContext(req, {
+      action: 'CREAR_BANNER',
+      entity: 'Banner',
+      detail: 'Banner creado por el administrador',
+      metadata: { imagenUrl }
+    })
+
     res.status(201).json({
       mensaje: 'Banner subido exitosamente',
       banner: nuevoBanner
@@ -61,10 +70,46 @@ async function crearBanner(req, res) {
  * DELETE /api/banner/:id
  * Desactiva un banner (ADMIN)
  */
+async function editarBanner(req, res) {
+  try {
+    const { id } = req.params
+    const imagenUrl = req.file
+      ? '/uploads/banner/' + req.file.filename
+      : req.body?.imagenUrl
+    const activo = req.body?.activo !== undefined
+      ? req.body.activo === true || req.body.activo === 'true'
+      : undefined
+
+    const bannerActualizado = await actualizarBanner(id, { imagenUrl, activo })
+
+    setAuditContext(req, {
+      action: 'EDITAR_BANNER',
+      entity: 'Banner',
+      detail: 'Banner editado por el administrador',
+      metadata: { entidadId: Number(id), imagenUrl, activo }
+    })
+
+    res.json({
+      mensaje: 'Banner actualizado correctamente',
+      banner: bannerActualizado
+    })
+  } catch (error) {
+    console.error('Error en editarBanner:', error)
+    res.status(500).json({ error: 'Error al editar banner' })
+  }
+}
+
 async function eliminarBanner(req, res) {
   try {
     const { id } = req.params
     const bannerDesactivado = await desactivarBanner(id)
+
+    setAuditContext(req, {
+      action: 'ELIMINAR_BANNER',
+      entity: 'Banner',
+      detail: 'Banner desactivado por el administrador',
+      metadata: { entidadId: Number(id) }
+    })
 
     res.json({
       mensaje: 'Banner desactivado exitosamente',
@@ -104,6 +149,7 @@ module.exports = {
   obtenerBanner,
   listarTodos,
   crearBanner,
+  editarBanner,
   eliminarBanner,
   reordenar
 }

@@ -1,3 +1,4 @@
+const { setAuditContext } = require('../../middlewares/audit')
 const { crear, listar, listarPorUsuario, obtener, cambiarEstado, cancelarPedido } = require('./pedidos.service')
 
 async function crearPedido(req, res) {
@@ -51,6 +52,12 @@ async function cambiarEstadoPedido(req, res) {
       return res.status(400).json({ error: 'Estado requerido' })
     }
     const pedido = await cambiarEstado(req.params.id, estado)
+    setAuditContext(req, {
+      action: 'CAMBIAR_ESTADO_PEDIDO',
+      entity: 'Pedido',
+      detail: 'Estado del pedido actualizado',
+      metadata: { pedidoId: req.params.id, estado }
+    })
     res.json({ mensaje: 'Estado actualizado', pedido })
   } catch (error) {
     console.error('Error cambiarEstadoPedido:', error)
@@ -67,6 +74,12 @@ async function cambiarEstadoPedido(req, res) {
 async function cancelarPedidoController(req, res) {
   try {
     const pedido = await cancelarPedido(req.params.id, req.usuario?.id, { esAdmin: req.usuario?.rol === 'ADMIN' })
+    setAuditContext(req, {
+      action: 'CANCELAR_PEDIDO',
+      entity: 'Pedido',
+      detail: 'Pedido cancelado',
+      metadata: { pedidoId: req.params.id }
+    })
     res.json({ mensaje: 'Pedido cancelado', pedido })
   } catch (error) {
     console.error('Error cancelarPedidoController:', error)

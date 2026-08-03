@@ -81,6 +81,59 @@ if (process.env.NODE_ENV === 'test') {
     return formatCupon(cupon)
   }
 
+  async function editar(id, data) {
+    const idNum = parseInt(id, 10)
+    const cupon = Array.from(cupones.values()).find(item => item.id === idNum)
+    if (!cupon) {
+      throw new Error('Cupón no encontrado')
+    }
+
+    const codigo = data.codigo !== undefined ? normalizeCode(data.codigo) : cupon.codigo
+    if (!codigo) {
+      throw new Error('Código requerido')
+    }
+
+    if (codigo !== cupon.codigo && Array.from(cupones.values()).some(item => item.id !== idNum && item.codigo === codigo)) {
+      const error = new Error('Ya existe un cupón con ese código')
+      error.code = 'DUPLICATE'
+      throw error
+    }
+
+    const porcentajeDescuento = data.porcentajeDescuento !== undefined
+      ? parsePercent(data.porcentajeDescuento, 'Porcentaje de descuento')
+      : cupon.porcentajeDescuento
+
+    const actualizado = {
+      ...cupon,
+      codigo,
+      descripcion: data.descripcion !== undefined ? data.descripcion || '' : cupon.descripcion,
+      porcentajeDescuento,
+      activo: data.activo !== undefined ? data.activo !== false : cupon.activo,
+      fechaVencimiento: data.fechaVencimiento !== undefined
+        ? data.fechaVencimiento ? new Date(data.fechaVencimiento) : null
+        : cupon.fechaVencimiento,
+      usosMaximos: data.usosMaximos !== undefined
+        ? data.usosMaximos != null ? parsePositiveInt(data.usosMaximos, 'Límite de usos') : null
+        : cupon.usosMaximos,
+      actualizadoEn: new Date()
+    }
+
+    cupones.set(idNum, actualizado)
+    return formatCupon(actualizado)
+  }
+
+  async function eliminar(id) {
+    const idNum = parseInt(id, 10)
+    const cupon = Array.from(cupones.values()).find(item => item.id === idNum)
+    if (!cupon) {
+      throw new Error('Cupón no encontrado')
+    }
+
+    const eliminado = { ...cupon, activo: false, actualizadoEn: new Date() }
+    cupones.set(idNum, eliminado)
+    return formatCupon(eliminado)
+  }
+
   async function validar(codigo) {
     const codigoNormalizado = normalizeCode(codigo)
     const cupon = Array.from(cupones.values()).find(item => item.codigo === codigoNormalizado)
@@ -114,7 +167,7 @@ if (process.env.NODE_ENV === 'test') {
     return formatCupon(entry)
   }
 
-  module.exports = { listar, crear, validar, consumir }
+  module.exports = { listar, crear, validar, consumir, editar, eliminar }
 } else {
   async function listar() {
     return prisma.cupon.findMany({
@@ -149,6 +202,43 @@ if (process.env.NODE_ENV === 'test') {
     })
   }
 
+  async function editar(id, data) {
+    const idNum = parseInt(id, 10)
+    const codigo = data.codigo !== undefined ? normalizeCode(data.codigo) : undefined
+    if (codigo !== undefined && !codigo) {
+      throw new Error('Código requerido')
+    }
+
+    if (codigo) {
+      const existente = await prisma.cupon.findFirst({ where: { codigo, id: { not: idNum } } })
+      if (existente) {
+        const error = new Error('Ya existe un cupón con ese código')
+        error.code = 'DUPLICATE'
+        throw error
+      }
+    }
+
+    const updateData = {}
+    if (codigo !== undefined) updateData.codigo = codigo
+    if (data.descripcion !== undefined) updateData.descripcion = data.descripcion || ''
+    if (data.porcentajeDescuento !== undefined) updateData.porcentajeDescuento = parsePercent(data.porcentajeDescuento, 'Porcentaje de descuento')
+    if (data.activo !== undefined) updateData.activo = data.activo !== false
+    if (data.fechaVencimiento !== undefined) updateData.fechaVencimiento = data.fechaVencimiento ? new Date(data.fechaVencimiento) : null
+    if (data.usosMaximos !== undefined) updateData.usosMaximos = data.usosMaximos != null ? parsePositiveInt(data.usosMaximos, 'Límite de usos') : null
+
+    return prisma.cupon.update({ where: { id: idNum }, data: updateData })
+  }
+
+  async function eliminar(id) {
+    const idNum = parseInt(id, 10)
+    const cupon = await prisma.cupon.findUnique({ where: { id: idNum } })
+    if (!cupon) {
+      throw new Error('Cupón no encontrado')
+    }
+
+    return prisma.cupon.update({ where: { id: idNum }, data: { activo: false } })
+  }
+
   async function validar(codigo) {
     const codigoNormalizado = normalizeCode(codigo)
     const cupon = await prisma.cupon.findUnique({ where: { codigo: codigoNormalizado } })
@@ -179,5 +269,5 @@ if (process.env.NODE_ENV === 'test') {
     })
   }
 
-  module.exports = { listar, crear, validar, consumir }
+  module.exports = { listar, crear, validar, consumir, editar, eliminar }
 }

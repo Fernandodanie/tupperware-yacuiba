@@ -3,7 +3,9 @@ const prisma = require('../src/config/database');
 
 async function main() {
   try {
-    const adminPasswordHash = await bcrypt.hash('Admin123!', 10);
+    const adminPassword = process.env.ADMIN_PASSWORD
+    if (!adminPassword) throw new Error('ADMIN_PASSWORD env var required to run this script')
+    const adminPasswordHash = await bcrypt.hash(adminPassword, 10);
 
     const existingAdmin = await prisma.usuario.findUnique({
       where: { telefono: '0000000000' }

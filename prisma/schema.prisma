@@ -122,6 +122,34 @@ model Cupon {
   pedidos             Pedido[]
 }
 
+model SobreNosotros {
+  id            Int      @id @default(1)
+  texto         String
+  imagenUrl     String?
+  actualizadoEn DateTime @updatedAt
+}
+
+model Pregunta {
+  id        Int      @id @default(autoincrement())
+  pregunta  String
+  respuesta String
+  orden     Int      @default(0)
+  visible   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model LogAuditoria {
+  id            Int      @id @default(autoincrement())
+  accion        String
+  entidad       String
+  detalle       String
+  usuarioId     Int?
+  usuarioNombre String?
+  metadata      String?
+  fechaHora     DateTime @default(now())
+}
+
 model Usuario {
   id        Int        @id @default(autoincrement())
   nombre    String

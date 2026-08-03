@@ -1,5 +1,10 @@
 const http = require('http');
-const data = JSON.stringify({ telefono: '0000000000', password: 'Admin123!' });
+const password = process.env.ADMIN_PASSWORD || process.argv[2]
+if (!password) {
+  console.error('Provide ADMIN_PASSWORD env var or pass password as first arg');
+  process.exit(2);
+}
+const data = JSON.stringify({ telefono: '0000000000', password });
 const opts = { hostname: 'localhost', port: 3000, path: '/api/auth/login', method: 'POST', headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) } };
 const req = http.request(opts, res => {
   let buf = '';

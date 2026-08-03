@@ -1,4 +1,5 @@
 const service = require('./auth.service')
+const { setAuditContext } = require('../../middlewares/audit')
 
 async function register(req, res) {
 	try {
@@ -19,7 +20,11 @@ async function login(req, res) {
 	try {
 		const { telefono, password } = req.body
 		const result = await service.login(telefono, password)
-		if (!result) return res.status(401).json({ error: 'Credenciales inválidas' })
+		if (!result) {
+			setAuditContext(req, { action: 'LOGIN_FALLIDO', entity: 'Usuario', detail: 'Credenciales incorrectas', metadata: { telefono } })
+			return res.status(401).json({ error: 'Credenciales inválidas' })
+		}
+		setAuditContext(req, { action: 'LOGIN_EXITOSO', entity: 'Usuario', detail: 'Inicio de sesión exitoso', metadata: { telefono } })
 		return res.json(result)
 	} catch (err) {
 		console.error(err)

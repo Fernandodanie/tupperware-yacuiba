@@ -40,20 +40,22 @@ if (process.env.NODE_ENV === 'test') {
       throw new Error('Usuario no encontrado')
     }
 
-    const itemsData = items.map(item => {
+    const itemsData = []
+    for (const item of items) {
       const cantidad = parseInt(item.cantidad)
       const precioUnitario = parseFloat(item.precioUnitario)
       const productoId = parsePositiveInt(item.productoId, 'ID de producto')
-      const nombre = item.productoNombre || item.nombre || `Producto ${productoId}`
-      return {
+      const producto = await prisma.producto.findUnique({ where: { id: productoId } })
+      const nombre = producto?.nombre || item.productoNombre || item.nombre || `Producto ${productoId}`
+      itemsData.push({
         id: nextItemId++,
         productoId,
         productoNombre: nombre,
         cantidad,
         precioUnitario,
         subtotal: cantidad * precioUnitario
-      }
-    })
+      })
+    }
 
     const subtotalCalc = roundCurrency(itemsData.reduce((sum, item) => sum + item.subtotal, 0))
     let cuponAplicado = null
@@ -177,7 +179,7 @@ if (process.env.NODE_ENV === 'test') {
     return formatPedido(pedido)
   }
 
-  module.exports = { crear, listar, listarPorUsuario, obtener, cambiarEstado, cancelarPedido }
+  module.exports = { crear, listar, listarPorUsuario, obtener, cambiarEstado, cancelarPedido, __testState: { pedidos, users } }
 } else {
   async function crear(data, usuarioId) {
     const { direccion, direccionId, items, cuponCodigo } = data
