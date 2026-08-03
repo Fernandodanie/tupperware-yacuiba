@@ -6,7 +6,7 @@
 */
 -- DropTable
 PRAGMA foreign_keys=off;
-DROP TABLE "Faq";
+DROP TABLE IF EXISTS "Faq";
 PRAGMA foreign_keys=on;
 
 -- CreateTable
