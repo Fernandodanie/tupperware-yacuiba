@@ -1,6 +1,6 @@
 const express = require('express')
 const { body, validationResult } = require('express-validator')
-const { verifyToken } = require('../../middlewares/auth')
+const { verifyToken, requireRole } = require('../../middlewares/auth')
 const router = express.Router()
 const controller = require('./usuarios.controller')
 
@@ -20,6 +20,9 @@ const telefonoRule = body('telefono')
 const nombreRule = body('nombre')
 	.optional()
 	.notEmpty().withMessage('Nombre no puede estar vacío')
+
+router.get('/admin', verifyToken, requireRole('ADMIN'), controller.listAdminUsers)
+router.get('/admin/:id/pedidos', verifyToken, requireRole('ADMIN'), controller.getUserOrders)
 
 router.get('/me', verifyToken, controller.getMe)
 
