@@ -1,0 +1,321 @@
+cliente_id,fecha_registro,zona,canal_captacion,rango_edad
+100001,2023-11-22,Zona Oeste,whatsapp,35-44
+100002,2023-11-08,Zona Sur,whatsapp,18-24
+100003,2023-11-14,Zona Sur,recomendacion,25-34
+100004,2023-11-09,Centro,recomendacion,25-34
+100005,2023-11-09,Zona Norte,recomendacion,25-34
+100006,2023-11-15,Zona Norte,recomendacion,18-24
+100007,2023-11-01,Zona Norte,presencial,18-24
+100008,2023-11-03,Zona Sur,whatsapp,25-34
+100009,2023-11-12,Zona Oeste,redes,25-34
+100010,2023-11-10,Centro,redes,45-54
+100011,2023-11-10,Zona Sur,presencial,45-54
+100012,2023-11-17,Centro,redes,25-34
+100013,2023-11-22,Centro,redes,25-34
+100014,2023-11-04,Zona Oeste,recomendacion,25-34
+100015,2023-11-09,Centro,whatsapp,25-34
+100016,2023-11-07,Zona Sur,redes,35-44
+100017,2023-11-16,Centro,redes,18-24
+100018,2023-11-03,Zona Sur,redes,18-24
+100019,2023-11-01,Zona Norte,whatsapp,25-34
+100020,2023-11-06,Zona Este,recomendacion,35-44
+100021,2023-11-18,Centro,whatsapp,45-54
+100022,2023-11-05,Zona Sur,redes,35-44
+100023,2023-11-18,Centro,whatsapp,25-34
+100024,2023-11-12,Zona Oeste,redes,55+
+100025,2023-11-02,Zona Oeste,whatsapp,25-34
+100026,2023-11-22,Centro,redes,55+
+100027,2023-11-14,Otra,recomendacion,25-34
+100028,2023-11-06,Otra,redes,35-44
+100029,2023-11-01,Centro,presencial,55+
+100030,2023-11-14,Zona Este,redes,55+
+100031,2023-11-08,Centro,redes,18-24
+100032,2023-11-13,Zona Oeste,redes,25-34
+100033,2023-11-07,Zona Este,whatsapp,25-34
+100034,2023-11-27,Zona Este,whatsapp,18-24
+100035,2023-11-22,Centro,whatsapp,55+
+100036,2023-11-03,Otra,whatsapp,45-54
+100037,2023-11-17,Zona Norte,presencial,35-44
+100038,2023-11-11,Zona Oeste,whatsapp,25-34
+100039,2023-11-06,,presencial,18-24
+100040,2023-11-04,Zona Sur,whatsapp,55+
+100041,2023-11-11,Zona Norte,presencial,18-24
+100042,2023-11-13,Zona Oeste,whatsapp,18-24
+100043,2023-11-23,Zona Norte,whatsapp,55+
+100044,2023-11-18,Zona Sur,presencial,45-54
+100045,2023-11-22,Centro,whatsapp,45-54
+100046,2023-11-11,Zona Sur,recomendacion,18-24
+100047,2023-11-24,Zona Oeste,whatsapp,45-54
+100048,2023-11-14,Zona Norte,recomendacion,35-44
+100049,2023-11-05,Centro,recomendacion,35-44
+100050,2023-11-22,Zona Este,whatsapp,35-44
+100051,2023-11-10,Zona Norte,redes,25-34
+100052,2023-11-10,Centro,redes,35-44
+100053,2023-11-21,Zona Norte,whatsapp,45-54
+100054,2023-11-07,Zona Norte,redes,55+
+100055,2023-11-24,Centro,whatsapp,35-44
+100056,2025-08-03,Zona Este,recomendacion,45-54
+100057,2025-06-08,Zona Este,whatsapp,18-24
+100058,2025-02-16,Zona Sur,recomendacion,35-44
+100059,2026-01-21,Zona Sur,recomendacion,35-44
+100060,2026-06-13,Centro,recomendacion,18-24
+100061,2024-05-25,Zona Norte,whatsapp,45-54
+100062,2026-08-15,Centro,whatsapp,55+
+100063,2024-06-15,Centro,whatsapp,35-44
+100064,2025-07-25,Zona Oeste,recomendacion,45-54
+100065,2026-07-14,Zona Este,whatsapp,25-34
+100066,2026-05-15,Centro,whatsapp,45-54
+100067,2025-04-25,Zona Este,whatsapp,25-34
+100068,2025-04-15,Centro,whatsapp,25-34
+100069,2025-08-11,Zona Oeste,whatsapp,25-34
+100070,2025-01-13,Zona Sur,recomendacion,18-24
+100071,2026-01-14,Zona Norte,whatsapp,18-24
+100072,2024-12-27,Zona Norte,redes,35-44
+100073,2023-12-25,Zona Sur,whatsapp,25-34
+100074,2025-06-25,Zona Norte,redes,55+
+100075,2026-01-18,Zona Este,whatsapp,35-44
+100076,2025-01-16,Centro,whatsapp,18-24
+100077,2025-11-11,Zona Sur,redes,45-54
+100078,2024-09-27,Zona Norte,whatsapp,35-44
+100079,2026-09-01,Zona Oeste,recomendacion,45-54
+100080,2023-12-03,Zona Sur,whatsapp,35-44
+100081,2024-10-02,Centro,whatsapp,35-44
+100082,2025-07-11,Zona Este,whatsapp,55+
+100083,2026-01-09,,whatsapp,45-54
+100084,2026-09-02,Otra,whatsapp,45-54
+100085,2024-03-25,Otra,whatsapp,18-24
+100086,2025-02-07,Zona Este,recomendacion,25-34
+100087,2024-07-16,Zona Sur,recomendacion,25-34
+100088,2026-04-23,Centro,whatsapp,35-44
+100089,2024-06-25,Zona Este,presencial,18-24
+100090,2023-12-10,Zona Sur,redes,35-44
+100091,2025-12-23,Centro,recomendacion,55+
+100092,2025-02-04,Zona Sur,whatsapp,45-54
+100093,2024-06-26,Otra,redes,25-34
+100094,2026-09-14,Zona Sur,whatsapp,45-54
+100095,2025-08-01,Zona Este,redes,18-24
+100096,2026-02-12,Zona Sur,redes,45-54
+100097,2024-08-14,Centro,whatsapp,45-54
+100098,2025-04-20,Zona Este,whatsapp,35-44
+100099,2026-04-14,Zona Este,recomendacion,25-34
+100100,2025-02-27,Zona Oeste,whatsapp,35-44
+100101,2025-02-25,Zona Norte,recomendacion,35-44
+100102,2025-08-01,Zona Norte,whatsapp,35-44
+100103,2024-12-12,Zona Este,whatsapp,35-44
+100104,2025-04-18,Centro,presencial,18-24
+100105,2025-02-24,Zona Norte,recomendacion,25-34
+100106,2026-05-21,Zona Este,whatsapp,18-24
+100107,2024-04-10,Centro,recomendacion,25-34
+100108,2025-10-16,Zona Sur,whatsapp,45-54
+100109,2025-08-12,Zona Sur,whatsapp,25-34
+100110,2025-01-04,Zona Este,whatsapp,45-54
+100111,2026-09-25,Zona Sur,whatsapp,45-54
+100112,2026-05-09,Zona Este,presencial,35-44
+100113,2025-05-04,Zona Este,whatsapp,25-34
+100114,2024-10-10,Centro,whatsapp,25-34
+100115,2024-01-02,,recomendacion,25-34
+100116,2026-06-04,Zona Oeste,recomendacion,35-44
+100117,2026-05-15,Zona Norte,presencial,25-34
+100118,2026-05-04,Zona Este,whatsapp,18-24
+100119,2024-02-05,Centro,recomendacion,25-34
+100120,2024-04-08,Centro,recomendacion,35-44
+100121,2025-01-25,Zona Norte,whatsapp,35-44
+100122,2025-06-19,Otra,whatsapp,35-44
+100123,2024-02-20,Otra,whatsapp,55+
+100124,2024-12-21,Centro,recomendacion,25-34
+100125,2025-02-06,Zona Sur,whatsapp,35-44
+100126,2026-03-23,Zona Sur,whatsapp,25-34
+100127,2025-05-23,Centro,redes,18-24
+100128,2025-01-09,Zona Este,recomendacion,45-54
+100129,2024-11-14,Centro,whatsapp,25-34
+100130,2025-04-27,Centro,whatsapp,55+
+100131,2025-06-20,Zona Este,recomendacion,25-34
+100132,2026-03-04,Zona Norte,whatsapp,35-44
+100133,2025-04-17,Zona Sur,whatsapp,35-44
+100134,2024-01-14,Zona Este,recomendacion,18-24
+100135,2024-04-08,Otra,redes,35-44
+100136,2023-12-25,Zona Sur,whatsapp,18-24
+100137,2024-10-16,Zona Norte,whatsapp,25-34
+100138,2024-10-19,Zona Norte,redes,18-24
+100139,2026-05-12,Zona Norte,whatsapp,18-24
+100140,2024-09-11,Zona Norte,whatsapp,45-54
+100141,2025-12-27,Zona Este,whatsapp,18-24
+100142,2025-07-09,Zona Norte,presencial,35-44
+100143,2026-07-27,Otra,recomendacion,35-44
+100144,2026-04-14,Centro,whatsapp,35-44
+100145,2026-06-21,Zona Norte,whatsapp,25-34
+100146,2024-07-10,Zona Norte,recomendacion,18-24
+100147,2023-12-21,Zona Sur,whatsapp,25-34
+100148,2025-06-18,Centro,whatsapp,25-34
+100149,2024-06-15,Zona Oeste,recomendacion,25-34
+100150,2026-06-23,Centro,recomendacion,35-44
+100151,2026-05-16,Centro,recomendacion,35-44
+100152,2024-11-20,Zona Norte,redes,55+
+100153,2024-03-09,Zona Este,redes,25-34
+100154,2026-07-09,Zona Este,whatsapp,25-34
+100155,2026-06-05,Zona Norte,whatsapp,25-34
+100156,2026-09-13,Zona Norte,whatsapp,25-34
+100157,2025-02-19,Zona Norte,redes,35-44
+100158,2024-01-11,Zona Este,recomendacion,55+
+100159,2025-11-13,Otra,redes,45-54
+100160,2024-08-16,Otra,whatsapp,35-44
+100161,2025-08-04,Zona Oeste,whatsapp,35-44
+100162,2026-04-01,Zona Este,whatsapp,45-54
+100163,2024-08-03,Zona Norte,presencial,25-34
+100164,2025-12-21,Centro,whatsapp,45-54
+100165,2026-09-13,Otra,recomendacion,55+
+100166,2026-06-18,Centro,whatsapp,45-54
+100167,2025-05-08,Zona Este,whatsapp,18-24
+100168,2024-05-15,Centro,whatsapp,18-24
+100169,2024-01-11,Zona Este,whatsapp,25-34
+100170,2026-02-05,Centro,whatsapp,45-54
+100171,2024-10-06,Centro,recomendacion,35-44
+100172,2025-02-16,Zona Oeste,whatsapp,35-44
+100173,2025-03-15,Centro,whatsapp,55+
+100174,2026-04-10,Zona Sur,whatsapp,35-44
+100175,2025-09-19,Centro,presencial,45-54
+100176,2025-03-15,Zona Este,whatsapp,35-44
+100177,2026-05-04,,recomendacion,35-44
+100178,2025-05-23,Centro,presencial,45-54
+100179,2025-12-09,Centro,redes,55+
+100180,2024-02-20,Zona Este,redes,25-34
+100181,2025-01-20,Zona Este,whatsapp,25-34
+100182,2025-03-22,Zona Este,recomendacion,45-54
+100183,2024-07-21,Centro,recomendacion,18-24
+100184,2025-06-26,Zona Norte,recomendacion,45-54
+100185,2024-07-03,Zona Oeste,whatsapp,35-44
+100186,2024-10-07,Centro,whatsapp,25-34
+100187,2026-08-17,Zona Oeste,redes,25-34
+100188,2026-05-26,Centro,redes,55+
+100189,2024-06-15,Otra,whatsapp,25-34
+100190,2025-12-26,Zona Sur,whatsapp,35-44
+100191,2023-11-09,Zona Sur,whatsapp,45-54
+100192,2025-03-19,Zona Norte,recomendacion,25-34
+100193,2024-05-22,Centro,whatsapp,35-44
+100194,2025-07-20,Centro,whatsapp,55+
+100195,2026-04-23,Zona Norte,whatsapp,25-34
+100196,2024-01-02,Zona Norte,whatsapp,18-24
+100197,2025-02-18,Centro,whatsapp,45-54
+100198,2026-09-14,Zona Sur,recomendacion,35-44
+100199,2024-05-27,Zona Norte,whatsapp,25-34
+100200,2024-01-23,Zona Norte,whatsapp,25-34
+100201,2025-10-04,Otra,whatsapp,45-54
+100202,2025-09-02,Zona Norte,whatsapp,18-24
+100203,2026-04-03,Zona Sur,recomendacion,35-44
+100204,2023-12-02,Zona Este,whatsapp,25-34
+100205,2024-12-03,Zona Este,recomendacion,35-44
+100206,2024-12-27,Zona Oeste,whatsapp,25-34
+100207,2023-11-09,Zona Oeste,whatsapp,25-34
+100208,2026-09-09,Zona Este,whatsapp,55+
+100209,2023-12-05,Centro,redes,25-34
+100210,2025-07-01,Centro,whatsapp,45-54
+100211,2026-01-17,Centro,whatsapp,35-44
+100212,2025-10-17,Zona Sur,whatsapp,25-34
+100213,2024-01-24,Zona Este,redes,35-44
+100214,2025-06-15,Zona Sur,whatsapp,35-44
+100215,2025-12-14,Zona Sur,whatsapp,35-44
+100216,2024-03-03,Zona Norte,whatsapp,25-34
+100217,2025-04-20,Zona Sur,whatsapp,25-34
+100218,2025-11-20,Zona Sur,whatsapp,35-44
+100219,2026-02-04,Zona Este,whatsapp,45-54
+100220,2024-12-14,Zona Norte,whatsapp,25-34
+100221,2026-04-13,Zona Norte,whatsapp,35-44
+100222,2025-07-22,Centro,presencial,45-54
+100223,2026-05-03,Centro,whatsapp,35-44
+100224,2024-05-24,Zona Este,redes,35-44
+100225,2024-02-19,Otra,recomendacion,45-54
+100226,2024-06-14,Zona Norte,recomendacion,55+
+100227,2026-02-24,Centro,whatsapp,25-34
+100228,2025-09-04,Zona Sur,whatsapp,45-54
+100229,2026-05-08,Zona Este,whatsapp,35-44
+100230,2025-10-04,Zona Este,recomendacion,55+
+100231,2026-02-18,Otra,redes,35-44
+100232,2023-12-20,Zona Oeste,redes,25-34
+100233,2023-12-06,Centro,recomendacion,25-34
+100234,2025-09-01,Centro,whatsapp,45-54
+100235,2025-12-03,Centro,recomendacion,18-24
+100236,2024-04-24,Zona Sur,whatsapp,35-44
+100237,2025-08-06,Zona Norte,recomendacion,55+
+100238,2024-04-02,Centro,recomendacion,18-24
+100239,2024-04-09,Zona Norte,whatsapp,35-44
+100240,2026-03-14,Centro,recomendacion,18-24
+100241,2025-09-14,Centro,recomendacion,35-44
+100242,2026-06-17,Zona Sur,whatsapp,35-44
+100243,2024-02-01,Centro,presencial,55+
+100244,2024-07-25,Centro,whatsapp,18-24
+100245,2026-06-24,Zona Norte,whatsapp,35-44
+100246,2025-01-17,Zona Sur,recomendacion,25-34
+100247,2024-03-13,Zona Oeste,whatsapp,18-24
+100248,2026-04-03,Zona Oeste,recomendacion,35-44
+100249,2025-12-23,Zona Sur,whatsapp,35-44
+100250,2023-12-11,Centro,presencial,35-44
+100251,2025-10-03,Zona Norte,whatsapp,35-44
+100252,2025-12-17,Centro,redes,45-54
+100253,2025-08-08,Zona Norte,whatsapp,35-44
+100254,2024-06-17,Zona Norte,redes,25-34
+100255,2025-09-24,Otra,recomendacion,25-34
+100256,2025-02-04,Centro,whatsapp,35-44
+100257,2024-08-25,Zona Este,whatsapp,55+
+100258,2026-06-15,Zona Este,recomendacion,35-44
+100259,2025-07-21,Zona Norte,whatsapp,35-44
+100260,2026-03-21,Zona Norte,whatsapp,18-24
+100261,2025-09-17,Centro,whatsapp,18-24
+100262,2024-02-12,Zona Este,whatsapp,55+
+100263,2024-04-20,Zona Sur,whatsapp,35-44
+100264,2024-01-15,Zona Oeste,recomendacion,25-34
+100265,2025-07-20,Zona Norte,whatsapp,18-24
+100266,2026-03-04,Zona Este,redes,45-54
+100267,2024-04-17,Zona Sur,whatsapp,45-54
+100268,2026-03-15,Zona Norte,recomendacion,25-34
+100269,2025-10-10,Zona Norte,recomendacion,45-54
+100270,2024-02-26,Zona Sur,whatsapp,25-34
+100271,2024-05-18,Zona Sur,whatsapp,45-54
+100272,2024-08-11,Centro,recomendacion,25-34
+100273,2025-06-21,Zona Sur,whatsapp,35-44
+100274,2024-04-10,Zona Sur,recomendacion,25-34
+100275,2024-07-22,Zona Sur,presencial,45-54
+100276,2026-08-03,Zona Sur,whatsapp,25-34
+100277,2023-12-12,Zona Norte,presencial,25-34
+100278,2026-06-07,Centro,whatsapp,18-24
+100279,2025-05-26,Centro,recomendacion,55+
+100280,2026-08-02,Zona Sur,redes,35-44
+100281,2024-07-20,Zona Norte,whatsapp,55+
+100282,2024-09-24,Zona Norte,whatsapp,45-54
+100283,2025-02-15,Zona Sur,recomendacion,55+
+100284,2026-03-08,Zona Sur,whatsapp,55+
+100285,2026-05-27,Centro,recomendacion,35-44
+100286,2026-03-15,Zona Este,recomendacion,35-44
+100287,2026-08-14,,redes,55+
+100288,2024-07-09,Centro,whatsapp,25-34
+100289,2024-05-23,Zona Este,redes,25-34
+100290,2024-04-25,Centro,whatsapp,35-44
+100291,2024-08-27,Zona Norte,presencial,25-34
+100292,2026-03-12,Zona Oeste,whatsapp,35-44
+100293,2026-07-12,Centro,presencial,25-34
+100294,2025-01-01,Zona Norte,whatsapp,45-54
+100295,2025-08-26,Centro,whatsapp,55+
+100296,2026-05-23,Zona Este,recomendacion,35-44
+100297,2026-03-20,Centro,whatsapp,25-34
+100298,2024-12-27,Centro,presencial,35-44
+100299,2026-08-14,Centro,whatsapp,25-34
+100300,2024-06-02,Centro,recomendacion,35-44
+100301,2026-04-03,Centro,redes,35-44
+100302,2026-09-01,Zona Sur,recomendacion,45-54
+100303,2024-08-10,Zona Norte,recomendacion,25-34
+100304,2026-01-06,Zona Sur,whatsapp,25-34
+100305,2024-03-17,Zona Sur,redes,35-44
+100306,2023-12-13,Zona Oeste,whatsapp,35-44
+100307,2025-10-09,Zona Este,whatsapp,18-24
+100308,2025-09-08,Zona Este,recomendacion,55+
+100309,2025-08-05,Centro,whatsapp,55+
+100310,2024-10-27,Zona Este,whatsapp,45-54
+100311,2026-05-21,Centro,whatsapp,45-54
+100312,2026-04-02,Centro,whatsapp,25-34
+100313,2024-01-11,Zona Oeste,whatsapp,55+
+100314,2026-09-16,Centro,recomendacion,25-34
+100315,2025-05-12,Zona Oeste,whatsapp,45-54
+100316,2025-08-09,Centro,whatsapp,35-44
+100317,2026-03-13,Zona Norte,whatsapp,45-54
+100318,2026-06-12,Zona Oeste,whatsapp,55+
+100319,2024-04-24,Zona Norte,whatsapp,55+
+100320,2024-10-18,,whatsapp,25-34

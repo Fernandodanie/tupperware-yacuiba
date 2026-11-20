@@ -1,0 +1,2 @@
+# Solo para la herramienta de migración, NO para el backend.
+psycopg[binary]==3.2.10

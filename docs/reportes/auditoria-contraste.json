@@ -1,0 +1,541 @@
+[
+  {
+    "pagina": "index.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "hamburguesa_abierta_JS_real",
+      "carrusel_slide_2_simulado",
+      "carrusel_slide_3_simulado",
+      "carrusel_slide_4_simulado",
+      "carrusel_slide_5_simulado",
+      "carrusel_slide_6_simulado",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 24,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "index.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "carrusel_slide_2_simulado",
+      "carrusel_slide_3_simulado",
+      "carrusel_slide_4_simulado",
+      "carrusel_slide_5_simulado",
+      "carrusel_slide_6_simulado",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 24,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "faq.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "hamburguesa_abierta_JS_real",
+      "faq_item_1_abierto_simulado",
+      "faq_item_2_abierto_simulado",
+      "faq_item_3_abierto_simulado",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 12,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "faq.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "faq_item_1_abierto_simulado",
+      "faq_item_2_abierto_simulado",
+      "faq_item_3_abierto_simulado",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 16,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "registro.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 7,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "registro.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 7,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "contacto.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "hamburguesa_abierta_JS_real",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 34,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "contacto.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 34,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "login.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 13,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "login.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 17,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "cliente-login.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 10,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "cliente-login.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 10,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "perfil.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 11,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "perfil.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 14,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "producto.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "hamburguesa_abierta_JS_real",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 14,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "producto.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 14,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "sobrenosotros.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "hamburguesa_abierta_JS_real",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 19,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "sobrenosotros.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 19,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "mis-pedidos.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 13,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "mis-pedidos.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 13,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/cupones.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "admin_nav_0.00",
+      "admin_nav_0.25",
+      "admin_nav_0.50",
+      "admin_nav_0.75",
+      "admin_nav_1.00",
+      "admin_tablas_derecha",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 21,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/cupones.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 21,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/productos.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "admin_nav_0.00",
+      "admin_nav_0.25",
+      "admin_nav_0.50",
+      "admin_nav_0.75",
+      "admin_nav_1.00",
+      "admin_tablas_derecha",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 23,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/productos.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 24,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/logs.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "admin_nav_0.00",
+      "admin_nav_0.25",
+      "admin_nav_0.50",
+      "admin_nav_0.75",
+      "admin_nav_1.00",
+      "admin_tablas_derecha",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 27,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/logs.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 28,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/pedidos.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "admin_nav_0.00",
+      "admin_nav_0.25",
+      "admin_nav_0.50",
+      "admin_nav_0.75",
+      "admin_nav_1.00",
+      "admin_tablas_derecha",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 17,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/pedidos.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 18,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/predicciones.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "admin_nav_0.00",
+      "admin_nav_0.25",
+      "admin_nav_0.50",
+      "admin_nav_0.75",
+      "admin_nav_1.00",
+      "admin_tablas_derecha",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 32,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/predicciones.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 33,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/dashboard.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "admin_nav_0.00",
+      "admin_nav_0.25",
+      "admin_nav_0.50",
+      "admin_nav_0.75",
+      "admin_nav_1.00",
+      "admin_tablas_derecha",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 18,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/dashboard.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 19,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/reportes.html",
+    "ancho": 390,
+    "estados": [
+      "inicial",
+      "admin_nav_0.00",
+      "admin_nav_0.25",
+      "admin_nav_0.50",
+      "admin_nav_0.75",
+      "admin_nav_1.00",
+      "admin_tablas_derecha",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 31,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  },
+  {
+    "pagina": "admin/reportes.html",
+    "ancho": 1440,
+    "estados": [
+      "inicial",
+      "scroll_medio",
+      "scroll_final"
+    ],
+    "evaluados": 32,
+    "indeterminados": 0,
+    "razones_indeterminadas": [],
+    "fallos": [],
+    "metodo": "Chromium rasterizado, interacciones y scroll (datos FAQ y slides simulados)"
+  }
+]

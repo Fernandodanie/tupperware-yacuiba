@@ -1,0 +1,15 @@
+# nginx.conf y security-headers.conf DEBEN seguir en el contexto para las dos
+# instrucciones COPY individuales del Dockerfile, pero NO se copian al webroot.
+Dockerfile
+.dockerignore
+**/.git
+**/.git/**
+**/.env
+**/.env.*
+**/node_modules
+**/node_modules/**
+**/*.db
+**/*.bak
+**/*.log
+**/tmp_*
+**/.gitkeep

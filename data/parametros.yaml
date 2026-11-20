@@ -1,0 +1,119 @@
+# Única fuente de los supuestos de generación. Todos los datos de ventas son sintéticos.
+periodo:
+  inicio: '2023-11-01'
+  fin: '2026-10-31'
+  fecha_inicio_web: '2026-06-07'   # sistema documentado desde junio de 2026
+semilla: 42
+identificadores:
+  inicio: 100001
+volumen:
+  clientes: 320
+  clientes_iniciales: 55
+  pedidos_base_mensual: 64
+  productos_totales: 36
+  lineas_promedio_objetivo: 1.8
+  tendencia_demanda_mensual: 0.008
+  ruido_mensual_minimo: 0.987
+  ruido_mensual_maximo: 1.013
+  incremento_precio_mensual: 0.004
+# Se normalizan automáticamente a media 1 antes de generar pedidos.
+estacionalidad:
+  '1': 0.85
+  '2': 1.30
+  '3': 1.20
+  '4': 0.90
+  '5': 1.55
+  '6': 0.90
+  '7': 0.95
+  '8': 0.90
+  '9': 0.95
+  '10': 1.00
+  '11': 1.25
+  '12': 1.70
+perfiles_clientes:
+  fiel: 0.20
+  ocasional: 0.50
+  unico: 0.30
+frecuencia_simulada:
+  fiel_peso_habitual: 1.3
+  fiel_peso_si_mas_un_mes: 3.7
+  ocasional_peso_habitual: 0.45
+  ocasional_peso_si_mas_tres_meses: 1.3
+  unico_peso: 0.52
+  web_inicio_fraccion_peso: 0.35
+  web_transicion_dias: 145
+captacion:
+  whatsapp: 0.55
+  recomendacion: 0.23
+  redes: 0.13
+  presencial: 0.09
+zonas_genericas:
+  Centro: 0.30
+  Zona Norte: 0.23
+  Zona Sur: 0.18
+  Zona Este: 0.14
+  Zona Oeste: 0.10
+  Otra: 0.05
+canales_venta_antes_web:
+  whatsapp: 0.76
+  presencial: 0.24
+canales_venta_despues_web:
+  whatsapp: 0.67
+  presencial: 0.21
+  web: 0.12
+precios:
+  descuento_probabilidad_normal: 0.11
+  descuento_probabilidad_campana: 0.26
+  descuentos_fallback: [5, 10, 15, 20]
+  cantidad_maxima: 4
+  probabilidad_segunda_linea: 0.63
+  probabilidad_tercera_linea: 0.15
+  probabilidad_cuarta_linea: 0.02
+  cantidad_opciones: [1, 2, 3, 4]
+  cantidad_pesos: [0.72, 0.20, 0.06, 0.02]
+  edades_opciones: [18-24, 25-34, 25-34, 35-44, 35-44, 45-54, 55+]
+# Multiplicadores de elección de productos dentro de cada mes (base 1.0).
+# Son SUPUESTOS sintéticos, no tendencias medidas del negocio.
+# Febrero: loncheras y botellas para clases. Mayo: cocina y servir por Día de la Madre.
+# Noviembre/diciembre: recipientes y artículos para servir en reuniones.
+# La demanda TOTAL por mes sigue el calendario de la sección estacionalidad.
+efectos_categoria:
+  conservacion:
+    '5': 1.10
+    '11': 1.16
+    '12': 1.28
+  cocina:
+    '3': 1.12
+    '5': 1.38
+    '12': 1.12
+  loncheras:
+    '2': 1.85
+    '3': 1.08
+    '5': 0.92
+    '12': 0.85
+  botellas:
+    '2': 1.60
+    '3': 1.06
+    '11': 1.12
+  servir:
+    '5': 1.50
+    '11': 1.30
+    '12': 1.75
+# Política de limpieza autónoma. No se consulta el manifiesto para decidir.
+limpieza:
+  cantidad_maxima_admisible: 4
+  precio_minimo_relativo_catalogo: 0.70
+  precio_maximo_relativo_catalogo: 1.30
+  politica_atipicos: excluir_linea   # no inventar precio/cantidad originales
+  zona_sin_dato: Sin especificar
+suciedad_raw:
+  zonas_vacias_tasa: 0.02
+  duplicados_ventas_tasa: 0.01
+  categorias_variante_cantidad: 4
+  fechas_ddmmyyyy_tasa: 0.01
+  cantidad_atipica_cantidad: 4
+  precio_atipico_cantidad: 4
+  total_incorrecto_tasa: 0.005
+  importe_error_total_bs: 7.13
+# Catálogo y clientes son inventados; precios en Bs expresamente definidos en metadatos/catalogo_base.csv.
+# No se usa ningún nombre, precio, código ni dato de clientes de la base de QA.

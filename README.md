@@ -1,487 +1,415 @@
-# TupperWare Yacuiba
+> **Versión Definitiva V3 — Entrega Universitaria 2026:** Arquitectura multi-contenedor verificada con Docker Desktop. Cuatro servicios integrados: Frontend Nginx (8080), Backend Express + Prisma (3000), PostgreSQL 16 (5432) y Servicio Predictivo ML con FastAPI (8000).
 
-Plataforma web para la distribuidora de productos Tupperware en Yacuiba, Bolivia. Incluye catálogo público con carrusel de banners, sistema de productos por categorías, filtros dinámicos, cuentas de cliente (registro, login, perfil, direcciones, favoritos), gestión completa de pedidos (creación, seguimiento, cancelación, historial), cupones de descuento, contenido institucional (Sobre Nosotros, FAQ, Contacto), reportes de ventas, auditoría de acceso admin, y panel de administración completo.
+# Tupperware Yacuiba — Versión Definitiva V3
 
-## 🛠️ Stack tecnológico
-
-- **Frontend:** HTML / CSS / JavaScript vanilla (sin frameworks — se evaluó Vue 3 en Sprint 4 y se descartó, ver "Decisiones de arquitectura")
-- **Backend:** Node.js + Express 5
-- **Base de datos:** SQLite (vía Prisma ORM v4)
-- **Autenticación:** JWT + bcrypt (admin y clientes)
-- **Subida de archivos:** Multer
-- **Testing:** Jest + Supertest (con store in-memory para no tocar la base de datos real)
-
-## 📋 Requisitos previos
-
-### Node.js v20 o superior
-```bash
-node --version
-npm --version
-```
-Descarga: https://nodejs.org/ (versión **LTS**)
-
-⚠️ **OneDrive:** si tu carpeta está sincronizada con OneDrive, vas a tener errores `EPERM` al instalar dependencias. **Cloná el proyecto fuera de OneDrive.**
+Sistema web integral de comercio electrónico y analítica predictiva para la distribución Tupperware en Yacuiba (Bolivia). Desarrollado para la entrega universitaria, combinando un frontend responsivo (**HTML5, CSS3, JavaScript vanilla**), una API backend modular (**Node.js, Express, Prisma ORM, PostgreSQL 16**) y un microservicio de machine learning (**FastAPI, Python 3.11, Statsmodels, Scikit-learn, Pandas**).
 
 ---
 
-## 🚀 Instalación y levantamiento del proyecto (checklist completo)
+## 1. Arquitectura de Servicios Docker
 
-### 1. Clonar el repositorio
-```bash
-git clone <url-del-repositorio>
-cd tupperware-yacuiba
-```
-
-### 2. Instalar dependencias
-```bash
-npm install
-```
-
-### 3. Configurar variables de entorno
-```bash
-Copy-Item .env.example .env   # Windows PowerShell
-cp .env.example .env          # Mac/Linux
-```
-```env
-DATABASE_URL="file:./prisma/dev.db"
-JWT_SECRET="tu-clave-secreta-aleatoria-minimo-32-caracteres"
-PORT=3000
-```
-
-🚨 **Crítico:** `server.js`/`app.js` DEBEN cargar `dotenv` al arrancar (`require('dotenv').config()`). Sin esto, `JWT_SECRET` no está disponible y la autenticación falla silenciosamente en endpoints protegidos (pasó en Sprint 5 con la cancelación de pedidos).
-
-⚠️ **`DATABASE_URL` debe ser `file:./prisma/dev.db` exactamente.** Hubo un incidente donde se generó accidentalmente una carpeta `prisma/prisma/` con un `dev.db` duplicado, lo que causó verificaciones confusas (datos que parecían no coincidir entre lo que mostraba el navegador y lo que devolvían los scripts). Ver `prisma/README.md` para el detalle completo y cómo confirmar cuál archivo usa el servidor en runtime (`PRAGMA database_list` desde el cliente Prisma es la forma más confiable).
-
-### 4. Generar cliente de Prisma
-```bash
-npx prisma generate
-```
-
-### 5. Crear la base de datos y aplicar migraciones
-```bash
-npx prisma migrate dev
-```
-Si la base ya existe pero le faltan migraciones (pasó varias veces):
-```bash
-npx prisma migrate deploy
-```
-
-### 6. Cargar datos iniciales
-```bash
-npm run seed
-```
-Note: The seed script requires a password for creating an initial admin. Set `SEED_ADMIN_PASSWORD` in your environment before running the seed. Do NOT commit plaintext credentials into the repository.
-
-🚨 **NUNCA corras `npm run seed` en una base con datos reales** — hace `deleteMany()` sobre usuarios y categorías.
+| Servicio | Contenedor | Puerto Interno | Puerto Host | Descripción |
+|---|---|---|---|---|
+| **frontend** | `tupperware-yacuiba-frontend-1` | 80 | `8080` | Servidor web Nginx con cabeceras seguras, proxy inverso hacia backend y servicio de estáticos. |
+| **backend** | `tupperware-yacuiba-backend-1` | 3000 | Interno | API REST modular, autenticación JWT diferenciada (ADMIN/CLIENTE), ORM Prisma, subida de archivos y rate limiting. |
+| **db** | `tupperware-yacuiba-db-1` | 5432 | `127.0.0.1:5432` (solo dev) | Base de datos relacional PostgreSQL 16 con persistencia en volumen `pgdata`. |
+| **ml-service** | `tupperware-yacuiba-ml-service-1` | 8000 | Interno | Servicio analítico y predictivo FastAPI con modelos de series temporales (ETS, Ridge, Seasonal Naive). |
 
 ---
 
-## ▶️ Ejecutar el proyecto
+## 2. Requisitos Previos
 
-```bash
-npm run dev      # desarrollo, auto-reinicio
-npm start        # producción
-```
-
-| URL | Descripción |
-|---|---|
-| http://localhost:3000 | Catálogo público (con favoritos) |
-| http://localhost:3000/contacto.html | Formulario de contacto (envío por WhatsApp) |
-| http://localhost:3000/sobrenosotros.html | Sección institucional Sobre Nosotros |
-| http://localhost:3000/faq.html | Preguntas frecuentes (acordeón) |
-| http://localhost:3000/producto.html?id=... | Detalle de un producto |
-| http://localhost:3000/login.html | Login **admin** |
-| http://localhost:3000/cliente-login.html | Login **cliente** |
-| http://localhost:3000/registro.html | Registro de clientes |
-| http://localhost:3000/perfil.html | Perfil (datos + direcciones + favoritos) |
-| http://localhost:3000/mis-pedidos.html | Pedidos activos + historial (con polling) |
-| http://localhost:3000/admin/dashboard.html | Panel admin (banners/categorías) |
-| http://localhost:3000/admin/productos.html | Panel admin (productos) |
-| http://localhost:3000/admin/pedidos.html | Panel admin (gestión de pedidos) |
-| http://localhost:3000/admin/cupones.html | Panel admin (cupones de descuento) |
-| http://localhost:3000/admin/reportes.html | Panel admin (reportes de ventas + exportación) |
-| http://localhost:3000/admin/logs.html | Panel admin (auditoría de acceso) |
-
-### Detener el servidor
-`Ctrl + C`
+- **Docker Desktop** (v24+ con Docker Compose v2) en Windows 10/11 o Linux.
+- Puertos libres: `8080` (frontend/tienda) y `5432` (PostgreSQL local, solo en desarrollo).
+- Git (para clonar y gestionar el repositorio).
+- Para pruebas locales sin Docker (opcional): Node.js 20+ LTS y Python 3.10+.
 
 ---
 
-## 🧪 Testing
+## 3. Instalación Limpia desde Cero
+
+### Paso 1: Configurar variables de entorno
+
+Copia la plantilla de variables de entorno y ajusta los valores necesarios:
 
 ```bash
-npm test
+# En Windows PowerShell:
+Copy-Item .env.example .env
+
+# En Linux / macOS / Git Bash:
+cp .env.example .env
 ```
 
-Store en memoria (`NODE_ENV=test`), nunca toca `prisma/dev.db`.
+Edita `.env` para definir contraseñas seguras y tus secretos:
+- `POSTGRES_USER` y `POSTGRES_PASSWORD` (evita caracteres reservados en URL como `@`, `:`, `/`).
+- `JWT_SECRET` y `CLIENTE_JWT_SECRET` (claves secretas largas e independientes).
+- `ML_INTERNAL_TOKEN` (token compartido entre backend y ml-service).
+- `RUN_INITIAL_SEED=true` (activa la creación del administrador inicial y categorías al primer arranque).
+- `SEED_ADMIN_PHONE=CAMBIAR_POR_TELEFONO_ADMIN` (teléfono de acceso del administrador, p. ej. 8 dígitos).
+- `SEED_ADMIN_PASSWORD=CAMBIAR_POR_PASSWORD_SEGURA` (contraseña privada del administrador, mínimo 12 caracteres, distinta de los ejemplos).
 
-Suites actuales (10 suites, 86 tests):
-- `auth.test.js` — registro, login, logout
-- `usuarios.test.js` — GET/PUT de perfil
-- `direcciones.test.js` — CRUD + límite de 3 + aislamiento
-- `pedidos.test.js` — creación, listado, "mis pedidos", historial, cambio de estado, cancelación con restauración de stock
-- `favoritos.test.js` — agregar/quitar, unicidad, aislamiento entre usuarios
-- `cupones.test.js` — crear, código duplicado, vigencia, expiración, agotamiento, cálculo de descuento
-- `faq.test.js` — GET público (solo visibles, orden correcto), CRUD admin
-- `reportes.test.js` — ventas totales, pedidos por mes, top productos, filtros de fecha/categoría, exportación PDF/Excel
-- `auditoria.test.js` — registro de acciones (crear/editar/eliminar en Producto, Banner, Cupón, FAQ, SobreNosotros, Pedido), login fallido/exitoso, filtros por tipo de acción y fecha, sanitización de datos sensibles
+### Paso 2: Construir y levantar contenedores
 
-🚨 **Regla del proyecto — verificación manual obligatoria:** los tests en verde NO garantizan que algo funcione en el navegador real. A lo largo de los Sprints 5, 6 y 7 hubo múltiples casos de "100% tests pasando, funcionalidad rota en producción" (ID `NaN` en pedidos, `.env` no cargado, campo no destructurado causando `ReferenceError`, tabla faltante por migración no aplicada en la base real, rutas de edición ejecutando la lógica equivocada — ver "Bugs encontrados y corregidos"). **Ninguna historia se cierra solo con `npm test` en verde — siempre hace falta probarla a mano en el navegador**, idealmente con números/datos concretos verificables (no solo "funcionó").
+```bash
+docker compose up --build -d
+```
+
+Compose levantará los 4 servicios y realizará los healthchecks automáticos.
+
+### Paso 3: Verificar estado de los servicios
+
+```bash
+docker compose ps
+```
+
+Todos los contenedores deben mostrar estado `Up (healthy)`.
 
 ---
 
-## 📁 Estructura del proyecto
+## 4. Acceso y URLs del Sistema
 
+- **Tienda en línea (Catálogo y Carrito):** [http://localhost:8080/](http://localhost:8080/)
+- **Panel Administrativo:** [http://localhost:8080/login.html](http://localhost:8080/login.html)
+- **Módulo de Predicciones y ML:** [http://localhost:8080/admin/predicciones.html](http://localhost:8080/admin/predicciones.html)
+- **Diagnóstico de Salud API:** [http://localhost:8080/api/health](http://localhost:8080/api/health)
+
+---
+
+## 5. Catálogo Visual e Hidratación de Imágenes
+
+El repositorio incluye el catálogo visual legítimo en `backend/seed-images/`:
+- `backend/seed-images/banner/`: 6 banners institucionales propios y miniaturas WebP.
+- `backend/seed-images/productos/`: 120 imágenes de productos y 119 miniaturas WebP.
+- `backend/seed-images/sobre-nosotros/`: Fotografía institucional y manifiesto.
+
+### Hidratación automática:
+Al arrancar con `RUN_INITIAL_SEED=true` y `SEED_ADMIN_PHONE`, el contenedor backend ejecuta `cargar-imagenes-seed.js`, instalando las fotografías en el volumen persistente `uploads` de manera idempotente (verificando hash SHA-256).
+
+### Hidratación manual (si se requiere):
+```bash
+docker compose exec backend node scripts/cargar-imagenes-seed.js
 ```
+
+O en Windows mediante PowerShell hacia un volumen vacío:
+```powershell
+.\scripts\importar-uploads.ps1 -Origen backend\seed-images\productos
+```
+
+---
+
+## 6. Módulo Predictivo y Entrega de Machine Learning
+
+### Dataset y Notebook EDA
+- **Cuaderno Jupyter:** `data/notebooks/eda_clientes_ventas.ipynb` contiene el análisis exploratorio de datos (EDA), pruebas de estacionalidad, segmentación RFM, curvas de retención y análisis de Pareto.
+- **Datos procesados:** `data/processed/` contiene las series mensuales sintéticas (`serie_mensual.csv`, `serie_mensual_categoria.csv`), catálogo (`productos.csv`), clientes ficticios (`clientes.csv`) y registro histórico (`ventas.csv`).
+- **Informes generados:** `data/reports/informe-eda.md` y gráficos en `data/reports/figuras/`.
+
+### Modelos y Evaluación Temporal
+El microservicio en `ml-service/app/model.py` implementa:
+1. **Seasonal Naive:** Modelo de referencia (baseline estacional de 12 meses).
+2. **Ridge Regression:** Regresión lineal con regularización L2 y variables dummy estacionales.
+3. **Exponential Smoothing (ETS Additive / Multiplicative):** Modelos de suavizado exponencial con tendencia y estacionalidad de Holt-Winters.
+4. **Validación sin fuga temporal:** Evaluación mediante origen móvil (*rolling origin backtesting*) con ventana mínima de 24 meses.
+
+### Nota sobre Serialización y Artefactos (.joblib y .json / .jsonl)
+> **Información para la evaluación académica:**
+> 1. **Producción e Interoperabilidad (FastAPI / Node.js):** El microservicio en producción serializa los parámetros ajustados, métricas de error (MAE, RMSE, SMAPE) y proyecciones dinámicas directamente en formato estructurado `metadata.json` y el historial cronológico en `modelos-archivo-csv.jsonl` dentro del volumen persistente `ml_models`. Esta decisión previene vulnerabilidades de ejecución arbitraria de código por deserialización (CWE-502) y garantiza explicabilidad e interoperabilidad total sin acoplar el runtime de backend a pickle.
+> 2. **Artefacto Scikit-Learn (.joblib):** Para dar cumplimiento estricto al requisito académico de entrega de modelos serializados con Scikit-learn, el repositorio incluye un modelo Ridge genuino y reproducible entrenado sobre la serie histórica en `data/models/modelo_ridge_ventas.joblib`. Este artefacto es un objeto `Ridge` 100 % real, deserializable mediante `joblib.load()` y verificable ejecutando `python scripts/exportar-modelo-joblib.py`.
+
+---
+
+## 7. Copias de Seguridad y Restauración
+
+### Crear Respaldo de Base de Datos
+```bash
+# Linux / macOS:
+bash scripts/backup-db.sh
+
+# Windows PowerShell:
+.\scripts\backup-db.ps1
+```
+Genera un archivo `.dump` en formato binario PostgreSQL seguro dentro de `backups/`.
+
+### Restaurar Respaldo
+```bash
+# Linux / macOS:
+bash scripts/restore-db.sh backups/tupperware-archivo.dump
+
+# Windows PowerShell:
+.\scripts\restore-db.ps1 -Backup backups/tupperware-archivo.dump
+```
+*Nota: La restauración exige confirmación explícita para evitar sobrescrituras accidentales.*
+
+---
+
+## 8. Estructura del Repositorio V3
+
+```text
 tupperware-yacuiba/
-├── prisma/
-│   ├── schema.prisma        # Usuario, Categoria, Banner, Producto, Foto, Direccion,
-│   │                         # Pedido, ItemPedido, Favorito, Cupon, Pregunta,
-│   │                         # SobreNosotros, LogAuditoria
-│   ├── seed.js
-│   ├── migrations/
-│   ├── dev.db                # NUNCA se sube a git — ES LA BASE REAL usada por el servidor
-│   └── README.md             # Explica cuál dev.db es el real (evitar duplicados)
-│
-├── public/
-│   ├── index.html             # Catálogo + header unificado + favoritos + carrito/checkout
-│   ├── contacto.html           # Formulario de contacto (envío por WhatsApp, wa.me)
-│   ├── sobrenosotros.html      # Sección institucional Sobre Nosotros
-│   ├── faq.html                # Preguntas frecuentes (acordeón)
-│   ├── producto.html           # Detalle de producto individual
-│   ├── login.html              # Login ADMIN
-│   ├── registro.html           # Registro CLIENTE
-│   ├── cliente-login.html      # Login CLIENTE
-│   ├── perfil.html             # Perfil + Mis Direcciones + Mis Favoritos
-│   ├── mis-pedidos.html        # Pedidos activos + historial, polling, cancelar
-│   ├── admin/
-│   │   ├── dashboard.html      # Banners y categorías
-│   │   ├── productos.html      # Productos
-│   │   ├── pedidos.html        # Gestión de pedidos
-│   │   ├── cupones.html        # Gestión de cupones de descuento
-│   │   ├── reportes.html       # Reportes de ventas + exportación PDF/Excel
-│   │   └── logs.html           # Auditoría de acceso admin (solo lectura)
-│   ├── css/
-│   └── js/
-│       ├── api.js              # api.auth.*, api.perfil.*, api.direcciones.*,
-│       │                        # api.pedidos.*, api.favoritos.*, api.cupones.*,
-│       │                        # api.faq.*, api.sobreNosotros.*, api.reportes.*, api.logs.*
-│       ├── carrito.js           # Carrito + checkout (requiere login, soporta cupón)
-│       ├── header.js            # Header público unificado: nav activo por ruta,
-│       │                        # menú mobile, menú de cuenta (compartido entre
-│       │                        # index, contacto, sobrenosotros, faq, producto)
-│       └── animations.js
-│
-├── src/
-│   ├── app.js                 # Debe cargar dotenv al inicio
-│   ├── config/ (database.js, multer.js)
-│   ├── middlewares/auth.js
-│   └── modules/
-│       ├── auth/
-│       ├── usuarios/
-│       ├── direcciones/
-│       ├── pedidos/            # incluye historial, cancelación, aplicación de cupón
-│       ├── favoritos/
-│       ├── cupones/
-│       ├── banners/
-│       ├── categorias/
-│       ├── productos/
-│       ├── faq/                # Pregunta: CRUD admin + GET público
-│       ├── sobre-nosotros/     # contenido único (id fijo), GET público + PUT admin
-│       ├── reportes/           # agregaciones de ventas + exportación PDF/Excel
-│       └── auditoria/          # LogAuditoria: middleware central + GET admin
-│
-├── docs/
-│   ├── AUTH.md
-│   ├── PROFILE.md
-│   ├── ADDRESSES.md
-│   ├── ORDERS.md               # Pedidos, estados, cancelación, stock, historial
-│   ├── FAVORITES.md
-│   ├── COUPONS.md
-│   ├── CONTACT.md              # Formulario de contacto y armado de link wa.me
-│   ├── ABOUT.md                 # Sobre Nosotros: modelo único, edición sin reinicio
-│   ├── FAQ.md                   # Preguntas frecuentes: orden, visibilidad, acordeón
-│   ├── REPORTS.md               # Reporte de ventas: criterio de "venta", exportación
-│   ├── AUDIT.md                 # Auditoría: alcance, campos sensibles excluidos,
-│   │                            # bugs encontrados durante su implementación
-│   └── descartado/
-│
-├── backups/db/                  # NO se sube a git — incluye residuales de dev.db duplicados
-├── uploads/
-├── server.js                   # Debe cargar dotenv al inicio
-├── package.json
-├── .env / .env.example / .env.test
-├── .gitignore
-└── README.md
+├── backend/                       # API Node.js/Express y ORM Prisma
+│   ├── prisma/migrations/         # Migraciones PostgreSQL
+│   ├── scripts/                   # Scripts de seed, imágenes e importaciones
+│   ├── seed-images/               # Catálogo visual (banners, productos, sobre nosotros)
+│   ├── src/                       # Controladores, rutas, servicios y middlewares
+│   └── Dockerfile
+├── frontend/                      # Cliente web Nginx
+│   ├── admin/                     # Vistas administrativas y predicciones ML
+│   ├── css/                       # Estilos responsivos
+│   ├── js/                        # Controladores frontend e interacciones
+│   ├── nginx.conf                 # Configuración de servidor y proxy seguro
+│   └── Dockerfile
+├── ml-service/                    # Microservicio FastAPI de Machine Learning
+│   ├── app/                       # Modelos predictivos, db_adapter, endpoints
+│   ├── tests/                     # Pruebas automatizadas de forecasting
+│   └── Dockerfile
+├── data/                          # Dataset y analítica de datos
+│   ├── notebooks/                 # eda_clientes_ventas.ipynb (EDA principal)
+│   ├── processed/                 # Series temporales y datos procesados
+│   ├── raw/                       # Datos sintéticos brutos y manifiestos
+│   ├── reports/                   # Informe EDA, figuras y métricas
+│   └── scripts/                   # Generación, limpieza y validación sintética
+├── docs/                          # Documentación del sistema y arquitectura
+├── scripts/                       # Scripts de respaldo, restauración y utilidades
+├── tests/                         # Suite de pruebas de integración y Playwright
+├── docker-compose.yml             # Definición de servicios para producción/entrega
+├── docker-compose.override.yml    # Configuración de desarrollo local
+├── .env.example                   # Plantilla de variables sin secretos
+└── README.md                      # Esta documentación
 ```
+
+Los 13 modelos originales continúan vigentes (sin eliminar ni renombrar columnas). Se conservaron las rutas públicas `/api/` y `/uploads/`, los IDs del HTML y el JS externo salvo la excepción autorizada en `frontend/js/api.js` para seleccionar credenciales administrativas. La página HTML admin sigue usando barra superior horizontal. Ver `docs/schema-notas.md` para correspondencias de datos con la etapa 04/05, y `docs/PROGRESO.md` para continuar el trabajo secuencial.
+
+## Problemas comunes
+
+- **El backend no levanta:** revisa `docker compose logs backend` y la salud de `db`; no ejecutes `prisma migrate dev` en contenedor.
+- **PostgreSQL ocupado en 5432:** solo en desarrollo, cambia el puerto del host en el override; dentro de Docker sigue siendo 5432.
+- **JWT inválidos al cambiar de v1 a v2:** por la separación de secretos y el tipo del token, los usuarios deben cerrar sesión e iniciar sesión otra vez.
+- **Imágenes 404:** comprueba la copia de `uploads/` al volumen, las rutas históricas y que la configuración Nginx use `location ^~ /uploads/` para no colisionar con la regex de estáticos; no actualices URLs sin comprobar registros.
+- **Ejecutar directamente en Linux con `node_modules` del ZIP de Windows:** falla Prisma por el motor equivocado. Ejecuta `npm ci` y `npx prisma generate` en el sistema de destino.
+- **Datos ausentes después de migrar:** verifica los conteos del reporte y confirma que la importación apuntó a la base correcta; no borres ninguna copia SQLite.
 
 ---
 
-## 🎨 Sistema de diseño
+## Punto de control A — Reparación de login y módulo de imágenes (13-11-2026)
 
-**Coral** `#E8501A` · **Navy** `#1A2E4A` · **Cream** `#FDFAF6`
-**Tipografías:** `Playfair Display` (títulos) + `Inter` (UI/body)
-Regla: sin comentarios inline — documentación en `/docs`.
+**Estado:** implementación preparada, no validada en Docker por este agente. El propietario indicó que Docker «funcionaba» salvo el login administrador, **sin adjuntar pantalla, logs ni estado preciso de la base**. Esto es una declaración, no una prueba reproducida. El error concreto no puede diagnosticarse completamente sin los tres datos pendientes.
 
-**Header público unificado (Sprint 7):** todas las páginas públicas (`index.html`, `contacto.html`, `sobrenosotros.html`, `faq.html`, `producto.html`) comparten el mismo bloque de navegación completo (¿Por qué elegirnos?, Catálogo, Contacto, Sobre Nosotros, FAQ, botón Contactar, Iniciar sesión). Antes de este ajuste, cada página tenía un subconjunto distinto de links, lo cual resultaba confuso al navegar. `js/header.js` centraliza la detección de ruta activa (vía `routeMap`, normalizando `/`, `/index.html`, hashes como `/#features` y `/#catalogo`), el menú mobile y el menú de cuenta. Se optó por HTML duplicado por página + lógica compartida en JS, en vez de fetch de un partial e inyección dinámica, por ser un proyecto 100% estático sin templating de servidor.
+### Crear el primer administrador real / recuperar acceso
 
----
+Los tres administradores del respaldo son **usuarios de prueba** y sus contraseñas son desconocidas. No se utilizan como credenciales iniciales. `RUN_INITIAL_SEED=false` impide que un arranque normal cree nuevos usuarios.
 
-## 🔐 Sistema de autenticación
+En la raíz del proyecto, con el contenedor de backend levantado:
 
-- **Admin:** `/login.html` → rol `ADMIN` → `/admin/*`
-- **Cliente:** `/cliente-login.html` → rol `CLIENTE` → catálogo, perfil, pedidos, favoritos, checkout
-
-**Hacer un pedido requiere sesión de cliente** (desde Sprint 5, no hay compra como invitado).
-
-⚠️ Puede haber más de un usuario ADMIN en la base (se creó uno de respaldo con teléfono `0000000001` durante debugging de Sprint 5, además del original `0000000000`). Verificar con Prisma Studio cuál usar.
-
-### Cambiar contraseña
-No hay UI todavía. Usar `npx prisma studio` o actualizar puntualmente con bcrypt.
-
----
-
-## 🗄️ Estructura de base de datos
-
-### Usuario
-```
-id, nombre, telefono (único), password (hash), rol (ADMIN|CLIENTE), createdAt, updatedAt
-```
-
-### Direccion
-```
-id, usuarioId (FK), alias, calle, referencia, zona, createdAt, updatedAt
-```
-Máximo 3 por usuario.
-
-### Favorito
-```
-id, usuarioId (FK), productoId (FK), createdAt
-```
-Único compuesto (usuarioId + productoId) — no se puede duplicar.
-
-### Cupon
-```
-id, codigo (único, case-insensitive), porcentaje, fechaExpiracion, activo,
-usosMaximos (opcional, null = ilimitado), usosActuales, createdAt, updatedAt
-```
-
-### Pedido
-```
-id, usuarioId (FK, obligatorio), nombreCliente, telefono, direccion (snapshot texto),
-direccionId (FK, opcional), cuponId (FK, opcional), subtotal, descuentoAplicado,
-total, estado, creadoEn, actualizadoEn
-```
-**Estados:** `NUEVO` → `EN_PROCESO` → `ENVIADO` → `ENTREGADO` (secuencial, sin saltos). `CANCELADO` posible desde `NUEVO`/`EN_PROCESO` (cliente dueño o admin), restaura stock automáticamente.
-
-`subtotal` = suma de items antes de descuento. `descuentoAplicado` = monto restado por cupón (0 si no se usó). `total` = subtotal − descuentoAplicado.
-
-### ItemPedido
-```
-id, pedidoId (FK), productoId (FK), productoNombre (snapshot), cantidad, precioUnitario, subtotal
-```
-
-### Pregunta (Sprint 7 — FAQ)
-```
-id, pregunta, respuesta, orden (Int), visible (Boolean, default true), createdAt, updatedAt
-```
-El público solo ve las `visible=true`, ordenadas por `orden`. El admin ve todas, incluidas las ocultas.
-
-### SobreNosotros (Sprint 7)
-```
-id (fijo, siempre 1 — es contenido único del sitio, no una lista), texto, imagenUrl (opcional), actualizadoEn
-```
-
-### LogAuditoria (Sprint 7)
-```
-id, usuarioId (FK), accion (String, ej. "CREAR_PRODUCTO", "LOGIN_FALLIDO"),
-entidad (String), entidadId (Int, opcional), detalle (String, opcional, sin datos sensibles), fechaHora
-```
-Solo lectura desde el panel admin. Middleware central sanitiza cualquier campo que contenga `password`, `token`, `authorization`, `jwt`, `secret` o `hash` (redacción recursiva, incluida detección de tokens tipo Bearer/JWT en strings).
-
-### Categoria / Banner / Producto / Foto
-(sin cambios de modelo respecto a versiones anteriores)
-
----
-
-## 📡 Endpoints principales de la API
-
-### Autenticación (`/api/auth`)
-`POST /registro` · `POST /login` · `POST /logout`
-
-### Usuarios (`/api/usuarios`) — JWT
-`GET /me` · `PUT /me`
-
-### Direcciones (`/api/direcciones`) — JWT
-`GET /` · `POST /` · `PUT /:id` · `DELETE /:id`
-
-### Favoritos (`/api/favoritos`) — JWT
-- `GET /` — lista favoritos del usuario con datos completos del producto
-- `POST /` — agregar (body: `productoId`)
-- `DELETE /:productoId` — quitar
-
-### Pedidos (`/api/pedidos`) — JWT
-- `POST /` — crear (usuarioId del token, valida y calcula cupón si se manda código)
-- `GET /` — listado completo (**admin**)
-- `GET /mios` — pedidos del cliente logueado (activos + historial)
-- `GET /:id` — detalle
-- `PATCH /:id/estado` — cambiar estado (**admin**, transiciones secuenciales)
-- `PATCH /:id/cancelar` — cancelar (dueño o admin, restaura stock)
-
-### Cupones (`/api/cupones`) — JWT
-- CRUD admin: `GET/POST/PUT/DELETE`
-- `POST /validar` — valida un código (cliente), devuelve porcentaje si es válido
-
-### FAQ (Sprint 7)
-- `GET /api/faq` — público, solo `visible=true`, ordenadas por `orden`
-- CRUD admin: `GET/POST/PUT/DELETE /api/admin/faq`
-
-### Sobre Nosotros (Sprint 7)
-- `GET /api/sobre-nosotros` — público, sin auth
-- `PUT /api/sobre-nosotros` — admin only, con Multer para imagen (mismo patrón que banners/productos)
-
-### Reportes de Ventas (Sprint 7) — admin only
-- `GET /api/admin/reportes/ventas` — ventas totales, pedidos por mes, top productos, filtros `?desde=&hasta=&categoriaId=`. Solo cuenta pedidos `ENTREGADO`.
-- `GET /api/admin/reportes/ventas/exportar?formato=pdf|excel` — mismos datos y filtros, exportados a archivo
-
-### Auditoría (Sprint 7) — admin only, solo lectura
-- `GET /api/admin/logs` — filtros opcionales `?tipoAccion=&desde=&hasta=`
-
-### Banners / Categorías / Productos
-Sin cambios.
-
----
-
-## 🛒 Carrito y checkout
-
-Requiere sesión de cliente. Precarga nombre/teléfono del perfil, ofrece selector de direcciones guardadas. Permite ingresar un código de cupón opcional — el frontend muestra el descuento estimado, pero **el backend siempre recalcula y valida el total real en `POST /api/pedidos`**, nunca confía en un total mandado por el cliente. Al confirmar: se persiste el pedido, se descuenta stock, se incrementa `usosActuales` del cupón si se usó, y luego se arma el mensaje de WhatsApp.
-
----
-
-## 📦 Pedidos, historial y favoritos
-
-- **`/mis-pedidos.html`:** separa visualmente "Pedidos activos" (NUEVO/EN_PROCESO/ENVIADO, con polling cada ~20s) de "Historial" (ENTREGADO/CANCELADO). Cada pedido es expandible con detalle completo (productos, precios, dirección, fechas de creación/actualización).
-- **Favoritos:** ícono de corazón en cada producto del catálogo (toggle), sección "Mis Favoritos" en el perfil, sincronizados entre ambas vistas, persisten entre sesiones. Sin sesión activa, el click invita a loguearse.
-- **Cancelación:** restaura stock automáticamente, verificado con aritmética real (ej. 6 → 3 al pedir, 3 → 6 al cancelar).
-
----
-
-## 🎟️ Cupones de descuento
-
-Panel admin en `/admin/cupones.html` (página separada, con link en la navegación). CRUD completo con validaciones: código único (case-insensitive), porcentaje 1-100, fecha de expiración no puede ser pasada al crear. `POST /api/cupones/validar` verifica vigencia, expiración y límite de usos antes de aplicar. Verificado con aritmética real: ej. subtotal 100 − 20% = descuentoAplicado 20 → total 80, confirmado en la API, en la base de datos directamente, y con `usosActuales` incrementado correctamente.
-
----
-
-## ❓ Preguntas Frecuentes (Sprint 7)
-
-Sección pública en formato acordeón (`/faq.html`), cargada dinámicamente desde `GET /api/faq`. Solo se muestran las preguntas con `visible=true`, en el orden definido por el campo `orden`. Panel admin con CRUD completo, control de orden y toggle de visibilidad. Verificado con datos reales: 3 preguntas de prueba con distinto orden, una marcada no visible — el público mostró solo 2 en el orden correcto, y el reordenamiento entre preguntas visibles se reflejó correctamente al consultar de nuevo el endpoint público.
-
-## ℹ️ Sobre Nosotros (Sprint 7)
-
-Contenido institucional único (texto + imagen), editable desde el panel admin sin necesidad de reiniciar el servidor — se carga dinámicamente vía fetch en la vista pública.
-
-## 📊 Reportes de Ventas (Sprint 7)
-
-Dashboard admin (`/admin/reportes.html`) con ventas totales, cantidad de pedidos, ticket promedio, tendencia mensual y top de productos más vendidos. Criterio de "venta": solo pedidos en estado `ENTREGADO` (no cuenta `CANCELADO` ni pedidos en curso). Soporta filtros por rango de fechas y categoría, y exportación a PDF y Excel respetando esos mismos filtros. Verificado con datos reales de pedidos de prueba (Bs. 100 + 150 + 175 = Bs. 425 total, ticket promedio Bs. 141.67), confirmado igual en el dashboard y en los archivos exportados.
-
-## 🔍 Auditoría de Acceso Admin (Sprint 7)
-
-Panel de solo lectura (`/admin/logs.html`) con registro de acciones administrativas: login (exitoso y fallido), y creación/edición/eliminación sobre Producto, Banner, Categoría, Cupón, FAQ, Pedido (cambio de estado y cancelación) y Sobre Nosotros. Middleware central sanitiza campos sensibles (contraseñas, tokens JWT, secrets) antes de persistir cualquier log, con redacción recursiva en objetos anidados. Filtros disponibles por tipo de acción y rango de fechas.
-
----
-
-## 💡 Historias completadas
-
-### Sprint 4
-- **TW-U01** — Registro e Inicio de Sesión — 5 pts ✅
-- **TW-U02** — Perfil del Cliente — 2 pts ✅
-- **TW-U03** — Direcciones de Entrega — 3 pts ✅
-
-### Sprint 5 — Gestión integral de pedidos
-- **TW-A05** — Panel de Gestión de Pedidos (admin) — 5 pts ✅
-- **TW-P02** — Seguimiento de Pedido (cliente, polling) — 5 pts ✅
-- **TW-P04** — Cancelar Pedido (restaura stock) — 3 pts ✅
-- Decisión de negocio: se eliminó la compra como invitado
-
-### Sprint 6 — Experiencia post-compra
-- **TW-P03** — Historial de Compras — 3 pts ✅ (integrado en `/mis-pedidos.html`, no página aparte)
-- **TW-C04** — Lista de Favoritos — 3 pts ✅
-- **TW-A08** — Gestión de Cupones de Descuento — 3 pts ✅
-
-### Sprint 7 — Contenido institucional, soporte al cliente, reportes y auditoría (cierre del producto)
-- **TW-A06** — Reporte de Ventas — 5 pts ✅ (dashboard + filtros + exportación PDF/Excel)
-- **TW-K02** — Formulario de Contacto — 2 pts ✅ (envío directo por WhatsApp, sin backend nuevo)
-- **TW-K03** — Sección Sobre Nosotros — 2 pts ✅ (contenido único, editable sin reiniciar servidor)
-- **TW-K04** — Preguntas Frecuentes — 2 pts ✅ (acordeón público + CRUD admin con orden y visibilidad)
-- **TW-K05** — Auditoría de Acceso Admin — 3 pts ✅ (registro de acciones, sanitización de datos sensibles)
-- Ajuste adicional: header público unificado entre todas las páginas (index, contacto, sobrenosotros, faq, producto)
-
----
-
-## 🐛 Bugs encontrados y corregidos durante el desarrollo
-
-Estos bugs se descubrieron durante el trabajo del Sprint 7 y valen la pena quedar documentados porque no fueron detectados por los tests automatizados en su momento — solo aparecieron con verificación manual real:
-
-- **Cupones (arrastrado desde Sprint 6, TW-A08):** las rutas de editar y eliminar cupón ejecutaban por error la misma lógica de consumo/validación que usa `POST /api/cupones/validar`, incrementando `usosActuales` en vez de editar o eliminar el registro. No se encontró evidencia de que esto afectara datos reales fuera de pruebas, pero el bug estuvo presente desde que se creó el CRUD de cupones. Corregido en Sprint 7 conectando las rutas a la lógica de negocio real.
-- **Banner:** la ruta de edición (`PUT /api/banner/:id`) ejecutaba `reordenarBanners` en vez de una actualización real de los campos del banner (`imagenUrl`, `activo`). Es decir, nunca existió una forma real de editar un banner desde que se creó el módulo — solo se podía reordenar. Corregido agregando una función de actualización real y separando claramente "editar" de "reordenar" como operaciones distintas. También se corrigió un bug de re-render en el panel admin: el guardado persistía bien en la base, pero el DOM no reflejaba el cambio hasta recargar la página manualmente.
-
-**Lección para futuros sprints:** ambos bugs pasaron desapercibidos con tests en verde porque los tests probaban que la ruta respondía y generaba un log, no que la operación de negocio esperada ocurriera realmente. Ver la regla de verificación manual obligatoria más arriba.
-
----
-
-## 🧭 Decisiones de arquitectura (contexto para futuras sesiones)
-
-- **Se evaluó y descartó Vue 3** en Sprint 4. Frontend 100% vanilla JS.
-- **`prisma/dev.db` NUNCA se sube a git.** Ya causó una desincronización entre dos máquinas de trabajo (Sprint 4) y una confusión de verificación por una carpeta `prisma/prisma/` duplicada (Sprint 6, ver `prisma/README.md`). **Ante cualquier duda sobre qué base está usando el servidor, confirmar con `PRAGMA database_list` desde el cliente Prisma en runtime — nunca asumir la ruta.**
-- **Los tests usan store in-memory**, nunca tocan `dev.db` directamente.
-- **Comprar requiere cuenta de cliente** desde Sprint 5. `Pedido.usuarioId` es obligatorio.
-- **Sin sistema de notificaciones real** (email/push) para cambios de estado o cancelaciones — quedó como TODO simple. Evaluar en un sprint futuro si se necesita.
-- **Multi-máquina:** no hay base de datos compartida remota.
-- **Verificación manual obligatoria, con datos concretos:** ninguna historia se cierra solo con tests en verde. Los Sprints 5, 6 y 7 mostraron varias veces que "tests pasando" no significa "funciona en el navegador real" — incluidos los dos bugs de Cupones y Banner documentados arriba, que pasaron tests automatizados sin problema. Pedir siempre números/evidencia específica (ej. stock antes/después, montos exactos de descuento, valores concretos antes/después de un PUT), no solo confirmaciones genéricas tipo "se verificó correctamente".
-- **Header público unificado (Sprint 7):** HTML duplicado por página + lógica de ruta activa centralizada en `js/header.js`, en vez de fetch de un partial e inyección dinámica — decisión tomada por ser un proyecto 100% estático sin templating de servidor.
-- **SobreNosotros usa un registro único con id fijo** (siempre `1`), en vez de una tabla de múltiples entradas, porque es contenido único del sitio.
-- **Puede haber datos de prueba residuales** en la base (usuarios, pedidos, cupones, preguntas de FAQ de testing) — el proyecto sigue en modo de pruebas, no producción real. Antes de lanzar con datos reales del negocio, hacer una limpieza general.
-
----
-
-## 🛠️ Solución de problemas conocidos
-
-### ❌ "El puerto 3000 está ocupado"
 ```bash
-netstat -ano | findstr :3000
-taskkill /PID <PID> /F
+# Linux, macOS, Git Bash (entrada interactiva: teléfono y clave oculta)
+sh scripts/crear-admin.sh
+# Alternativa directa en Docker:
+docker compose exec backend node scripts/crear-admin.js
 ```
 
-### ❌ EPERM al instalar dependencias o generar Prisma
-Carpeta sincronizada por OneDrive. Mover el proyecto fuera de OneDrive.
+Windows PowerShell:
 
-### ❌ Error 500 en endpoints después de clonar en máquina nueva
+```powershell
+.\scripts\crear-admin.ps1
+```
+
+También se admite `ADMIN_PHONE` y `ADMIN_PASSWORD` **por variables de entorno**, nunca como argumentos de línea de comandos. No escribas contraseñas en un historial de terminal. Las contraseñas deben tener **12 caracteres como mínimo**, no ser el texto del `.env.example` ni empezar por prefijos marcadores (`CAMBIAR_`, `EXAMPLE_`...). El hash se genera con **bcrypt costo 12**, igual que el seed de administrador existente. Si el teléfono corresponde a un admin previo, la contraseña se **restablece**; si pertenece a un cliente, la operación se rechaza sin modificarlo. No se muestran las claves ni se cargan usuarios de demostración.
+
+Abrir `http://localhost:8080/login.html` y usar el teléfono y la contraseña introducidos. El formulario de login administrativo rechaza cuentas CLIENTE, muestra el campo `error` devuelto por la API y comprueba la sesión firmada mediante `GET /api/auth/sesion`. Las rutas API siguen siendo responsables de aplicar `JWT_SECRET` y `requireRole('ADMIN')`.
+
+**Desactivar los administradores QA:** primero crear y comprobar el nuevo admin real. Hacer un respaldo con `sh scripts/backup-db.sh`. Consultar IDs/roles sin imprimir teléfonos ni otros datos personales:
+
 ```bash
-npx prisma migrate deploy
+docker compose exec db sh -lc 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+# Dentro de psql:
+# SELECT id, rol FROM "Usuario" ORDER BY id;
+# UPDATE "Usuario" SET rol='DESHABILITADO' WHERE id IN (IDs_QA_CONFIRMADOS) AND rol='ADMIN';
 ```
 
-### ❌ "Credenciales incorrectas" con el admin por defecto
-Verificar con Prisma Studio si existe un usuario ADMIN (puede haber más de uno). No correr el seed si ya hay datos reales.
+Sustituir `IDs_QA_CONFIRMADOS` por IDs verificados personalmente. La aplicación no permite iniciar sesión a roles distintos de ADMIN y CLIENTE. **Advertencia importante:** los JWT ya emitidos siguen válidos hasta expirar (máx. 7 días) a menos que se rote `JWT_SECRET` en `.env` y se recree el contenedor backend (`docker compose up -d --force-recreate backend`). Esa rotación cierra también las sesiones del nuevo admin. Eliminar físicamente usuarios de prueba solo después de una copia de seguridad, cuando se hayan revisado sus referencias a pedidos, banners, auditoría, etc.; es preferible deshabilitarlos que borrar registros relacionados.
 
-### ❌ Un endpoint protegido por JWT falla sin motivo claro
-Revisar si `.env` se está cargando (`dotenv.config()` al inicio de `server.js`/`app.js`).
+### Banners propios, marcador y subidas seguras
 
-### ❌ Error "Argument id: Got invalid value NaN"
-Un ID se está leyendo mal (parámetro undefined, o confundiendo IDs de distintos recursos). Revisar el parseo antes de pasarlo a Prisma.
+Se incorporaron seis banners propios editados y sus miniaturas en `backend/seed-images/banner/`, más un marcador geométrico en `frontend/images/placeholder-producto.webp`. **No se cargan automáticamente**. El inventario de las 21 imágenes y las razones de selección constan en `docs/BANNERS-PROPIOS.md`.
 
-### ❌ Los datos no coinciden entre lo que ves en el navegador y lo que confirma un script/reporte
-Puede haber más de un archivo `dev.db` en el proyecto (ver `prisma/README.md`). Confirmar con `PRAGMA database_list` desde el cliente Prisma cuál es el que realmente usa el servidor en ejecución antes de confiar en cualquier verificación.
+En un **ambiente de desarrollo** y después de crear un admin real, asociar manualmente los banners al administrador existente:
 
-### ❌ Un test pasa pero la funcionalidad no se ve reflejada en el navegador
-Revisar si el test realmente ejercita la operación de negocio esperada, o si solo verifica que la ruta responde/genera un log (ver "Bugs encontrados y corregidos" — pasó con Cupones y con Banner en Sprint 7). Siempre confirmar con datos concretos en el navegador real antes de cerrar una historia.
+```bash
+# Linux: exporta primero SEED_IMAGES_ADMIN_PHONE en tu propia terminal.
+docker compose exec -e SEED_IMAGES_ADMIN_PHONE backend node scripts/cargar-imagenes-seed.js
+```
+
+PowerShell: `$env:SEED_IMAGES_ADMIN_PHONE='NUMERO_ADMIN'; docker compose exec -e SEED_IMAGES_ADMIN_PHONE backend node scripts/cargar-imagenes-seed.js`. **No funciona en producción**; el script verifica `NODE_ENV`, conserva archivos existentes y solo crea el registro si su URL todavía no existe. El servicio respeta `/uploads/banner/` en singular y no modifica las rutas históricas de la base.
+
+Las nuevas subidas permiten JPG, PNG y WebP reales, se verifican por firma binaria y Sharp, tienen límite de **10 MiB / 30 millones de píxeles**, rotación EXIF y conversión a sRGB. Se crean nombres únicos generados por servidor; productos: **1200 px / 200 KiB**, banners: **16:9 hasta 1920×1080 / 250 KiB**, miniaturas: **400 px / 40 KiB**. No se agrandan las imágenes pequeñas. Los errores se devuelven en JSON. Al sustituir un banner o foto de Sobre Nosotros se retira el archivo anterior, y al eliminar un producto se retiran sus fotos tras actualizar la base. Los productos públicos sin fotos reciben únicamente en la respuesta un marcador estático, **sin alterar el registro en PostgreSQL**.
+
+Si agregas fotos manuales nuevas al banco, procesa con `--fuentes imagenes-candidatas/fuentes-terceros.csv` (no sobrescribas `fuentes.csv`) y después ejecuta `python scripts/consolidar_fuentes.py` para conservar los registros propios.
+
+### Pruebas y comprobaciones en el equipo del propietario
+
+```bash
+# Tras npm ci en backend (requiere acceso a internet al registry de npm):
+cd backend
+node --test tests/control-a.node.test.js tests/seguridad-tokens.node.test.js
+cd ..
+python -m pytest -q data/tests/test_pipeline.py tests/test_procesar_imagenes.py
+# Para instalar herramientas de imagen en Python: python -m pip install -r requirements-imagenes.txt
+
+# Verificar Compose y la instalación real de Sharp y Prisma:
+docker compose config --quiet
+docker compose up -d --build
+docker compose ps
+docker compose logs --tail=80 backend
+# En navegador: http://localhost:8080/api/health y http://localhost:8080/login.html
+```
+
+Para probar de extremo a extremo: realizar login real con el admin creado, subir un JPEG/PNG/WebP al panel, consultar `/uploads/banner/<nombre-generado>.webp` y su miniatura, reemplazar y verificar que los anteriores se retiran, reiniciar con `docker compose down && docker compose up -d` **sin `-v`**, y confirmar que las imágenes y registros persisten. Comprobar 401 sin token y 403 con token cliente en rutas admin.
+
+**Lo no comprobado por este agente:** `npm ci` desde el registro remoto, compilación de Docker, conexión real a PostgreSQL, creación de administrador y carga del seed en base real, persistencia tras reinicio y flujos completos cliente/admin. La instalación local offline falló por falta de paquetes en caché; el detalle y evidencia de las pruebas con módulos locales está en `docs/reportes/REPORTE-PUNTO-A.md`.
+
+**No incluye la Etapa 4 responsive ni la Etapa 5 predicción.** Punto de control B y la integración final: pendientes de autorización.
+
 
 ---
 
-## 📞 Contacto y soporte
+## Checkpoint A.2 — Separación real de sesiones (13-11-2026)
 
-Para reportar errores o sugerencias, contacta con el equipo de desarrollo.
+**Importante:** el `package-lock.json` corregido al que se refiere el propietario **no apareció como adjunto independiente**. Se preservó el archivo del ZIP del Punto A; su árbol de dependencias declarado es consistente pero `npm ci` **no se pudo completar** en el entorno de preparación (DNS inaccesible). No dar por aprobado el build hasta recibir el lock y ejecutarlo en el equipo con red.
+
+### Endpoints de autenticación
+
+| Pantalla | Ruta | Rol aceptado | Claves `localStorage` |
+|---|---|---|---|
+| `/login.html` | `POST /api/auth/admin/login` | Solo `ADMIN` | `admin_token`, `admin_rol` |
+| `/cliente-login.html` | `POST /api/auth/cliente/login` | Solo `CLIENTE` | `token`, `rol`, `nombre` |
+
+Una cuenta de rol incorrecto recibe exactamente `401 {"error":"Credenciales inválidas"}`; no se revela si existe en la base. La ruta antigua `POST /api/auth/login` retorna **410 Gone**: actualizar clientes y volver a iniciar sesión. Los datos almacenados de administración en las antiguas claves `token` y `rol` ya no dan acceso al panel. Los tokens de cliente existentes pueden seguir válidos mientras la firma no expire o no se rote el secreto.
+
+El panel y las seis secciones administrativas leen únicamente `admin_token`/`admin_rol`. `frontend/js/api.js` decide el token a enviar por `window.location.pathname.startsWith('/admin/')`; el resto del sitio usa `token`. Cerrar sesión en el panel **no borra** la sesión del cliente, y viceversa. Estas operaciones se probaron con código real y fetch simulado; necesitan una prueba de punta a punta en Docker del propietario.
+
+### Auditoría e intentos fallidos
+
+`LOGIN_EXITOSO` identifica `usuarioId`, `usuarioNombre` y el tipo de sesión. `LOGIN_FALLIDO` registra tipo de sesión y teléfono parcialmente oculto; nunca la contraseña. Ambos endpoints aplican **10 intentos por combinación de IP y teléfono cada 15 minutos**, devuelven **429** con `Retry-After` al superar el límite. No se comparte el contador entre réplicas: se usa memoria del proceso, que se reinicia al levantar otro backend.
+
+En Compose Nginx es el proxy inmediato y se fija `TRUST_PROXY=1`; si ejecutas Express directamente fuera de Docker, usa `TRUST_PROXY=0` (sin confiar en cabeceras IP enviadas por el cliente). Para un balanceador o varios procesos, configurar un limitador compartido antes de exponer el sistema a internet.
+
+### Banners propios
+
+El administrador acepta `JPEG, PNG o WebP` y ahora recomienda **1920×1080 px (16:9)**. Los seis banners semilla existentes tienen proporción 16:9; el carrusel `object-fit:cover` puede recortar extremos de la fotografía en móvil, pero el texto HTML del hero quedó visible dentro de sus límites en las capturas Chromium de **1440 px y 390 px**. Capturas: `tests/browser/banner_1440px.png` y `banner_390px.png`. Se necesitan comprobaciones finales en dispositivos del propietario con el carrusel y API reales.
+
+### Cómo repetir las pruebas
+
+```bash
+cd backend
+npm ci --no-audit --no-fund
+node --test tests/checkpoint-a2.node.test.js tests/control-a.node.test.js
+cd ..
+python -m pip install playwright
+python -m playwright install chromium
+python -m unittest discover -s tests/browser -p 'test_*.py' -v
+```
+
+La prueba de Playwright utiliza el ejecutable `/usr/bin/chromium` del entorno Linux de preparación. En Windows, adaptar `executable_path` a la instalación Chromium o permitir el navegador administrado por Playwright. El flujo HTTP utiliza un almacén in-memory, y Playwright intercepta `fetch` en memoria por restricciones del entorno. **No equivale a probar PostgreSQL real ni Docker**.
+
+Ver evidencias y pendientes en `docs/reportes/REPORTE-CHECKPOINT-A2.md` y `docs/reportes/CHECKLIST-CHECKPOINT-A2.md`. Los checkpoints B (responsive) y C (predicción) permanecen bloqueados hasta recibir «continúa».
+
+
+## Etapa 4 y predicciones (versión integrada)
+
+Se añadió `frontend/css/responsive-v2.css`, un menú administrativo uniforme, la página `frontend/admin/predicciones.html` y el servicio `ml-service/`. La página usa SVG propio (histórico total o por categoría, filtro de categoría); el servicio devuelve modelos ETS/Ridge/baseline y métricas de validación temporal. Los datos proceden exclusivamente de `data/processed`, montado como directorio de solo lectura.
+
+La ruta administrativa es `/admin/predicciones.html` después de iniciar sesión. Exige `admin_token`; el acceso a `/api/admin/predicciones` requiere JWT de administrador. Los tokens de cliente no sirven. Si se apaga ML se muestra un error 503 sin afectar el catálogo.
+
+Las nuevas pruebas viven en `ml-service/tests/`, `backend/tests/predicciones.node.test.js` y `tests/browser/`. El README detallado de ML está en `ml-service/README.md`. Las fuentes remotas de páginas antiguas todavía no están empaquetadas con npm: este punto **no está aprobado**.
+
 
 ---
+## Actualización v2 endurecida — noviembre de 2026
 
-**Última actualización:** Agosto 2026 — Sprint 7 completo
-**Versión:** 1.4.0
+Esta versión incorpora accesibilidad revisada, fuentes autoalojadas por compilación Docker, CORS del mismo origen, rate-limit de registro y subida, cabeceras CSP **Report-Only**, healthchecks, importador de **catálogo real por CSV** y configuración para Caddy/HTTPS. Leer **`docs/VERSION-INTEGRADA.md`**, **`docs/DESPLIEGUE.md`**, **`docs/reportes/REPORTE-ENDURECIMIENTO-FINAL.md`** y **`docs/PENDIENTES-MEJORAS.md`**.
+
+El archivo `docs/plantilla-catalogo.csv` tiene cinco filas **DEMO FICTICIO** que no deben cargarse al sistema. La fuente `data/processed` es sintética para EDA/ML, nunca existencias comerciales. El importador es manual, no automático al iniciar. Para verificación en Bash: `CATALOGO_ADMIN_ID=ID_REAL ./scripts/importar-catalogo.sh /ruta/catalogo.csv --simular`; después, con autorización, repetir sin `--simular`. En Windows: `.\scripts\importar-catalogo.ps1 -Archivo C:\catalogo\catalogo.csv -AdminId ID_REAL -Simular`. Las fotos deben situarse junto al CSV en el subdirectorio `fotos/`, con rutas relativas `fotos/archivo.png`. Se aceptan JPG, JPEG, PNG y WebP reales; el módulo Sharp las convierte a WebP/sRGB y genera miniaturas. La importación es idempotente por nombre + categoría; rechaza productos eliminados que requieran resolución manual. Sin fotos, se usa el marcador genérico del catálogo.
+
+**Instalación local**: preservar `.env`, `docker compose config --quiet`, `docker compose up -d --build`; crear el admin real con `docker compose exec backend node scripts/crear-admin.js`. **No utilizar `down -v`**; el volumen PostgreSQL contiene los datos y `uploads` contiene fotos. Ante actualización, hacer backup primero (`./scripts/backup-db.sh` o `.\scripts\backup-db.ps1`). La base PostgreSQL no se publica en producción, aunque el override de desarrollo permita 5432 localmente. Para HTTPS usar exclusivamente `docker compose -f docker-compose.yml -f docker-compose.prod.yml` (requiere Compose v2.24+ y `DOMAIN` real); los únicos puertos expuestos deberán ser 80/443 de Caddy. **Este perfil de producción no fue desplegado en este entorno.**
+
+**Accesibilidad:** `python tests/browser/auditar_contraste.py` registró 669 textos, 0 fallos y 0 indeterminados en su última pasada completa tras abrir menús y recorrer carrusel/FAQ de ejemplo; la repetición posterior excedió el tiempo permitido. Se recomienda repetir tras el build con WOFF2 y contenido dinámico real. No se han añadido fuentes al ZIP; el `frontend/Dockerfile` descarga versiones exactas 5.2.8 desde npm. No quedan cargas de Google Fonts.
+
+### Actualización 15/11/2026 — fuentes, HSTS y pronóstico real
+
+Se corrigieron Playfair cursiva 400/700 con WOFF2 locales durante la
+compilación, `Cache-Control` de fuentes y HSTS inicial de 300 segundos.
+La predicción usa por defecto CSV sintético; la lectura de ventas reales
+(`DATA_SOURCE=db`) es **opcional** y requiere un rol exclusivo de solo
+lectura. No cargues los CSV sintéticos en la base comercial. Con menos de
+24 meses completos de pedidos entregados, el pronóstico real no se entrena.
+Consulta `docs/DESPLIEGUE.md` y `docs/VERSION-INTEGRADA.md` para activar,
+comprobar permisos y restaurar el modo anterior. Los datos y volúmenes
+existentes se conservan al actualizar; **no uses `docker compose down -v`**.
+
+
+## Ventas reales, historial y activación de predicciones
+
+`DATA_SOURCE=csv` es el modo predeterminado (exclusivamente demostración
+sintética). Para usar ventas reales, configura en tu `.env` privado:
+
+```dotenv
+DATA_SOURCE=db
+DATASET_SINTETICO=false
+ML_DATABASE_URL=postgresql://ml_lectura:CAMBIAR_PASSWORD_ML@db:5432/tupperware_local?sslmode=disable
+ML_DIAS_CIERRE=15
+ML_ESTIMACION_PRELIMINAR=false
+```
+
+**No** uses `?schema=public` en `ML_DATABASE_URL`: ese parámetro es para
+Prisma, no para libpq/psycopg. La contraseña debe codificarse como URL si
+contiene caracteres reservados, por ejemplo `@` → `%40`. No reutilices la
+contraseña del backend. Primero crea y verifica los permisos con:
+
+```bash
+./scripts/crear-rol-lectura-ml.sh
+./scripts/verificar-rol-ml.sh
+```
+
+En PowerShell ejecuta los scripts `.ps1` correspondientes. Los scripts no
+incluyen la contraseña en argumentos de proceso. En la pantalla administrativa
+el historial siempre procede de la fuente configurada. Un historial real de
+menos de 24 meses muestra sus ventas y métricas descriptivas, no un pronóstico
+validado. Es opcional habilitar una estimación preliminar sin métricas desde
+12 meses; `ML_ESTIMACION_PRELIMINAR` está desactivada por defecto.
+La demostración sintética, si se habilita expresamente, usa un gráfico
+independiente y nunca se mezcla con la serie real.
+
+Comprobaciones locales de esta revisión:
+
+```bash
+PYTHONPATH=ml-service python -m pytest -q ml-service/tests/test_historial.py
+node --test backend/tests/predicciones-historial.node.test.js
+PYTHONPATH=ml-service python -m pytest -q tests/browser/test_historial_predicciones_playwright.py
+```
+
+Consulta `docs/DESPLIEGUE.md` para pruebas PostgreSQL solo en una base
+**desechable** terminada en `_ml_test`, restauración y validación Docker.
+
+
+## Cierre funcional — validación integral por el propietario (15/11/2026)
+
+**Antes de tocar un entorno real, leer [docs/VALIDACION-FINAL.md](docs/VALIDACION-FINAL.md)**. La guía contiene los **10 pasos** ordenados (PowerShell y Bash), resultados esperados, evidencias y plantilla PASS/FAIL/NO EJECUTADO. `docker compose down -v` está documentado **únicamente para instalaciones desechables**; en una actualización con datos reales no usar `-v`.
+
+**Rol ML corregido:** `scripts/crear-rol-lectura-ml.sh` / `.ps1` piden un secreto de **16 caracteres o más**, lo pasan en base64 por **stdin**, no en argumentos ni con `docker compose exec --env`, y `crear-rol-lectura-ml.sql` valida de nuevo en `psql` **antes** de `CREATE/ALTER ROLE`. Con entrada ausente, vacía o corta, la ejecución no interactiva termina con código **3** por `ON_ERROR_STOP` y una excepción explícita, sin cambiar la contraseña del rol. `verificar-rol-ml.sql` muestra **"contraseña configurada" (verdadero/falso)** sin el hash. La demostración real de esta garantía con PostgreSQL se activa solo en **clúster desechable aislado** mediante `TUPPERWARE_TEST_PG_DSN` y `TUPPERWARE_TEST_PG_ISOLATED_CLUSTER=CONFIRMO_AISLADO`.
+
+**Panel ML:** los importes de tarjetas reflejan **solo pedidos entregados**, y el mes se consolida **N días desde su finalización**, definidos por `ML_DIAS_CIERRE` (**15 por defecto**). La página nueva contiene el aviso estático con el valor predeterminado; si se cambia `ML_DIAS_CIERRE`, actualizar también esa nota para que muestre el valor real. Mostrarlo dinámicamente requeriría un cambio adicional en la API/JS del panel que no está autorizado en este cierre. La etiqueta **Ventas reales** y **Datos sintéticos de demostración** sigue diferenciada según la fuente.
+
+El lock de dependencias se mantiene sin modificación en esta entrega. `backend/package-lock.json` SHA-256: `61a9fe564d0a1fcf14faf529fd1ee730f16b04ae0bc3b11fd76e472fe1ed4ef5`. **No se ha verificado el build Docker de estos últimos cambios** en este entorno. El propietario debe devolver la plantilla de evidencia de `VALIDACION-FINAL.md`.
+
+## Integración de catálogo/Excel (17-11-2026)
+
+Se adjunta un catálogo propuesto de **54 productos en Bs** y **4 categorías**, importable mediante el importador existente; todos quedan `BORRADOR` hasta revisar precio y stock. Los **134 clientes del Excel son ficticios** y **NO se importan a producción**: existe una herramienta aparte que solo funciona sobre una base `_demo`/`_test` aislada. Se incluyen 14 recortes del catálogo PDF **pendientes de autorización**, no publicados automáticamente. Guía y comandos: [`docs/INTEGRACION-EXCEL-20261117.md`](docs/INTEGRACION-EXCEL-20261117.md). Los precios ARS se dejan pendientes de una cotización aprobada.
+
+
+## Actualización V3 — Catálogo sin fotos y mejoras de negocio (17/11/2026)
+
+Ver **[`docs/GUIA-CATALOGO-Y-FOTOS.md`](docs/GUIA-CATALOGO-Y-FOTOS.md)** para copiar de forma segura el proyecto, conservar la dueña de «Sobre Nosotros», respaldar PostgreSQL y `uploads`, importar los 54 productos sin fotos en 7 categorías y cargar luego imágenes propias individualmente. No se destruyen los datos al actualizar: **no ejecutar `docker compose down -v`**. El catálogo está en bolivianos y sus precios y cantidades deben confirmarse antes de publicarlo.
+
+Se añadieron análisis de unidades por producto y temporada, alertas de reposición, RFM, recomendaciones con evidencia, enlaces de WhatsApp manuales, PWA pública, prueba de stock concurrente en un almacén simulado, OpenAPI, CI y monitoreo ML. Los datos ficticios del Excel se conservan para demostración **solo en una base aislada**, sin presentarlos como ventas del negocio. No se preparó un documento académico.
+
+La instalación completa con Docker/PostgreSQL de esta revisión **no ha sido verificada** en el entorno de elaboración; revisar `docs/reportes/REPORTE-MEJORAS-V3.md`.

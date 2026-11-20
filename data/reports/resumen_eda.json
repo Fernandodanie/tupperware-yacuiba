@@ -1,0 +1,69 @@
+{
+  "origen": "datos_sinteticos",
+  "periodo_inicio": "2023-11",
+  "periodo_fin": "2026-10",
+  "clientes_registrados": 320,
+  "clientes_compradores": 298,
+  "productos": 36,
+  "pedidos": 2650,
+  "lineas": 4770,
+  "total_ventas_bs": 555159.58,
+  "promedio_mensual_bs": 15421.1,
+  "diciembre_vs_promedio_pct": 43.54,
+  "fuerza_estacional_stl": 0.948,
+  "clientes_recompra_pct": 66.11,
+  "numero_productos_pareto_80pct": 24,
+  "clusters_rfm": 2,
+  "siluetas_k": {
+    "2": 0.5242,
+    "3": 0.4149,
+    "4": 0.4373,
+    "5": 0.4054
+  },
+  "baseline_origenes": 12,
+  "baseline_mae_bs": 2944.29,
+  "baseline_rmse_bs": 3337.75,
+  "baseline_smape_pct": 17.91,
+  "horizonte_recomendado_meses": 6,
+  "temporadas": {
+    "normal": {
+      "ventas_mensuales_promedio_bs": 13275.11,
+      "vs_promedio_pct": -13.92,
+      "ticket_promedio_bs": 214.72
+    },
+    "dia_del_padre": {
+      "ventas_mensuales_promedio_bs": 15741.07,
+      "vs_promedio_pct": 2.07,
+      "ticket_promedio_bs": 200.94
+    },
+    "regreso_a_clases": {
+      "ventas_mensuales_promedio_bs": 16362.83,
+      "vs_promedio_pct": 6.11,
+      "ticket_promedio_bs": 193.64
+    },
+    "navidad": {
+      "ventas_mensuales_promedio_bs": 19467.65,
+      "vs_promedio_pct": 26.24,
+      "ticket_promedio_bs": 207.35
+    },
+    "dia_de_la_madre": {
+      "ventas_mensuales_promedio_bs": 21088.23,
+      "vs_promedio_pct": 36.75,
+      "ticket_promedio_bs": 206.12
+    }
+  },
+  "conteos_canal_lineas": {
+    "whatsapp": 3619,
+    "presencial": 1095,
+    "web": 56
+  },
+  "correcciones": {
+    "duplicado_exacto": 48,
+    "fecha_formato": 48,
+    "total_incorrecto": 24,
+    "zona_vacia": 6,
+    "categoria_variante": 4,
+    "cantidad_atipica": 4,
+    "precio_atipico": 4
+  }
+}

@@ -1,14 +1,75 @@
-node_modules/
+# Dependencias, secretos y configuración local
+**/node_modules/
 .env
-/.env.test
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
 
-# Database files (ignore DBs and journal files anywhere under prisma)
-prisma/dev.db
-prisma/test.db
-prisma/**/*.db
-*.db-journal
-
-uploads/
-
-/generated/prisma
+# Bases de datos, respaldos y ficheros de bloqueo SQLite (ninguno en git)
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite3
+*.bak
+*.db3
+**/backups/
 backups/
+
+# Imágenes y archivos dinámicos fuera de Git; se guardan en un volumen
+uploads/
+**/uploads/
+
+# Estado temporal, pruebas y herramientas locales
+*.log
+*.pid
+*.tmp
+*.temp
+*.swp
+*.pyc
+**/__pycache__/
+.pytest_cache/
+coverage/
+backups/
+*.dump
+*.sql.gz
+jest-*-output.txt
+jest-output.json
+jest-report.json
+jest-results.json
+out.txt
+temp_*
+.DS_Store
+Thumbs.db
+
+backend/scripts/legacy/
+
+**/node_modules
+node_modules
+
+# Excluir los artefactos v1 identificados en la revisión (sin borrarlos del origen).
+tmp_*
+**/tmp_*
+**/test_auth.js
+exports/
+**/exports/
+backend/test_*.png
+backend/test_*.json
+**/.pytest_cache/
+
+# Datos privados, importaciones de defensa y scripts locales
+importaciones/
+**/importaciones/
+auditoria_qa_resultados.json
+activar-entorno-*.ps1
+ml_models/
+**/ml_models/
+*.zip
+*.tar
+*.tar.gz
+*.dump
+*.dump.*
+docker-compose.test.yml
+.env.test

@@ -1,0 +1,47 @@
+# Producción: usar SOLO con -f docker-compose.yml -f docker-compose.prod.yml.
+# Requiere Docker Compose v2.24+ para !reset. Nunca cargar override de desarrollo.
+services:
+  db:
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.0
+  backend:
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    environment:
+      NODE_ENV: production
+      TRUST_PROXY: "2" # Caddy -> Nginx -> Express
+      CORS_ORIGIN: https://${DOMAIN:?Configurar DOMAIN}
+  frontend:
+    restart: unless-stopped
+    ports: !reset []
+    mem_limit: 160m
+    cpus: 0.5
+  ml-service:
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.5
+  caddy:
+    image: caddy:2.8.4-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Configurar DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      frontend:
+        condition: service_healthy
+    networks:
+      - privada
+    mem_limit: 160m
+    cpus: 0.5
+volumes:
+  caddy_data:
+  caddy_config:

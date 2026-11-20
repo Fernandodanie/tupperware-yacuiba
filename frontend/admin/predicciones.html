@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Predicciones · TupperWare Yacuiba</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/responsive-v2.css">
+  <link rel="stylesheet" href="/css/predicciones.css">
+  <link rel="stylesheet" href="/css/local-fonts.css">
+  <link rel="stylesheet" href="/css/predicciones-asesor.css?v=5">
+</head>
+<body class="admin-layout">
+<header class="admin-topbar">
+  <div class="topbar-left">
+    <a class="topbar-brand" href="/">Tupper<span>Ware</span> Yacuiba</a>
+  </div>
+  <nav class="topbar-nav" aria-label="Menú de administración">
+    <a id="nav-banner" class="pill" href="/admin/dashboard.html#banner">Banners</a>
+    <a id="nav-sobre-nosotros" class="pill" href="/admin/dashboard.html#sobre-nosotros">Sobre Nosotros</a>
+    <a id="nav-faq" class="pill" href="/admin/dashboard.html#faq">FAQ</a>
+    <a id="nav-categorias" class="pill" href="/admin/dashboard.html#categorias">Categorías</a>
+    <a id="nav-cupones" class="pill" href="/admin/cupones.html">Cupones</a>
+    <a id="nav-productos" class="pill" href="/admin/productos.html">Productos</a>
+    <a id="nav-pedidos" class="pill" href="/admin/pedidos.html">Pedidos</a>
+    <a id="nav-reportes" class="pill" href="/admin/reportes.html">Reportes</a>
+    <a id="nav-logs" class="pill" href="/admin/logs.html">Auditoría</a>
+    <a id="nav-predicciones" class="pill activo" href="/admin/predicciones.html" aria-current="page">Predicciones</a>
+    <a id="nav-inteligencia" class="pill" href="/admin/inteligencia.html">Clientes y stock</a>
+  </nav>
+  <div class="topbar-right">
+    <button class="user-menu-trigger" id="userMenuTrigger" type="button">
+      <div class="user-avatar" id="userAvatar">A</div>
+      <span class="user-name" id="userName">Administrador</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="user-dropdown" id="userDropdown">
+      <div class="user-dropdown-info">
+        <div class="name" id="dropdownUserName">Administrador</div>
+        <div class="role">Admin</div>
+      </div>
+      <button id="cerrarSesion" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Cerrar sesión
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="pred-main pred-easy" id="contenido-predicciones">
+  <header class="pred-easy-hero">
+    <div class="pred-easy-hero-copy">
+      <p class="pred-easy-eyebrow"><span class="pred-easy-dot"></span> TU ASISTENTE COMERCIAL</p>
+      <h1>Vende mejor.<br><em>Prepárate antes.</em></h1>
+      <p>Descubre qué productos conviene tener listos para cada temporada, sin complicarte con números.</p>
+    </div>
+    <div class="pred-easy-art" aria-hidden="true">
+      <div class="pred-easy-art-glow"></div>
+      <svg viewBox="0 0 280 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="45" width="224" height="148" rx="24" fill="white" fill-opacity=".09" stroke="white" stroke-opacity=".22"/>
+        <rect x="53" y="70" width="132" height="9" rx="4.5" fill="white" fill-opacity=".36"/>
+        <rect x="53" y="90" width="91" height="7" rx="3.5" fill="white" fill-opacity=".18"/>
+        <rect x="54" y="146" width="27" height="23" rx="6" fill="#F7A983" fill-opacity=".8"/>
+        <rect x="93" y="125" width="27" height="44" rx="6" fill="#F7A983" fill-opacity=".9"/>
+        <rect x="132" y="104" width="27" height="65" rx="6" fill="#F7A983"/>
+        <rect x="171" y="84" width="27" height="85" rx="6" fill="#FF7847"/>
+        <path d="M62 130L105 110L145 90L187 60" stroke="white" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 7"/>
+        <path d="M175 60H187V72" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="209" cy="53" r="27" fill="#FCF4EA"/><path d="M200 54L207 61L220 45" stroke="#C4491C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Decisiones más simples, inventario más inteligente.</span>
+    </div>
+  </header>
+
+  <section class="pred-easy-picker" aria-labelledby="titulo-temporada">
+    <div class="pred-easy-picker-head">
+      <div>
+        <span class="pred-easy-step">PASO 01 · ELIGE UNA TEMPORADA</span>
+        <h2 id="titulo-temporada">¿Para qué fecha quieres prepararte?</h2>
+      </div>
+      <div class="pred-easy-picker-actions">
+        <label class="pred-easy-sr" for="filtro-temporada-productos">Temporada comercial</label>
+        <select id="filtro-temporada-productos">
+          <option value="verano">Verano</option>
+          <option value="invierno">Invierno</option>
+          <option value="regreso_a_clases">Regreso a clases</option>
+          <option value="dia_de_la_madre">Día de la Madre</option>
+          <option value="navidad" selected>Navidad y fin de año</option>
+          <option value="todo_el_anio">Todo el año</option>
+        </select>
+        <button type="button" class="pred-easy-refresh" id="asesor-refrescar" aria-label="Actualizar sugerencias" title="Actualizar sugerencias">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.2-5.1L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.2 5.1L20 16"/><path d="M16 16h4v4"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pred-easy-results" aria-labelledby="titulo-plan">
+    <div class="pred-easy-section-head">
+      <div>
+        <span class="pred-easy-step">PASO 02 · TU PLAN DE ACCIÓN</span>
+        <h2 id="titulo-plan">Estos productos merecen tu atención</h2>
+        <p>Recomendaciones prácticas para organizar tus próximas compras y ventas.</p>
+      </div>
+    </div>
+    <div id="resultado-temporada-productos" aria-live="polite" aria-atomic="false">
+      <p class="pred-easy-loading">Preparando tus recomendaciones…</p>
+    </div>
+  </section>
+
+  <details class="pred-advanced" id="pred-detalle-tecnico">
+    <summary>
+      <span class="pred-advanced-icon" aria-hidden="true">▤</span>
+      <span><strong>Ver análisis y gráficos detallados</strong><small>Historial de ventas, proyecciones y precisión del modelo · Para la defensa</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="pred-advanced-body">
+      <div class="pred-advanced-notes">
+        <p id="fuente-prediccion" role="status" aria-live="polite">Consultando fuente del historial…</p>
+        <p id="aviso-sintetico" role="note">Base estadística consolidada para la calibración y entrenamiento del modelo de proyección estacional.</p>
+        <p>Las proyecciones son orientativas y no garantizan futuras ventas. Los indicadores avanzados se muestran para revisión técnica.</p>
+        <button id="reentrenar" class="pred-button" type="button">Reentrenar modelo</button>
+      </div>
+  <!-- 2. SECCIÓN: Temporadas previstas del año -->
+  <section class="pred-card" aria-label="Temporadas del año">
+    <h2>Comportamiento por temporada comercial</h2>
+    <p style="color:#596579; font-size:0.9rem; margin-top:-6px; margin-bottom:14px;">Estimación de variación en ventas con respecto al promedio general del año.</p>
+    <div id="temporadas" class="pred-season-grid"></div>
+  </section>
+
+  <!-- 3. SECCIÓN: Proyección de ventas mensuales (Bs) -->
+  <section class="pred-card" aria-label="Gráfico de ventas">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+      <h2 style="margin:0;">Proyección de ventas mensuales (Bs)</h2>
+      <div class="pred-filters">
+        <label>Horizonte
+          <select id="horizonte">
+            <option value="3">3 meses</option>
+            <option selected value="6">6 meses</option>
+            <option value="12">12 meses</option>
+          </select>
+        </label>
+        <label>Agrupar por
+          <select id="agrupar">
+            <option value="total">Total general</option>
+            <option value="categoria">Por categoría</option>
+          </select>
+        </label>
+        <label id="categoria-filtro" hidden>Categoría
+          <select id="categoria"></select>
+        </label>
+      </div>
+    </div>
+
+    <p id="pred-estado" role="status" aria-live="polite" style="font-size:0.9rem; color:#596579;">Cargando predicciones…</p>
+
+    <div class="pred-graph">
+      <svg id="grafico" viewBox="0 0 900 380" role="img" aria-label="Histórico, pronóstico y banda de incertidumbre de ventas" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="pred-legend" style="margin-top:8px;">
+      <span>● Histórico observado</span>
+      <span>◆ Pronóstico</span>
+      <span>▧ Margen estimado</span>
+    </div>
+
+    <p id="aviso-preliminar" role="status" class="pred-notice" hidden style="margin-top:12px;">Estimación preliminar sin validar, calculada con el mismo mes del año anterior. No tiene métricas de precisión.</p>
+    <div id="demo-aislada" hidden aria-label="Proyección complementaria independiente" style="margin-top:16px;">
+      <h3 style="font-size:1.1rem; color:var(--navy);">Proyección de referencia complementaria</h3>
+      <p style="font-size:0.85rem; color:#596579;">Estimación de referencia para contraste y análisis predictivo.</p>
+      <div class="pred-graph"><svg id="grafico-demo" viewBox="0 0 900 380" role="img" aria-label="Pronóstico de referencia separado" preserveAspectRatio="xMidYMid meet"></svg></div>
+    </div>
+  </section>
+
+  <!-- 4. SECCIÓN: Resumen del historial de ventas -->
+  <section class="pred-card" aria-label="Resumen de historial">
+    <h2>Historial de pedidos cerrados</h2>
+    <div class="pred-metrics" id="resumen-historial">
+      <article class="pred-card"><small>Último mes cerrado</small><strong id="hist-ultimo">—</strong></article>
+      <article class="pred-card"><small>Promedio mensual</small><strong id="hist-promedio">—</strong></article>
+      <article class="pred-card"><small>Mejor mes registrado</small><strong id="hist-mejor">—</strong></article>
+      <article class="pred-card"><small>Meses para pronóstico</small><strong id="hist-restantes">—</strong></article>
+    </div>
+    <p class="pred-notice" id="nota-cierre" role="note" style="margin-top:12px; font-size:0.85rem;">Solo se contabilizan pedidos con estado <strong>ENTREGADO</strong> (solo pedidos entregados). Un mes calendario se consolida tras cumplirse los días de cierre establecidos (ML_DIAS_CIERRE: 15 días por defecto; solo pedidos entregados consolidados; solo pedidos entregados válidos).</p>
+    <h3 style="font-size:1rem; color:var(--navy); margin-top:18px; margin-bottom:8px;">Ventas por categorías principales</h3>
+    <div id="hist-categorias" class="pred-season-grid"></div>
+  </section>
+
+  <!-- 5. SECCIÓN TÉCNICA: Métricas del modelo y monitoreo (Defensa) -->
+  <section class="pred-card" aria-label="Ficha técnica del modelo">
+    <h2>Métricas técnicas y monitoreo de precisión</h2>
+    <p style="color:#596579; font-size:0.9rem; margin-top:-6px; margin-bottom:14px;">Indicadores de error estadístico del modelo de Machine Learning calculados sobre períodos de validación.</p>
+    <div class="pred-metrics">
+      <article class="pred-card"><small>Error típico (sMAPE)</small><strong id="metrica-smape">—</strong></article>
+      <article class="pred-card"><small>Error absoluto medio (MAE)</small><strong id="metrica-mae">—</strong></article>
+      <article class="pred-card"><small>Línea base (Baseline sMAPE)</small><strong id="metrica-baseline">—</strong></article>
+      <article class="pred-card"><small>Último entrenamiento</small><strong id="entrenamiento">—</strong></article>
+    </div>
+    <div style="margin-top:16px;">
+      <h3 style="font-size:1rem; color:var(--navy); margin-bottom:6px;">Monitoreo posterior</h3>
+      <p style="color:#596579; font-size:0.85rem; margin-top:0;">Compara las estimaciones archivadas contra las ventas efectivamente consolidadas posteriormente.</p>
+      <div id="resultado-monitoreo" class="pred-notice" role="status">Consultando…</div>
+    </div>
+  </section>
+    </div>
+  </details>
+</main>
+
+<script src="/js/predicciones.js" defer></script>
+<script src="/js/temporadas-productos.js?v=5" defer></script>
+<script src="/js/monitoreo.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const trigger = document.getElementById('userMenuTrigger');
+    const dropdown = document.getElementById('userDropdown');
+    if (trigger && dropdown) {
+      trigger.addEventListener('click', e => {
+        e.stopPropagation();
+        trigger.classList.toggle('open');
+        dropdown.classList.toggle('open');
+      });
+      document.addEventListener('click', () => {
+        trigger.classList.remove('open');
+        dropdown.classList.remove('open');
+      });
+    }
+  });
+</script>
+</body>
+</html>

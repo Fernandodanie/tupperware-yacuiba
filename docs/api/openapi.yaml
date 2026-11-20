@@ -1,0 +1,97 @@
+openapi: 3.0.3
+info:
+  title: TupperWare Yacuiba — API principal
+  version: 2.3.0
+  description: >
+    Contratos principales. Las rutas administrativas requieren un JWT de ADMIN,
+    las de clientes un JWT CLIENTE. Este documento no sustituye la validación real del servidor.
+servers:
+  - url: /api
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      properties:
+        error: {type: string}
+paths:
+  /health:
+    get:
+      summary: Salud del backend
+      responses:
+        '200': {description: Servicio disponible}
+  /categorias:
+    get:
+      summary: Categorías disponibles
+      responses:
+        '200': {description: Categorías y conteos}
+  /productos:
+    get:
+      summary: Catálogo de artículos activos
+      parameters:
+        - in: query
+          name: categoriaId
+          schema: {type: integer}
+      responses:
+        '200': {description: Productos en Bs y fotos opcionales}
+  /productos/{id}/fotos:
+    post:
+      summary: Subir fotografías persistentes de un producto
+      security: [{bearerAuth: []}]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: {type: integer}
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                fotos:
+                  type: array
+                  items: {type: string, format: binary}
+      responses:
+        '201': {description: Fotografías guardadas}
+        '400': {description: Imagen inválida}
+  /auth/admin/login:
+    post:
+      summary: Acceso de administradores
+      responses:
+        '200': {description: Sesión de administrador}
+        '401': {description: Credenciales inválidas}
+        '429': {description: Intentos excesivos}
+  /auth/cliente/login:
+    post:
+      summary: Acceso de clientes
+      responses:
+        '200': {description: Sesión de cliente}
+        '401': {description: Credenciales inválidas}
+  /pedidos:
+    post:
+      summary: Crear pedido con reserva atómica de stock
+      security: [{bearerAuth: []}]
+      responses:
+        '201': {description: Pedido creado}
+        '400': {description: Stock insuficiente o datos inválidos}
+  /admin/inteligencia/clientes:
+    get:
+      summary: Segmentos RFM de clientes
+      security: [{bearerAuth: []}]
+      responses:
+        '200': {description: Segmentación calculada con pedidos entregados}
+  /admin/predicciones/productos:
+    get:
+      summary: Tendencias de unidades por producto y temporada
+      security: [{bearerAuth: []}]
+      parameters:
+        - in: query
+          name: temporada
+          schema: {type: string, enum: [verano, invierno, navidad, regreso_a_clases, dia_de_la_madre, todo_el_anio]}
+      responses:
+        '200': {description: Análisis real o sintético, fuente señalada}

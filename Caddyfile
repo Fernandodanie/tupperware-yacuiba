@@ -1,0 +1,8 @@
+# Certificados Let's Encrypt/ZeroSSL automáticos al resolver DOMAIN hacia este servidor.
+{$DOMAIN} {
+    encode zstd gzip
+    reverse_proxy frontend:80
+    header {
+        Strict-Transport-Security "max-age=300"
+    }
+}

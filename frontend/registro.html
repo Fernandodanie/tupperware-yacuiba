@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Registro - Clientes</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/responsive-v2.css">
+  <link rel="stylesheet" href="/css/local-fonts.css">
+</head>
+<body>
+  <main class="container" style="max-width:520px;padding:28px;margin:36px auto;">
+    <h1>Crear cuenta</h1>
+    <form id="regForm" novalidate>
+      <div class="campo" id="grupo-nombre">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" />
+        <div class="error-msg" id="err-nombre"></div>
+      </div>
+
+      <div class="campo" id="grupo-telefono">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" inputmode="numeric" pattern="\d*" />
+        <div class="error-msg" id="err-telefono"></div>
+      </div>
+
+      <div class="campo" id="grupo-password">
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" />
+        <div class="error-msg" id="err-password"></div>
+      </div>
+
+      <div class="campo" id="grupo-password2">
+        <label for="password2">Confirmar contraseña</label>
+        <input id="password2" name="password2" type="password" />
+        <div class="error-msg" id="err-password2"></div>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center;margin-top:16px;">
+        <button class="btn btn-primario" id="regBtn">Crear cuenta</button>
+        <a href="/cliente-login.html" class="link">Ya tengo cuenta</a>
+      </div>
+
+      <div id="alerta" class="alerta" style="margin-top:16px;"></div>
+    </form>
+
+    <!-- Modal código de recuperación tras registro -->
+    <div id="modalCodigoRegistro" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+      <div style="background:#fff; border-radius:18px; padding:28px 24px; max-width:440px; width:100%; box-shadow:0 20px 40px rgba(0,0,0,0.2); text-align:center;">
+        <div style="width:52px; height:52px; border-radius:50%; background:#ECFDF5; color:#10B981; display:inline-flex; align-items:center; justify-content:center; margin-bottom:12px;">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 style="font-size:1.35rem; color:#1A2E4A; margin:0 0 6px;">¡Cuenta creada con éxito!</h2>
+        <p style="font-size:0.88rem; color:#64748B; margin:0 0 16px; line-height:1.4;">
+          Guarda tu código personal de recuperación. Si olvidas tu contraseña, lo necesitarás para recuperar el acceso a tu cuenta.
+        </p>
+        <div style="background:#F8FAFC; border:2px dashed #CBD5E1; border-radius:12px; padding:14px; margin-bottom:16px;">
+          <strong id="regCodigoTexto" style="font-family:monospace; font-size:1.25rem; letter-spacing:2px; color:#1A2E4A; display:block; margin-bottom:8px;">TW-XXXX-XXXX-XXXX</strong>
+          <button type="button" class="btn btn-secondary" id="btnCopiarCodigoReg" style="padding:6px 14px; font-size:0.85rem;">Copiar código</button>
+        </div>
+        <button type="button" class="btn btn-primario" id="btnContinuarReg" style="width:100%;">Continuar a la tienda</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script>
+    const form = document.getElementById('regForm')
+    const alertaEl = document.getElementById('alerta')
+    const regBtn = document.getElementById('regBtn')
+
+    function limpiarErrores() {
+      document.querySelectorAll('.campo').forEach(g => g.classList.remove('error'))
+      document.querySelectorAll('.error-msg').forEach(e => e.textContent = '')
+      alertaEl.className = 'alerta'
+      alertaEl.innerHTML = ''
+    }
+
+    function mostrarAlerta(msg, tipo = 'error') {
+      alertaEl.textContent = msg
+      alertaEl.className = `alerta show alerta-${tipo}`
+      if (tipo === 'exito') setTimeout(() => { alertaEl.className = 'alerta'; alertaEl.innerHTML = ''; }, 2200)
+    }
+
+    function validar() {
+      limpiarErrores()
+      let ok = true
+      const nombre = document.getElementById('nombre').value.trim()
+      const tel = document.getElementById('telefono').value.trim()
+      const pass = document.getElementById('password').value
+      const pass2 = document.getElementById('password2').value
+
+      if (!nombre) { document.getElementById('grupo-nombre').classList.add('error'); document.getElementById('err-nombre').textContent = 'Nombre requerido'; ok = false }
+      if (!tel) { document.getElementById('grupo-telefono').classList.add('error'); document.getElementById('err-telefono').textContent = 'Teléfono requerido'; ok = false }
+      else if (!/^\d{6,15}$/.test(tel)) { document.getElementById('grupo-telefono').classList.add('error'); document.getElementById('err-telefono').textContent = 'Teléfono inválido'; ok = false }
+
+      if (!pass) { document.getElementById('grupo-password').classList.add('error'); document.getElementById('err-password').textContent = 'Contraseña requerida'; ok = false }
+      else if (pass.length < 8) { document.getElementById('grupo-password').classList.add('error'); document.getElementById('err-password').textContent = 'Mínimo 8 caracteres'; ok = false }
+      else if (!/\d/.test(pass)) { document.getElementById('grupo-password').classList.add('error'); document.getElementById('err-password').textContent = 'Debe contener al menos un número'; ok = false }
+
+      if (pass !== pass2) { document.getElementById('grupo-password2').classList.add('error'); document.getElementById('err-password2').textContent = 'Las contraseñas no coinciden'; ok = false }
+
+      return ok
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault()
+      if (!validar()) return
+      regBtn.disabled = true
+      regBtn.textContent = 'Creando...'
+      try {
+        const res = await api.auth.registro({ nombre: document.getElementById('nombre').value.trim(), telefono: document.getElementById('telefono').value.trim(), password: document.getElementById('password').value })
+        if (res && res.token) {
+          if (res.codigoRecuperacion) {
+            document.getElementById('regCodigoTexto').textContent = res.codigoRecuperacion
+            const modal = document.getElementById('modalCodigoRegistro')
+            modal.style.display = 'flex'
+
+            document.getElementById('btnCopiarCodigoReg').onclick = () => {
+              navigator.clipboard.writeText(res.codigoRecuperacion).then(() => {
+                const b = document.getElementById('btnCopiarCodigoReg')
+                b.textContent = '¡Copiado!'
+                setTimeout(() => b.textContent = 'Copiar código', 2000)
+              })
+            }
+
+            document.getElementById('btnContinuarReg').onclick = () => {
+              window.location.href = '/'
+            }
+          } else {
+            mostrarAlerta('Cuenta creada. Redirigiendo...', 'exito')
+            setTimeout(() => window.location.href = '/', 700)
+          }
+        }
+      } catch (err) {
+        mostrarAlerta(err.message || 'Error al crear cuenta')
+        regBtn.disabled = false
+        regBtn.textContent = 'Crear cuenta'
+      }
+    })
+  </script>
+</body>
+</html>

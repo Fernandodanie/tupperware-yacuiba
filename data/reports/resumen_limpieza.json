@@ -1,0 +1,17 @@
+{
+  "detectados": 138,
+  "corregidos": 138,
+  "por_tipo": {
+    "cantidad_atipica": 4,
+    "categoria_variante": 4,
+    "duplicado_exacto": 48,
+    "fecha_formato": 48,
+    "precio_atipico": 4,
+    "total_incorrecto": 24,
+    "zona_vacia": 6
+  },
+  "ventas_raw": 4826,
+  "ventas_processed": 4770,
+  "lineas_excluidas_por_atipicos": 8,
+  "politica_atipicos": "excluir_linea"
+}

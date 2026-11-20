@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Recuperar acceso · TupperWare Yacuiba</title>
+    <meta name="description" content="Recuperá el acceso a tu cuenta de TupperWare Yacuiba usando tu código personal de recuperación.">
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/home.css">
+
+    <style>
+        :root {
+            --coral: #E8501A;
+            --coral-soft: rgba(232, 80, 26, 0.08);
+            --navy: #1A2E4A;
+            --navy-soft: #F0F3F7;
+            --cream: #FDFAF6;
+            --white: #ffffff;
+            --text: #1E293B;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+            --border-light: #F3F4F6;
+            --success: #10B981;
+            --success-soft: #ECFDF5;
+            --error: #EF4444;
+            --error-soft: #FEF2F2;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 999px;
+            --shadow-card: 0 1px 3px rgba(26, 46, 74, 0.06), 0 1px 2px rgba(26, 46, 74, 0.04);
+            --shadow-elevated: 0 8px 24px rgba(26, 46, 74, 0.08), 0 2px 6px rgba(26, 46, 74, 0.04);
+            --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--cream);
+            background-image:
+                radial-gradient(circle at 6% 0%, rgba(232, 80, 26, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 94% 20%, rgba(26, 46, 74, 0.04) 0%, transparent 50%);
+            font-family: var(--font-ui);
+            color: var(--text);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-header {
+            text-align: center;
+            padding: 32px 20px 16px;
+        }
+        .login-header a {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .login-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.4rem;
+            color: var(--navy);
+            letter-spacing: -0.3px;
+        }
+        .login-logo svg {
+            color: var(--coral);
+            flex-shrink: 0;
+        }
+        .login-logo span {
+            color: var(--coral);
+            font-weight: 700;
+        }
+
+        .login-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 36px 32px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: var(--shadow-elevated);
+            border: 1px solid var(--border-light);
+        }
+
+        .login-card h1 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--navy);
+            margin: 0 0 8px 0;
+            text-align: center;
+        }
+
+        .login-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 0 0 24px 0;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .campo {
+            margin-bottom: 18px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .campo input:focus {
+            outline: none;
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px var(--coral-soft);
+        }
+
+        .campo.error input {
+            border-color: var(--error);
+            background-color: var(--error-soft);
+        }
+
+        .error-msg {
+            color: var(--error);
+            font-size: 0.8rem;
+            margin-top: 4px;
+            min-height: 16px;
+        }
+
+        .alerta {
+            display: none;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            margin-top: 16px;
+            line-height: 1.4;
+        }
+
+        .alerta.show {
+            display: block;
+        }
+
+        .alerta-error {
+            background-color: var(--error-soft);
+            color: var(--error);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .alerta-exito {
+            background-color: var(--success-soft);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-primario {
+            width: 100%;
+            background: linear-gradient(135deg, #E8501A, #D04414);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 13px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn-primario:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(232, 80, 26, 0.25);
+        }
+
+        .btn-primario:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .timer-badge {
+            background: #FEF3C7;
+            border: 1px solid #FDE68A;
+            color: #92400E;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .code-display {
+            background: #F8FAFC;
+            border: 2px dashed #CBD5E1;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            text-align: center;
+            margin: 16px 0;
+        }
+
+        .code-display-value {
+            font-family: monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .btn-copiar {
+            background: #E2E8F0;
+            border: none;
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        .btn-copiar:hover {
+            background: #CBD5E1;
+        }
+
+        .login-footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .login-footer a {
+            color: var(--coral);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+    <link rel="stylesheet" href="/css/responsive-v2.css">
+    <link rel="stylesheet" href="/css/local-fonts.css">
+</head>
+<body>
+
+    <header class="login-header">
+        <a href="/" class="login-logo">
+            <svg viewBox="0 0 28 28" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h20l-2 14H6L4 7z"/>
+                <path d="M4 7L3 4"/>
+                <path d="M10 11v6"/>
+                <path d="M14 11v6"/>
+                <path d="M18 11v6"/>
+            </svg>
+            <span>Tupper</span>Ware Yacuiba
+        </a>
+    </header>
+
+    <div class="login-wrapper">
+        <main class="login-card">
+
+            <!-- PASO 1: VERIFICAR TELÉFONO Y CÓDIGO PERSONAL -->
+            <div id="paso1">
+                <h1>Recuperar cuenta</h1>
+                <p class="login-subtitle">Ingresá tu número de teléfono y tu código de recuperación (tu código personal de respaldo o el código temporal de 15 min emitido por la distribuidora)</p>
+
+                <form id="formPaso1" novalidate>
+                    <div class="campo" id="grupo-tel">
+                        <label for="recTelefono">Número de teléfono</label>
+                        <input id="recTelefono" type="tel" placeholder="Ej: 71234567" autocomplete="tel">
+                        <div class="error-msg" id="err-recTelefono"></div>
+                    </div>
+
+                    <div class="campo" id="grupo-codigo">
+                        <label for="recCodigo">Código personal de recuperación</label>
+                        <input id="recCodigo" type="text" placeholder="TW-XXXX-XXXX-XXXX" autocomplete="off" style="font-family: monospace; letter-spacing: 1px;">
+                        <div class="error-msg" id="err-recCodigo"></div>
+                    </div>
+
+                    <button type="submit" class="btn-primario" id="btnVerificarCodigo">
+                        Verificar código
+                    </button>
+
+                    <div id="alertaPaso1" class="alerta"></div>
+                </form>
+            </div>
+
+            <!-- PASO 2: DEFINIR NUEVA CONTRASEÑA (10 MINUTOS) -->
+            <div id="paso2" style="display: none;">
+                <h1>Nueva contraseña</h1>
+                <p class="login-subtitle">Tu código fue validado. Establecé tu nueva contraseña segura.</p>
+
+                <div class="timer-badge">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span>Autorización temporal activa: <strong id="countdown">10:00</strong> restantes</span>
+                </div>
+
+                <form id="formPaso2" novalidate>
+                    <div class="campo" id="grupo-pwd">
+                        <label for="recPwdNuevo">Nueva contraseña</label>
+                        <input id="recPwdNuevo" type="password" placeholder="Al menos 8 caracteres (letras y números)" autocomplete="new-password">
+                        <div class="error-msg" id="err-recPwdNuevo"></div>
+                    </div>
+
+                    <div class="campo" id="grupo-pwd2">
+                        <label for="recPwdConfirm">Confirmar nueva contraseña</label>
+                        <input id="recPwdConfirm" type="password" placeholder="Repite tu nueva contraseña" autocomplete="new-password">
+                        <div class="error-msg" id="err-recPwdConfirm"></div>
+                    </div>
+
+                    <button type="submit" class="btn-primario" id="btnRestablecer">
+                        Guardar nueva contraseña
+                    </button>
+
+                    <div id="alertaPaso2" class="alerta"></div>
+                </form>
+            </div>
+
+            <!-- PASO 3: ÉXITO Y NUEVO CÓDIGO DE RESPALDO -->
+            <div id="paso3" style="display: none; text-align: center;">
+                <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--success-soft); color: var(--success); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </div>
+                <h1>¡Contraseña restablecida!</h1>
+                <p class="login-subtitle" style="margin-bottom: 12px;">Tu contraseña se actualizó correctamente y tus sesiones anteriores fueron cerradas por seguridad.</p>
+
+                <div class="code-display">
+                    <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 6px;">TU NUEVO CÓDIGO DE RECUPERACIÓN</span>
+                    <strong class="code-display-value" id="nuevoCodigoValor">TW-XXXX-XXXX-XXXX</strong>
+                    <button type="button" class="btn-copiar" id="btnCopiarNuevoCodigo">Copiar código</button>
+                    <div style="font-size: 0.75rem; color: #64748B; margin-top: 8px;">Guárdalo en un lugar seguro. Solo se muestra una vez.</div>
+                </div>
+
+                <a href="/cliente-login.html" class="btn-primario" style="text-decoration: none; margin-top: 16px;">
+                    Iniciar sesión ahora
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="login-footer">
+        ¿Recordaste tu contraseña? <a href="/cliente-login.html">Iniciar sesión</a>
+    </footer>
+
+    <script src="/js/api.js"></script>
+    <script>
+        let tokenResetGlobal = null;
+        let timerInterval = null;
+        let segundosRestantes = 600;
+
+        function mostrarAlerta(elId, msg, tipo = 'error') {
+            const el = document.getElementById(elId);
+            el.textContent = msg;
+            el.className = `alerta show alerta-${tipo}`;
+        }
+
+        function limpiarAlertas() {
+            document.querySelectorAll('.alerta').forEach(a => {
+                a.className = 'alerta';
+                a.textContent = '';
+            });
+            document.querySelectorAll('.campo').forEach(c => c.classList.remove('error'));
+            document.querySelectorAll('.error-msg').forEach(m => m.textContent = '');
+        }
+
+        // Paso 1: Enviar verificación
+        document.getElementById('formPaso1').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            limpiarAlertas();
+
+            const telefono = document.getElementById('recTelefono').value.trim();
+            const codigo = document.getElementById('recCodigo').value.trim();
+            let valido = true;
+
+            if (!telefono || !/^\d{6,15}$/.test(telefono)) {
+                document.getElementById('grupo-tel').classList.add('error');
+                document.getElementById('err-recTelefono').textContent = 'Ingresa un teléfono válido (6 a 15 dígitos)';
+                valido = false;
+            }
+
+            if (!codigo) {
+                document.getElementById('grupo-codigo').classList.add('error');
+                document.getElementById('err-recCodigo').textContent = 'Ingresa tu código de recuperación';
+                valido = false;
+            }
+
+            if (!valido) return;
+
+            const btn = document.getElementById('btnVerificarCodigo');
+            btn.disabled = true;
+            btn.textContent = 'Verificando...';
+
+            try {
+                const res = await api.post('/api/auth/recuperar/verificar', {
+                    telefono,
+                    codigoRecuperacion: codigo
+                });
+
+                if (res && res.tokenReset) {
+                    tokenResetGlobal = res.tokenReset;
+                    document.getElementById('paso1').style.display = 'none';
+                    document.getElementById('paso2').style.display = 'block';
+                    iniciarTimer(res.expiraEnMinutos ? res.expiraEnMinutos * 60 : 600);
+                }
+            } catch (err) {
+                mostrarAlerta('alertaPaso1', err.message || 'Datos de recuperación incorrectos o código no válido');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Verificar código';
+            }
+        });
+
+        function iniciarTimer(segundos) {
+            segundosRestantes = segundos;
+            const timerEl = document.getElementById('countdown');
+            clearInterval(timerInterval);
+
+            timerInterval = setInterval(() => {
+                segundosRestantes--;
+                if (segundosRestantes <= 0) {
+                    clearInterval(timerInterval);
+                    timerEl.textContent = '00:00 (Expirado)';
+                    document.getElementById('btnRestablecer').disabled = true;
+                    mostrarAlerta('alertaPaso2', 'El tiempo de autorización ha expirado (10 min). Por favor solicita una nueva verificación.');
+                    return;
+                }
+                const m = Math.floor(segundosRestantes / 60);
+                const s = segundosRestantes % 60;
+                timerEl.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Paso 2: Guardar nueva contraseña
+        document.getElementById('formPaso2').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            limpiarAlertas();
+
+            const p1 = document.getElementById('recPwdNuevo').value;
+            const p2 = document.getElementById('recPwdConfirm').value;
+            let valido = true;
+
+            if (!p1 || p1.length < 8 || !/\d/.test(p1) || !/[A-Za-z]/.test(p1)) {
+                document.getElementById('grupo-pwd').classList.add('error');
+                document.getElementById('err-recPwdNuevo').textContent = 'La contraseña debe tener al menos 8 caracteres, con letras y números';
+                valido = false;
+            }
+
+            if (p1 !== p2) {
+                document.getElementById('grupo-pwd2').classList.add('error');
+                document.getElementById('err-recPwdConfirm').textContent = 'Las contraseñas no coinciden';
+                valido = false;
+            }
+
+            if (!valido) return;
+
+            const btn = document.getElementById('btnRestablecer');
+            btn.disabled = true;
+            btn.textContent = 'Guardando...';
+
+            try {
+                const res = await api.post('/api/auth/recuperar/restablecer', {
+                    tokenReset: tokenResetGlobal,
+                    passwordNuevo: p1,
+                    confirmacionPassword: p2
+                });
+
+                if (res && res.ok) {
+                    clearInterval(timerInterval);
+                    document.getElementById('paso2').style.display = 'none';
+                    document.getElementById('paso3').style.display = 'block';
+                    if (res.nuevoCodigoRecuperacion) {
+                        document.getElementById('nuevoCodigoValor').textContent = res.nuevoCodigoRecuperacion;
+                    }
+                }
+            } catch (err) {
+                mostrarAlerta('alertaPaso2', err.message || 'Error al restablecer contraseña');
+                btn.disabled = false;
+                btn.textContent = 'Guardar nueva contraseña';
+            }
+        });
+
+        // Copiar nuevo código
+        document.getElementById('btnCopiarNuevoCodigo')?.addEventListener('click', () => {
+            const val = document.getElementById('nuevoCodigoValor').textContent;
+            navigator.clipboard.writeText(val).then(() => {
+                const b = document.getElementById('btnCopiarNuevoCodigo');
+                b.textContent = '¡Copiado!';
+                setTimeout(() => b.textContent = 'Copiar código', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

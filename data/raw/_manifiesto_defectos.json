@@ -1,0 +1,1249 @@
+{
+  "origen": "100% sintetico",
+  "semilla": 42,
+  "cantidad_defectos": 138,
+  "defectos": [
+    {
+      "defecto_id": "D00001",
+      "tipo": "zona_vacia",
+      "archivo": "clientes.csv",
+      "registro_id": "100039",
+      "campo": "zona",
+      "valor_original": "Zona Sur",
+      "valor_alterado": ""
+    },
+    {
+      "defecto_id": "D00002",
+      "tipo": "zona_vacia",
+      "archivo": "clientes.csv",
+      "registro_id": "100287",
+      "campo": "zona",
+      "valor_original": "Otra",
+      "valor_alterado": ""
+    },
+    {
+      "defecto_id": "D00003",
+      "tipo": "zona_vacia",
+      "archivo": "clientes.csv",
+      "registro_id": "100115",
+      "campo": "zona",
+      "valor_original": "Zona Sur",
+      "valor_alterado": ""
+    },
+    {
+      "defecto_id": "D00004",
+      "tipo": "zona_vacia",
+      "archivo": "clientes.csv",
+      "registro_id": "100320",
+      "campo": "zona",
+      "valor_original": "Centro",
+      "valor_alterado": ""
+    },
+    {
+      "defecto_id": "D00005",
+      "tipo": "zona_vacia",
+      "archivo": "clientes.csv",
+      "registro_id": "100177",
+      "campo": "zona",
+      "valor_original": "Centro",
+      "valor_alterado": ""
+    },
+    {
+      "defecto_id": "D00006",
+      "tipo": "zona_vacia",
+      "archivo": "clientes.csv",
+      "registro_id": "100083",
+      "campo": "zona",
+      "valor_original": "Zona Este",
+      "valor_alterado": ""
+    },
+    {
+      "defecto_id": "D00007",
+      "tipo": "categoria_variante",
+      "archivo": "productos.csv",
+      "registro_id": "100021",
+      "campo": "categoria",
+      "valor_original": "loncheras",
+      "valor_alterado": " loncheras"
+    },
+    {
+      "defecto_id": "D00008",
+      "tipo": "categoria_variante",
+      "archivo": "productos.csv",
+      "registro_id": "100009",
+      "campo": "categoria",
+      "valor_original": "conservacion",
+      "valor_alterado": " conservacion"
+    },
+    {
+      "defecto_id": "D00009",
+      "tipo": "categoria_variante",
+      "archivo": "productos.csv",
+      "registro_id": "100024",
+      "campo": "categoria",
+      "valor_original": "botellas",
+      "valor_alterado": "BOTELLAS "
+    },
+    {
+      "defecto_id": "D00010",
+      "tipo": "categoria_variante",
+      "archivo": "productos.csv",
+      "registro_id": "100010",
+      "campo": "categoria",
+      "valor_original": "cocina",
+      "valor_alterado": "COCINA "
+    },
+    {
+      "defecto_id": "D00011",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "100506",
+      "campo": "fecha",
+      "valor_original": "2024-02-01",
+      "valor_alterado": "01/02/2024"
+    },
+    {
+      "defecto_id": "D00012",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "103713",
+      "campo": "fecha",
+      "valor_original": "2026-03-03",
+      "valor_alterado": "03/03/2026"
+    },
+    {
+      "defecto_id": "D00013",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "104339",
+      "campo": "fecha",
+      "valor_original": "2026-07-07",
+      "valor_alterado": "07/07/2026"
+    },
+    {
+      "defecto_id": "D00014",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "104102",
+      "campo": "fecha",
+      "valor_original": "2026-05-01",
+      "valor_alterado": "01/05/2026"
+    },
+    {
+      "defecto_id": "D00015",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101344",
+      "campo": "fecha",
+      "valor_original": "2024-10-10",
+      "valor_alterado": "10/10/2024"
+    },
+    {
+      "defecto_id": "D00016",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "100609",
+      "campo": "fecha",
+      "valor_original": "2024-03-23",
+      "valor_alterado": "23/03/2024"
+    },
+    {
+      "defecto_id": "D00017",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "103231",
+      "campo": "fecha",
+      "valor_original": "2025-12-08",
+      "valor_alterado": "08/12/2025"
+    },
+    {
+      "defecto_id": "D00018",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "102567",
+      "campo": "fecha",
+      "valor_original": "2025-07-07",
+      "valor_alterado": "07/07/2025"
+    },
+    {
+      "defecto_id": "D00019",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "100789",
+      "campo": "fecha",
+      "valor_original": "2024-05-17",
+      "valor_alterado": "17/05/2024"
+    },
+    {
+      "defecto_id": "D00020",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "100550",
+      "campo": "fecha",
+      "valor_original": "2024-03-26",
+      "valor_alterado": "26/03/2024"
+    },
+    {
+      "defecto_id": "D00021",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101516",
+      "campo": "fecha",
+      "valor_original": "2024-11-02",
+      "valor_alterado": "02/11/2024"
+    },
+    {
+      "defecto_id": "D00022",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "100759",
+      "campo": "fecha",
+      "valor_original": "2024-05-06",
+      "valor_alterado": "06/05/2024"
+    },
+    {
+      "defecto_id": "D00023",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "102453",
+      "campo": "fecha",
+      "valor_original": "2025-06-03",
+      "valor_alterado": "03/06/2025"
+    },
+    {
+      "defecto_id": "D00024",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "103066",
+      "campo": "fecha",
+      "valor_original": "2025-11-06",
+      "valor_alterado": "06/11/2025"
+    },
+    {
+      "defecto_id": "D00025",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "104026",
+      "campo": "fecha",
+      "valor_original": "2026-05-26",
+      "valor_alterado": "26/05/2026"
+    },
+    {
+      "defecto_id": "D00026",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "102420",
+      "campo": "fecha",
+      "valor_original": "2025-05-19",
+      "valor_alterado": "19/05/2025"
+    },
+    {
+      "defecto_id": "D00027",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "102424",
+      "campo": "fecha",
+      "valor_original": "2025-05-31",
+      "valor_alterado": "31/05/2025"
+    },
+    {
+      "defecto_id": "D00028",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "102619",
+      "campo": "fecha",
+      "valor_original": "2025-07-03",
+      "valor_alterado": "03/07/2025"
+    },
+    {
+      "defecto_id": "D00029",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101221",
+      "campo": "fecha",
+      "valor_original": "2024-09-27",
+      "valor_alterado": "27/09/2024"
+    },
+    {
+      "defecto_id": "D00030",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "100492",
+      "campo": "fecha",
+      "valor_original": "2024-02-17",
+      "valor_alterado": "17/02/2024"
+    },
+    {
+      "defecto_id": "D00031",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101676",
+      "campo": "fecha",
+      "valor_original": "2024-12-08",
+      "valor_alterado": "08/12/2024"
+    },
+    {
+      "defecto_id": "D00032",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "100331",
+      "campo": "fecha",
+      "valor_original": "2024-01-03",
+      "valor_alterado": "03/01/2024"
+    },
+    {
+      "defecto_id": "D00033",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101111",
+      "campo": "fecha",
+      "valor_original": "2024-07-27",
+      "valor_alterado": "27/07/2024"
+    },
+    {
+      "defecto_id": "D00034",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "103880",
+      "campo": "fecha",
+      "valor_original": "2026-04-24",
+      "valor_alterado": "24/04/2026"
+    },
+    {
+      "defecto_id": "D00035",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "103160",
+      "campo": "fecha",
+      "valor_original": "2025-11-22",
+      "valor_alterado": "22/11/2025"
+    },
+    {
+      "defecto_id": "D00036",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "102147",
+      "campo": "fecha",
+      "valor_original": "2025-03-05",
+      "valor_alterado": "05/03/2025"
+    },
+    {
+      "defecto_id": "D00037",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "103795",
+      "campo": "fecha",
+      "valor_original": "2026-03-03",
+      "valor_alterado": "03/03/2026"
+    },
+    {
+      "defecto_id": "D00038",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101659",
+      "campo": "fecha",
+      "valor_original": "2024-12-28",
+      "valor_alterado": "28/12/2024"
+    },
+    {
+      "defecto_id": "D00039",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "100211",
+      "campo": "fecha",
+      "valor_original": "2023-12-12",
+      "valor_alterado": "12/12/2023"
+    },
+    {
+      "defecto_id": "D00040",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "104202",
+      "campo": "fecha",
+      "valor_original": "2026-06-05",
+      "valor_alterado": "05/06/2026"
+    },
+    {
+      "defecto_id": "D00041",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "104481",
+      "campo": "fecha",
+      "valor_original": "2026-08-28",
+      "valor_alterado": "28/08/2026"
+    },
+    {
+      "defecto_id": "D00042",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101160",
+      "campo": "fecha",
+      "valor_original": "2024-08-19",
+      "valor_alterado": "19/08/2024"
+    },
+    {
+      "defecto_id": "D00043",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "102460",
+      "campo": "fecha",
+      "valor_original": "2025-06-11",
+      "valor_alterado": "11/06/2025"
+    },
+    {
+      "defecto_id": "D00044",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "100465",
+      "campo": "fecha",
+      "valor_original": "2024-02-12",
+      "valor_alterado": "12/02/2024"
+    },
+    {
+      "defecto_id": "D00045",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101545",
+      "campo": "fecha",
+      "valor_original": "2024-11-25",
+      "valor_alterado": "25/11/2024"
+    },
+    {
+      "defecto_id": "D00046",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "102969",
+      "campo": "fecha",
+      "valor_original": "2025-10-21",
+      "valor_alterado": "21/10/2025"
+    },
+    {
+      "defecto_id": "D00047",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101983",
+      "campo": "fecha",
+      "valor_original": "2025-02-23",
+      "valor_alterado": "23/02/2025"
+    },
+    {
+      "defecto_id": "D00048",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101412",
+      "campo": "fecha",
+      "valor_original": "2024-10-08",
+      "valor_alterado": "08/10/2024"
+    },
+    {
+      "defecto_id": "D00049",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "100751",
+      "campo": "fecha",
+      "valor_original": "2024-05-12",
+      "valor_alterado": "12/05/2024"
+    },
+    {
+      "defecto_id": "D00050",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101381",
+      "campo": "fecha",
+      "valor_original": "2024-10-07",
+      "valor_alterado": "07/10/2024"
+    },
+    {
+      "defecto_id": "D00051",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "102331",
+      "campo": "fecha",
+      "valor_original": "2025-05-03",
+      "valor_alterado": "03/05/2025"
+    },
+    {
+      "defecto_id": "D00052",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "102341",
+      "campo": "fecha",
+      "valor_original": "2025-05-24",
+      "valor_alterado": "24/05/2025"
+    },
+    {
+      "defecto_id": "D00053",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "100079",
+      "campo": "fecha",
+      "valor_original": "2023-11-27",
+      "valor_alterado": "27/11/2023"
+    },
+    {
+      "defecto_id": "D00054",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101417",
+      "campo": "fecha",
+      "valor_original": "2024-10-03",
+      "valor_alterado": "03/10/2024"
+    },
+    {
+      "defecto_id": "D00055",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "104774",
+      "campo": "fecha",
+      "valor_original": "2026-10-21",
+      "valor_alterado": "21/10/2026"
+    },
+    {
+      "defecto_id": "D00056",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101641",
+      "campo": "fecha",
+      "valor_original": "2024-12-27",
+      "valor_alterado": "27/12/2024"
+    },
+    {
+      "defecto_id": "D00057",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "103576",
+      "campo": "fecha",
+      "valor_original": "2026-02-09",
+      "valor_alterado": "09/02/2026"
+    },
+    {
+      "defecto_id": "D00058",
+      "tipo": "fecha_formato",
+      "archivo": "ventas.csv",
+      "registro_id": "101914",
+      "campo": "fecha",
+      "valor_original": "2025-02-19",
+      "valor_alterado": "19/02/2025"
+    },
+    {
+      "defecto_id": "D00059",
+      "tipo": "cantidad_atipica",
+      "archivo": "ventas.csv",
+      "registro_id": "102373",
+      "campo": "cantidad",
+      "valor_original": "1",
+      "valor_alterado": "50"
+    },
+    {
+      "defecto_id": "D00060",
+      "tipo": "cantidad_atipica",
+      "archivo": "ventas.csv",
+      "registro_id": "100181",
+      "campo": "cantidad",
+      "valor_original": "1",
+      "valor_alterado": "50"
+    },
+    {
+      "defecto_id": "D00061",
+      "tipo": "cantidad_atipica",
+      "archivo": "ventas.csv",
+      "registro_id": "104718",
+      "campo": "cantidad",
+      "valor_original": "1",
+      "valor_alterado": "50"
+    },
+    {
+      "defecto_id": "D00062",
+      "tipo": "cantidad_atipica",
+      "archivo": "ventas.csv",
+      "registro_id": "102053",
+      "campo": "cantidad",
+      "valor_original": "1",
+      "valor_alterado": "50"
+    },
+    {
+      "defecto_id": "D00063",
+      "tipo": "precio_atipico",
+      "archivo": "ventas.csv",
+      "registro_id": "100740",
+      "campo": "precio_unitario_bs",
+      "valor_original": "105.57",
+      "valor_alterado": "1055.70"
+    },
+    {
+      "defecto_id": "D00064",
+      "tipo": "precio_atipico",
+      "archivo": "ventas.csv",
+      "registro_id": "101443",
+      "campo": "precio_unitario_bs",
+      "valor_original": "41.05",
+      "valor_alterado": "410.50"
+    },
+    {
+      "defecto_id": "D00065",
+      "tipo": "precio_atipico",
+      "archivo": "ventas.csv",
+      "registro_id": "100726",
+      "campo": "precio_unitario_bs",
+      "valor_original": "78.95",
+      "valor_alterado": "789.50"
+    },
+    {
+      "defecto_id": "D00066",
+      "tipo": "precio_atipico",
+      "archivo": "ventas.csv",
+      "registro_id": "104520",
+      "campo": "precio_unitario_bs",
+      "valor_original": "52.79",
+      "valor_alterado": "527.90"
+    },
+    {
+      "defecto_id": "D00067",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "100318",
+      "campo": "total_linea_bs",
+      "valor_original": "144.63",
+      "valor_alterado": "151.76"
+    },
+    {
+      "defecto_id": "D00068",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "102964",
+      "campo": "total_linea_bs",
+      "valor_original": "68.63",
+      "valor_alterado": "75.76"
+    },
+    {
+      "defecto_id": "D00069",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "101350",
+      "campo": "total_linea_bs",
+      "valor_original": "177.18",
+      "valor_alterado": "184.31"
+    },
+    {
+      "defecto_id": "D00070",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "102897",
+      "campo": "total_linea_bs",
+      "valor_original": "100.09",
+      "valor_alterado": "107.22"
+    },
+    {
+      "defecto_id": "D00071",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "103918",
+      "campo": "total_linea_bs",
+      "valor_original": "41.01",
+      "valor_alterado": "48.14"
+    },
+    {
+      "defecto_id": "D00072",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "104684",
+      "campo": "total_linea_bs",
+      "valor_original": "89.00",
+      "valor_alterado": "96.13"
+    },
+    {
+      "defecto_id": "D00073",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "102597",
+      "campo": "total_linea_bs",
+      "valor_original": "220.41",
+      "valor_alterado": "227.54"
+    },
+    {
+      "defecto_id": "D00074",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "104776",
+      "campo": "total_linea_bs",
+      "valor_original": "75.00",
+      "valor_alterado": "82.13"
+    },
+    {
+      "defecto_id": "D00075",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "104655",
+      "campo": "total_linea_bs",
+      "valor_original": "96.00",
+      "valor_alterado": "103.13"
+    },
+    {
+      "defecto_id": "D00076",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "100501",
+      "campo": "total_linea_bs",
+      "valor_original": "104.73",
+      "valor_alterado": "111.86"
+    },
+    {
+      "defecto_id": "D00077",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "100221",
+      "campo": "total_linea_bs",
+      "valor_original": "68.01",
+      "valor_alterado": "75.14"
+    },
+    {
+      "defecto_id": "D00078",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "102313",
+      "campo": "total_linea_bs",
+      "valor_original": "148.56",
+      "valor_alterado": "155.69"
+    },
+    {
+      "defecto_id": "D00079",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "103920",
+      "campo": "total_linea_bs",
+      "valor_original": "85.92",
+      "valor_alterado": "93.05"
+    },
+    {
+      "defecto_id": "D00080",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "102072",
+      "campo": "total_linea_bs",
+      "valor_original": "45.42",
+      "valor_alterado": "52.55"
+    },
+    {
+      "defecto_id": "D00081",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "101117",
+      "campo": "total_linea_bs",
+      "valor_original": "64.90",
+      "valor_alterado": "72.03"
+    },
+    {
+      "defecto_id": "D00082",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "101939",
+      "campo": "total_linea_bs",
+      "valor_original": "82.17",
+      "valor_alterado": "89.30"
+    },
+    {
+      "defecto_id": "D00083",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "101261",
+      "campo": "total_linea_bs",
+      "valor_original": "107.70",
+      "valor_alterado": "114.83"
+    },
+    {
+      "defecto_id": "D00084",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "102662",
+      "campo": "total_linea_bs",
+      "valor_original": "168.32",
+      "valor_alterado": "175.45"
+    },
+    {
+      "defecto_id": "D00085",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "102478",
+      "campo": "total_linea_bs",
+      "valor_original": "90.06",
+      "valor_alterado": "97.19"
+    },
+    {
+      "defecto_id": "D00086",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "103332",
+      "campo": "total_linea_bs",
+      "valor_original": "259.44",
+      "valor_alterado": "266.57"
+    },
+    {
+      "defecto_id": "D00087",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "100067",
+      "campo": "total_linea_bs",
+      "valor_original": "83.48",
+      "valor_alterado": "90.61"
+    },
+    {
+      "defecto_id": "D00088",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "100708",
+      "campo": "total_linea_bs",
+      "valor_original": "51.45",
+      "valor_alterado": "58.58"
+    },
+    {
+      "defecto_id": "D00089",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "104536",
+      "campo": "total_linea_bs",
+      "valor_original": "108.57",
+      "valor_alterado": "115.70"
+    },
+    {
+      "defecto_id": "D00090",
+      "tipo": "total_incorrecto",
+      "archivo": "ventas.csv",
+      "registro_id": "100713",
+      "campo": "total_linea_bs",
+      "valor_original": "85.16",
+      "valor_alterado": "92.29"
+    },
+    {
+      "defecto_id": "D00091",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "100953",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00092",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "101707",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00093",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "102530",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00094",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "101949",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00095",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "102189",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00096",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "104186",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00097",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "103064",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00098",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "103943",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00099",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "100575",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00100",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "101692",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00101",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "101792",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00102",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "103606",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00103",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "101472",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00104",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "103848",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00105",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "103565",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00106",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "104555",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00107",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "103470",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00108",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "100731",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00109",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "101554",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00110",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "104114",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00111",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "101999",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00112",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "102427",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00113",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "101073",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00114",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "100971",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00115",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "100975",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00116",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "101259",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00117",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "100217",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00118",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "101384",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00119",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "100723",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00120",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "101706",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00121",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "104187",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00122",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "100698",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00123",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "101870",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00124",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "100330",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00125",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "100775",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00126",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "102423",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00127",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "102553",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00128",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "104668",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00129",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "100287",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00130",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "101361",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00131",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "104379",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00132",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "100423",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00133",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "104631",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00134",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "104540",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00135",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "104400",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00136",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "100588",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00137",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "103172",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    },
+    {
+      "defecto_id": "D00138",
+      "tipo": "duplicado_exacto",
+      "archivo": "ventas.csv",
+      "registro_id": "103439",
+      "campo": "fila",
+      "valor_original": "una_ocurrencia",
+      "valor_alterado": "dos_ocurrencias"
+    }
+  ]
+}

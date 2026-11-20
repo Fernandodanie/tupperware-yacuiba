@@ -1,0 +1,159 @@
+.pred-main{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,40px);display:grid;gap:24px}
+.pred-hero{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+.pred-hero h1{font-family:var(--font-display);color:var(--navy);font-size:clamp(1.7rem,4vw,2.7rem)}
+.pred-hero p{color:#465366}.pred-hero .eyebrow{color:#993710;text-shadow:none}
+.pred-notice{background:#FFF2E9;color:#82340E;border-left:4px solid #A43A12;padding:14px;border-radius:8px}
+.pred-card{background:#fff;border:1px solid #e8e4dc;border-radius:16px;padding:clamp(14px,2vw,24px);min-width:0}
+.pred-card h2{font:600 1.25rem var(--font-display);color:var(--navy);margin-bottom:12px}
+.pred-button{background:#1A2E4A;color:white;border:0;border-radius:12px;padding:12px 20px;min-height:44px}
+.pred-button:disabled{opacity:.6;cursor:wait}
+.pred-filters{display:flex;gap:18px;flex-wrap:wrap}.pred-filters label{display:grid;gap:5px;color:#39485d;font-weight:600}
+.pred-filters select{min-height:44px;background:white;padding:8px 12px;border:1px solid #66758a;border-radius:9px;font-size:16px}
+.pred-graph{max-width:100%;overflow-x:auto}.pred-graph svg{display:block;width:100%;min-width:320px;height:auto;max-height:390px}
+.pred-legend{display:flex;gap:24px;flex-wrap:wrap;color:#39485d}.pred-legend span:nth-child(1){color:#1A2E4A}.pred-legend span:nth-child(2){color:#A43A12}
+.pred-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.pred-metrics small{display:block;color:#596579}.pred-metrics strong{font-size:1.4rem;color:#1A2E4A}
+.pred-season-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.pred-season-grid article{background:#fdfaf6;padding:16px;border-radius:12px;border:1px solid #e8e4dc}
+.pred-season-grid small{display:block;color:#596579}.pred-season-grid strong{display:block;color:#1A2E4A;font-size:1.2rem}
+@media(max-width:390px){.pred-main{padding:12px;gap:14px}.pred-graph svg{min-width:0}.pred-card{padding:12px}}
+.pred-filters [hidden] {display:none!important}
+#filtro-temporada-productos{max-width:100%;min-width:0;box-sizing:border-box}
+/* Productos por temporada: tarjetas fluidas sin imágenes ni recortes. */
+.tw-product-season-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:1rem;min-width:0}
+.tw-product-season-card{border:1px solid #dce3ec;background:#fff;padding:1.15rem;border-radius:14px;min-width:0;overflow-wrap:anywhere;display:grid;gap:.35rem}
+.tw-product-season-card h3{font-size:1rem;color:#1A2E4A;margin:0}
+.tw-product-season-card p{margin:0;color:#34465b;line-height:1.5}
+.tw-product-season-card small{color:#4b5970}
+.tw-product-season-card strong{color:#8c350f}
+.tw-stock-alert{padding:.25rem .6rem;border-radius:99px;background:#fff1e5;color:#8c350f;font-weight:700;width:max-content}
+.tw-client-table{border-collapse:collapse;width:100%;min-width:650px;margin-top:1rem}
+.tw-client-table th,.tw-client-table td{padding:.8rem;border-bottom:1px solid #dfe4eb;text-align:left;color:#1A2E4A;font-size:.9rem}
+.tw-client-table th{background:#f1f4f8}
+.tw-client-table a{color:#963814;text-decoration:underline}
+
+/* ==================== BADGES Y RESUMEN EJECUTIVO ==================== */
+.tw-badge-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  width: max-content;
+}
+.tw-badge-reforzar {
+  background: #FEE2E2;
+  color: #B91C1C;
+  border: 1px solid #FCA5A5;
+}
+.tw-badge-mantener {
+  background: #D1FAE5;
+  color: #047857;
+  border: 1px solid #6EE7B7;
+}
+.tw-badge-promover {
+  background: #FEF3C7;
+  color: #B45309;
+  border: 1px solid #FCD34D;
+}
+.tw-badge-rotacion {
+  background: #E0E7FF;
+  color: #3730A3;
+  border: 1px solid #A5B4FC;
+}
+
+/* Resumen Ejecutivo */
+.tw-exec-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.tw-exec-item {
+  background: #FDFAF6;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tw-exec-item span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6B7280;
+  font-weight: 600;
+}
+.tw-exec-item strong {
+  font-size: 1.15rem;
+  color: #1A2E4A;
+}
+.tw-exec-item small {
+  font-size: 0.8rem;
+  color: #4B5563;
+}
+.tw-card-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  padding: 3px 0;
+  border-bottom: 1px dashed #EEF2F6;
+}
+.tw-card-field-label {
+  color: #6B7280;
+  font-weight: 500;
+}
+.tw-card-field-value {
+  color: #1A2E4A;
+  font-weight: 600;
+}
+
+/* ==================== WHATSAPP & CLIENTES ==================== */
+.btn-whatsapp {
+  background: #25D366;
+  color: #ffffff !important;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none !important;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 2px 6px rgba(37, 211, 102, 0.3);
+  white-space: nowrap;
+}
+.btn-whatsapp:hover {
+  background: #1EBE5D;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
+}
+.btn-whatsapp svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+.badge-segmento {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.seg-campeones { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+.seg-leales { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+.seg-prometedores { background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; }
+.seg-riesgo { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+.seg-atencion { background: #FFF7ED; color: #C2410C; border: 1px solid #FFEDD5; }
+.seg-hibernando { background: #F3F4F6; color: #4B5563; border: 1px solid #E5E7EB; }

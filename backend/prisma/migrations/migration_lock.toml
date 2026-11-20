@@ -1,0 +1,2 @@
+# Archivo de bloqueo para las nuevas migraciones de PostgreSQL.
+provider = "postgresql"

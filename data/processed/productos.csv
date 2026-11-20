@@ -1,0 +1,37 @@
+producto_id,nombre,categoria,precio_bs
+100001,Recipiente hermético 500 ml,conservacion,42.00
+100002,Recipiente hermético 1 litro,conservacion,58.00
+100003,"Contenedor rectangular 1,5 litros",conservacion,72.00
+100004,Set de 3 recipientes herméticos,conservacion,158.00
+100005,Set de 5 conservadores modulares,conservacion,245.00
+100006,Conservador de cereales 2 litros,conservacion,88.00
+100007,Recipiente de congelador 1 litro,conservacion,62.00
+100008,Set de 6 envases pequeños,conservacion,122.00
+100009,Contenedor familiar 3 litros,conservacion,109.00
+100010,Jarra graduada 1 litro,cocina,59.00
+100011,Jarra con tapa 2 litros,cocina,82.00
+100012,"Bol para mezclar 1,5 litros",cocina,45.00
+100013,Bol para mezclar 3 litros,cocina,75.00
+100014,Set de cucharas medidoras,cocina,38.00
+100015,Organizador de especias 6 piezas,cocina,105.00
+100016,Escurridor compacto,cocina,89.00
+100017,Lonchera individual 650 ml,loncheras,65.00
+100018,Lonchera doble compartimento,loncheras,96.00
+100019,Lonchera infantil con separadores,loncheras,110.00
+100020,Set de lonchera y cubiertos,loncheras,135.00
+100021,Set de 3 recipientes escolares,loncheras,118.00
+100022,Contenedor para snack 300 ml,loncheras,28.00
+100023,"Lonchera con asa 1,2 litros",loncheras,108.00
+100024,Botella reutilizable 500 ml,botellas,49.00
+100025,Botella deportiva 750 ml,botellas,68.00
+100026,Botella infantil con pico 350 ml,botellas,53.00
+100027,Botella reutilizable 1 litro,botellas,82.00
+100028,"Botella multiuso 1,5 litros",botellas,96.00
+100029,Set de 2 botellas 600 ml,botellas,119.00
+100030,Botella con boquilla 600 ml,botellas,72.00
+100031,"Ensaladera con tapa 2,5 litros",servir,96.00
+100032,Fuente para servir ovalada,servir,115.00
+100033,Set de 4 vasos reutilizables,servir,89.00
+100034,Bandeja para aperitivos con tapa,servir,135.00
+100035,Plato para tortas con tapa,servir,165.00
+100036,"Jarra de mesa 1,5 litros",servir,78.00

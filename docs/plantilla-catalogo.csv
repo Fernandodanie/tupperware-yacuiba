@@ -1,0 +1,6 @@
+nombre,descripcion,precio,stock,categoria,estado,foto
+DEMO FICTICIO Recipiente A,Ejemplo inventado no disponible para venta,89.90,5,conservacion,BORRADOR,
+DEMO FICTICIO Utensilio B,Ejemplo inventado no disponible para venta,45.00,2,cocina,BORRADOR,
+DEMO FICTICIO Lonchera C,Ejemplo inventado no disponible para venta,120.00,3,loncheras,BORRADOR,
+DEMO FICTICIO Botella D,Ejemplo inventado no disponible para venta,65.50,1,botellas,BORRADOR,
+DEMO FICTICIO Bandeja E,Ejemplo inventado no disponible para venta,149.00,0,servir,BORRADOR,

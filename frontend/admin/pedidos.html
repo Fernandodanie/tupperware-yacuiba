@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos · TupperWare Yacuiba Admin</title>
+  <meta name="description" content="Gestión de pedidos — revisa y actualiza el estado de los pedidos recibidos." />
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <style>
+    /* =============================================
+       MEJORA VISUAL admin/pedidos.html
+       Reutiliza las variables ya definidas en main.css/admin.css
+       (--border, --white, --text, --text-soft, --error, etc.)
+       Solo se agregan clases nuevas y se reemplazan estilos
+       inline por clases. Ningún ID ni selector usado por el
+       JS fue modificado.
+    ============================================= */
+
+    .page-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .page-header .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #E8501A;
+      margin: 0 0 0.3rem;
+    }
+
+    .page-header h1 {
+      margin: 0 0 0.35rem;
+    }
+
+    .page-header p {
+      margin: 0;
+      color: var(--text-soft);
+    }
+
+    /* ── Toolbar de filtro ── */
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: var(--white);
+      padding: 1rem 1.25rem;
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-select {
+      min-width: 190px;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--white);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .filter-select:hover,
+    .filter-select:focus {
+      border-color: #E8501A;
+      outline: none;
+    }
+
+    .orders-count {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .orders-count strong {
+      color: var(--text);
+    }
+
+    /* ── Estados (chips) ── */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .status-chip::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .status-NUEVO {
+      background: rgba(62, 119, 255, 0.08);
+      color: #3e77ff;
+    }
+
+    .status-EN_PROCESO {
+      background: rgba(255, 178, 38, 0.12);
+      color: #d57d00;
+    }
+
+    .status-ENVIADO {
+      background: rgba(40, 167, 69, 0.12);
+      color: #217a34;
+    }
+
+    .status-ENTREGADO {
+      background: rgba(21, 128, 61, 0.12);
+      color: #166f3f;
+    }
+
+    .status-CANCELADO {
+      background: rgba(220, 53, 69, 0.12);
+      color: #b02a37;
+    }
+
+    /* ── Card de pedido ── */
+    .pedido-card {
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.1rem;
+      border-left: 4px solid var(--border);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .pedido-card:hover {
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    .pedido-card--NUEVO {
+      border-left-color: #3e77ff;
+    }
+
+    .pedido-card--EN_PROCESO {
+      border-left-color: #d57d00;
+    }
+
+    .pedido-card--ENVIADO {
+      border-left-color: #217a34;
+    }
+
+    .pedido-card--ENTREGADO {
+      border-left-color: #166f3f;
+    }
+
+    .pedido-card--CANCELADO {
+      border-left-color: #b02a37;
+      opacity: 0.82;
+    }
+
+    .pedido-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pedido-id {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 2px;
+    }
+
+    .pedido-fecha {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin: 0;
+    }
+
+    .pedido-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.15rem;
+      padding: 0.9rem 1rem;
+      background: rgba(0, 0, 0, 0.02);
+      border-radius: 12px;
+    }
+
+    .pedido-meta-grid div strong {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      margin-bottom: 3px;
+    }
+
+    .pedido-meta-grid div span {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .pedido-productos-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      margin: 0 0 0.6rem;
+    }
+
+    .pedido-productos-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .pedido-producto-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.9rem;
+      background: rgba(0, 0, 0, 0.02);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      gap: 0.75rem;
+    }
+
+    .pedido-producto-item .nombre {
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+    }
+
+    .pedido-producto-item .detalle {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .pedido-producto-item .subtotal {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .pedido-actions-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .pedido-actions-row .status-select {
+      flex: 1;
+      min-width: 180px;
+      padding: 0.78rem 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--white);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .pedido-actions-row .status-select:focus {
+      outline: none;
+      border-color: #E8501A;
+    }
+
+    .pedido-actions-row .btn {
+      white-space: nowrap;
+    }
+
+    .orders-empty,
+    .orders-error {
+      padding: 2.5rem 2rem;
+      text-align: center;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .orders-empty {
+      color: var(--text-soft);
+    }
+
+    .orders-error {
+      color: var(--error);
+    }
+
+    @media (max-width: 640px) {
+      .filter-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .filter-group {
+        justify-content: space-between;
+      }
+
+      .orders-count {
+        text-align: left;
+      }
+
+      .pedido-actions-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .pedido-actions-row .status-select {
+        min-width: 0;
+      }
+    }
+  </style>
+  <!-- Comprobación de sesión real para el panel: localStorage solo no es prueba de autenticación. -->
+  <script>
+    (() => {
+      const tokenAdmin = localStorage.getItem('admin_token');
+      const rolAdmin = localStorage.getItem('admin_rol');
+      if (!tokenAdmin || rolAdmin !== 'ADMIN') {
+        window.location.replace('/login.html');
+        return;
+      }
+      fetch('/api/auth/sesion', { headers: { Authorization: `Bearer ${tokenAdmin}` } })
+        .then(r => {
+          if (r.status === 401 || r.status === 403) {
+            localStorage.removeItem('admin_token');
+            localStorage.removeItem('admin_rol');
+            window.location.replace('/login.html');
+          }
+        })
+        .catch(() => { /* sin conexión: la API mantendrá las rutas protegidas */ });
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/responsive-v2.css">
+  <link rel="stylesheet" href="/css/local-fonts.css">
+</head>
+
+<body>
+  <div class="admin-layout">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <a href="/" class="topbar-brand">Tupper<span>Ware</span> Yacuiba</a>
+      </div>
+      <nav class="topbar-nav">
+        <a id="nav-banner" class="pill" href="/admin/dashboard.html#banner">Banners</a>
+        <a id="nav-sobre-nosotros" class="pill" href="/admin/dashboard.html#sobre-nosotros">Sobre Nosotros</a>
+        <a id="nav-faq" class="pill" href="/admin/dashboard.html#faq">FAQ</a>
+        <a id="nav-categorias" class="pill" href="/admin/dashboard.html#categorias">Categorías</a>
+        <a id="nav-cupones" class="pill" href="/admin/cupones.html">Cupones</a>
+        <a id="nav-productos" class="pill" href="/admin/productos.html">Productos</a>
+        <a id="nav-pedidos" class="pill activo" href="/admin/pedidos.html">Pedidos</a>
+        <a id="nav-reportes" class="pill" href="/admin/reportes.html">Reportes</a>
+        <a id="nav-logs" class="pill" href="/admin/logs.html">Auditoría</a>
+        <a id="nav-predicciones" class="pill" href="/admin/predicciones.html">Predicciones</a>
+        <a id="nav-inteligencia" class="pill" href="/admin/inteligencia.html">Clientes y stock</a>
+      </nav>
+      <div class="topbar-right">
+        <button class="user-menu-trigger" id="userMenuTrigger">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <span class="user-name" id="userName">Administrador</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="user-dropdown-info">
+            <div class="name" id="dropdownUserName">Administrador</div>
+            <div class="role">Admin</div>
+          </div>
+          <button id="logoutBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="admin-main">
+      <div class="admin-content">
+        <div class="page-header">
+          <p class="eyebrow">Administración</p>
+          <h1>Gestión de Pedidos</h1>
+          <p>Revisa los pedidos de clientes, filtra por estado y actualiza el seguimiento.</p>
+        </div>
+        <div class="filter-toolbar">
+          <div class="filter-group">
+            <select class="filter-select" id="filterEstado">
+              <option value="">Todos los estados</option>
+              <option value="NUEVO">NUEVO</option>
+              <option value="EN_PROCESO">EN_PROCESO</option>
+              <option value="ENVIADO">ENVIADO</option>
+              <option value="ENTREGADO">ENTREGADO</option>
+              <option value="CANCELADO">CANCELADO</option>
+            </select>
+            <button class="btn btn-primario btn-sm" id="refreshBtn">Actualizar pedidos</button>
+          </div>
+          <span class="orders-count" id="ordersCount"></span>
+        </div>
+        <div id="ordersContainer"></div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script>
+    // ────────────────────────────────────────────────
+    // LÓGICA FUNCIONAL 100% INTACTA
+    // No se modifican nombres de funciones, variables,
+    // IDs, ni los selectores de clase que el JS usa
+    // (.update-status-btn, .cancel-order-btn, .status-select).
+    // Solo se reemplazaron estilos inline por clases nuevas
+    // y se agregó un contador de resultados (ordersCount).
+    // ────────────────────────────────────────────────
+
+    function checkAuth() {
+      const token = localStorage.getItem('admin_token')
+      const rol = localStorage.getItem('admin_rol')
+      if (!token || rol !== 'ADMIN') {
+        window.location.href = '/login.html'
+        return false
+      }
+      return true
+    }
+
+    function showNotification(message, type = 'info') {
+      document.querySelectorAll('.admin-notification').forEach(n => n.remove())
+      const n = document.createElement('div')
+      n.className = `admin-notification ${type}`
+      n.innerHTML = `<span>${message}</span>`
+      document.body.appendChild(n)
+      setTimeout(() => n.remove(), 3000)
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString)
+      return date.toLocaleString('es-BO', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+    }
+
+    function getStatusBadge(estado) {
+      return `<span class="status-chip status-${estado}">${estado.replace('_', ' ')}</span>`
+    }
+
+    function getNextStatusOptions(current) {
+      const transitions = {
+        NUEVO: ['EN_PROCESO', 'CANCELADO'],
+        EN_PROCESO: ['ENVIADO', 'CANCELADO'],
+        ENVIADO: ['ENTREGADO'],
+        ENTREGADO: [],
+        CANCELADO: []
+      }
+      return transitions[current] || []
+    }
+
+    function renderOrders(orders) {
+      const container = document.getElementById('ordersContainer')
+      const filter = document.getElementById('filterEstado').value
+      const visibleOrders = filter ? orders.filter(o => o.estado === filter) : orders
+
+      // ── Agregado: contador de resultados en la toolbar ──
+      const ordersCountEl = document.getElementById('ordersCount')
+      if (ordersCountEl) {
+        ordersCountEl.innerHTML = `<strong>${visibleOrders.length}</strong> pedido${visibleOrders.length === 1 ? '' : 's'}${filter ? ' con este estado' : ' en total'}`
+      }
+
+      if (!visibleOrders.length) {
+        container.innerHTML = `<div class="orders-empty">No hay pedidos que coincidan con el filtro.</div>`
+        return
+      }
+
+      const rows = visibleOrders.map(order => {
+        const itemsHtml = order.items.map(item => `
+          <div class="pedido-producto-item">
+            <div>
+              <span class="nombre">${item.productoNombre} × ${item.cantidad}</span>
+              <span class="detalle">Precio unitario: Bs. ${item.precioUnitario.toFixed(2)}</span>
+            </div>
+            <span class="subtotal">Bs. ${item.subtotal.toFixed(2)}</span>
+          </div>`).join('')
+        const nextOptions = getNextStatusOptions(order.estado)
+        const optionsHtml = [`<option value="">Seleccionar</option>`, ...nextOptions.map(s => `<option value="${s}">${s}</option>`)].join('')
+        const canCancel = ['NUEVO', 'EN_PROCESO'].includes(order.estado)
+        const disableAction = nextOptions.length === 0
+        return `
+          <div class="pedido-card pedido-card--${order.estado}">
+            <div class="pedido-top">
+              <div>
+                <p class="pedido-id">Pedido #${order.id}</p>
+                <p class="pedido-fecha">Creado: ${formatDate(order.creadoEn)}</p>
+              </div>
+              ${getStatusBadge(order.estado)}
+            </div>
+
+            <div class="pedido-meta-grid">
+              <div><strong>Cliente</strong><span>${order.usuario.nombre}</span></div>
+              <div><strong>Teléfono</strong><span>${order.usuario.telefono}</span></div>
+              <div><strong>Total</strong><span>Bs. ${order.total.toFixed(2)}</span></div>
+              <div><strong>Dirección</strong><span>${order.direccion || 'No especificada'}</span></div>
+            </div>
+
+            <div class="pedido-whatsapp" style="margin:0 0 1.2rem">
+              <a class="btn btn-secondary btn-sm" rel="noopener noreferrer" target="_blank"
+                 href="https://wa.me/${String(order.usuario.telefono || '').replace(/\D/g, '').replace(/^(?!591)/, '591')}?text=${encodeURIComponent(`Hola ${order.usuario.nombre}, tu pedido #${order.id} de TupperWare Yacuiba está ${order.estado.replace('_', ' ').toLowerCase()}. ¡Gracias por tu compra!`)}">
+                <span aria-hidden="true">✉</span> Preparar aviso por WhatsApp
+              </a>
+              <small style="display:block;color:#526076;margin-top:.3rem">El aviso no se envía automáticamente.</small>
+            </div>
+
+            <p class="pedido-productos-title">Productos</p>
+            <div class="pedido-productos-list">${itemsHtml}</div>
+
+            <div class="pedido-actions-row">
+              <select class="status-select" data-pedido-id="${order.id}">
+                ${optionsHtml}
+              </select>
+              <button class="btn btn-primario btn-sm update-status-btn" data-pedido-id="${order.id}" ${disableAction ? 'disabled' : ''}>
+                Cambiar estado
+              </button>
+              ${canCancel ? `<button class="btn btn-secondary btn-sm cancel-order-btn" data-pedido-id="${order.id}" type="button">Cancelar</button>` : ''}
+            </div>
+          </div>`
+      }).join('')
+      container.innerHTML = rows
+      container.querySelectorAll('.update-status-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-pedido-id')
+          const select = document.querySelector(`.status-select[data-pedido-id="${id}"]`)
+          const nuevoEstado = select?.value
+          if (!nuevoEstado) {
+            showNotification('Selecciona un estado válido', 'error')
+            return
+          }
+          try {
+            await window.api.patch(`/api/pedidos/${id}/estado`, { estado: nuevoEstado })
+            showNotification('Estado del pedido actualizado', 'success')
+            loadOrders()
+          } catch (err) {
+            showNotification('Error: ' + err.message, 'error')
+          }
+        })
+      })
+
+      container.querySelectorAll('.cancel-order-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-pedido-id')
+          if (!window.confirm('¿Deseas cancelar este pedido?')) return
+          try {
+            await window.api.patch(`/api/pedidos/${id}/cancelar`, {})
+            showNotification('Pedido cancelado correctamente', 'success')
+            loadOrders()
+          } catch (err) {
+            showNotification('Error: ' + err.message, 'error')
+          }
+        })
+      })
+    }
+
+    async function loadOrders() {
+      try {
+        const response = await window.api.get('/api/pedidos')
+        renderOrders(response.pedidos || [])
+      } catch (err) {
+        document.getElementById('ordersContainer').innerHTML = `<div class="orders-error">No se pudieron cargar los pedidos. ${err.message}</div>`
+      }
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', loadOrders)
+    document.getElementById('filterEstado').addEventListener('change', loadOrders)
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('admin_token')
+      localStorage.removeItem('admin_rol')
+      window.location.href = '/login.html'
+    })
+    document.getElementById('userMenuTrigger').addEventListener('click', e => {
+      e.stopPropagation()
+      document.getElementById('userDropdown').classList.toggle('open')
+    })
+    document.addEventListener('click', () => {
+      document.getElementById('userDropdown').classList.remove('open')
+    })
+
+    if (checkAuth()) {
+      loadOrders()
+    }
+  </script>
+</body>
+
+</html>

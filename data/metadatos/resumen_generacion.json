@@ -1,0 +1,16 @@
+{
+  "semilla": 42,
+  "clientes": 320,
+  "productos": 36,
+  "pedidos": 2652,
+  "lineas_limpias": 4778,
+  "lineas_raw": 4826,
+  "defectos": 138,
+  "perfiles_asignados": {
+    "unico": 96,
+    "ocasional": 160,
+    "fiel": 64
+  },
+  "inicio": "2023-11-01",
+  "fin": "2026-10-31"
+}

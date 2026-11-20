@@ -1,0 +1,1086 @@
+{
+  "declaracion": "CATALOGO COMERCIAL DE DEMOSTRACION - TUPPERWARE YACUIBA V3",
+  "descripcion": "54 fichas comerciales publicables con fotos autorizadas. Cero datos personales.",
+  "categorias": [
+    "Botellas y termos",
+    "Cocina y microondas",
+    "Conservación y herméticos",
+    "Ecológicos y reutilizables",
+    "Loncheras y viandas",
+    "Mesa y bebidas",
+    "Organización y accesorios"
+  ],
+  "total_productos": 54,
+  "productos": [
+    {
+      "id_original": 1,
+      "nombre": "Set Ultrapro Cuadrado 3 Piezas",
+      "descripcion": "3 tamaños: 500ml, 1L y 1.8L",
+      "precio": 185.0,
+      "stock": 50,
+      "estado": "ACTIVO",
+      "categoria": "Cocina y microondas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/6f65c54f-3989-4b61-a019-dabfcd6d2840.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 2,
+      "nombre": "Fresh N Cook Grande",
+      "descripcion": "Apto microondas y freezer, 2.5L",
+      "precio": 220.0,
+      "stock": 8,
+      "estado": "ACTIVO",
+      "categoria": "Cocina y microondas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/405d7ee5-1f84-47fa-aa77-c1f03ddc6668.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 3,
+      "nombre": "Botella Eco Tupper 750ml",
+      "descripcion": "Material reciclado, sin BPA",
+      "precio": 95.0,
+      "stock": 24,
+      "estado": "ACTIVO",
+      "categoria": "Botellas y termos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/d1845f80-2ea0-4df3-b5b1-4178ae4f644a.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 4,
+      "nombre": "Organizador Modular FridgeSmart",
+      "descripcion": "Ideal para verduras y frutas",
+      "precio": 140.0,
+      "stock": 15,
+      "estado": "ACTIVO",
+      "categoria": "Organización y accesorios",
+      "fotos": [
+        {
+          "url": "/uploads/productos/6f220307-09da-43d4-a7f5-ca94ba737fdd.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 5,
+      "nombre": "Jarra Aguamatic 2L",
+      "descripcion": "Dosificador integrado en la tapa",
+      "precio": 165.0,
+      "stock": 10,
+      "estado": "ACTIVO",
+      "categoria": "Mesa y bebidas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/50a99d51-ca11-4272-9113-2ae15795f98d.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 6,
+      "nombre": "Set Táper Redondos Clásicos x4",
+      "descripcion": "Tapas herméticas, apilables",
+      "precio": 130.0,
+      "stock": 20,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/27c9ada4-ed55-4d33-8cd4-c82e7df14396.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 7,
+      "nombre": "Ensaladera Rally con Tapa",
+      "descripcion": "3.5L, tapa hermética",
+      "precio": 175.0,
+      "stock": 9,
+      "estado": "ACTIVO",
+      "categoria": "Mesa y bebidas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/28ac6e20-428b-48f8-858e-9f8a5a8899a6.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 8,
+      "nombre": "Contenedor MicroPro Grill",
+      "descripcion": "Apto microondas, función grill",
+      "precio": 195.0,
+      "stock": 7,
+      "estado": "ACTIVO",
+      "categoria": "Cocina y microondas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/be09f854-b3ac-456b-91b2-0f6c63a924e4.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 9,
+      "nombre": "Set Especieros Condimenta x6",
+      "descripcion": "Dosificador de una sola mano",
+      "precio": 110.0,
+      "stock": 14,
+      "estado": "ACTIVO",
+      "categoria": "Organización y accesorios",
+      "fotos": [
+        {
+          "url": "/uploads/productos/0b2752b4-28af-4f26-a39f-e8c373f952a4.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 10,
+      "nombre": "Vaso Eco Tupper 470ml x2",
+      "descripcion": "Pack de 2 unidades",
+      "precio": 85.0,
+      "stock": 30,
+      "estado": "ACTIVO",
+      "categoria": "Botellas y termos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/f8f71540-3d9b-4f8f-afd9-0f99f61817dc.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/e2e0160f-e791-4b1d-b002-5b72ed30de30.webp",
+          "orden": 1
+        }
+      ]
+    },
+    {
+      "id_original": 11,
+      "nombre": "Basic Line Cuadrado Grande",
+      "descripcion": "2.3L, uso diario",
+      "precio": 120.0,
+      "stock": 18,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/ac203415-6f27-4d91-8509-3eaaee21b25f.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 12,
+      "nombre": "Sandwichera Cool",
+      "descripcion": "Ideal para loncheras escolares",
+      "precio": 75.0,
+      "stock": 22,
+      "estado": "ACTIVO",
+      "categoria": "Loncheras y viandas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/2b32b8b0-19a2-48e6-8f92-f6371b9aad4e.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 13,
+      "nombre": "Set Contenedores Freezer x3",
+      "descripcion": "Resistentes a bajas temperaturas",
+      "precio": 150.0,
+      "stock": 11,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/29c123e5-783d-41ce-a53f-f8564002b151.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 14,
+      "nombre": "Colador Multiuso",
+      "descripcion": "Doble malla, mango ergonómico",
+      "precio": 65.0,
+      "stock": 15,
+      "estado": "ACTIVO",
+      "categoria": "Cocina y microondas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/1eaad204-1bca-4bd1-a2df-89d562ef3911.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 15,
+      "nombre": "Tazón Batidor con Tapa",
+      "descripcion": "2L, base antideslizante",
+      "precio": 145.0,
+      "stock": 6,
+      "estado": "ACTIVO",
+      "categoria": "Cocina y microondas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/84c85ab2-4ec2-4ff3-ba21-b8e6f3a92555.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 16,
+      "nombre": "Set Modular Cuadrado 4 Piezas",
+      "descripcion": "Sistema modular apilable",
+      "precio": 160.0,
+      "stock": 13,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/fbe291a4-5be5-4e56-b5c8-1809a67dd3b3.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 17,
+      "nombre": "Ultrapro Redondo Grande",
+      "descripcion": "Apto horno, microondas y freezer",
+      "precio": 175.0,
+      "stock": 9,
+      "estado": "ACTIVO",
+      "categoria": "Cocina y microondas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/d9347dd2-1960-4f98-b364-3f56499ad27d.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 18,
+      "nombre": "Termo Eco Tupper 500ml",
+      "descripcion": "Mantiene la temperatura hasta 6 horas",
+      "precio": 110.0,
+      "stock": 18,
+      "estado": "ACTIVO",
+      "categoria": "Botellas y termos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/5e374d2d-87ba-42bd-a7bc-c21c6fe9ba99.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 19,
+      "nombre": "Frutero Multiuso",
+      "descripcion": "Ventilación para mayor frescura",
+      "precio": 90.0,
+      "stock": 17,
+      "estado": "ACTIVO",
+      "categoria": "Mesa y bebidas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/365cad19-b1ff-45dd-8334-5bf7dc8edd5c.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 20,
+      "nombre": "Set Cubiertos Line 6 Piezas",
+      "descripcion": "Cubiertos reutilizables con estuche",
+      "precio": 95.0,
+      "stock": 12,
+      "estado": "ACTIVO",
+      "categoria": "Organización y accesorios",
+      "fotos": [
+        {
+          "url": "/uploads/productos/836b014f-b577-4a31-9da1-4ea562cd8da7.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 21,
+      "nombre": "Olla MicroPro Grande",
+      "descripcion": "3L, cocción a vapor en microondas",
+      "precio": 260.0,
+      "stock": 5,
+      "estado": "ACTIVO",
+      "categoria": "Cocina y microondas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/425ebf9c-734c-4b4e-9423-0a8e81027f88.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 22,
+      "nombre": "Set Herméticos Mini x4",
+      "descripcion": "Ideal para porciones individuales",
+      "precio": 120.0,
+      "stock": 16,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/03787fb1-55e8-4b94-a0a0-187ef6d03bfd.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 23,
+      "nombre": "Botella Eco Tupper 1L",
+      "descripcion": "Boca ancha, fácil de lavar",
+      "precio": 120.0,
+      "stock": 18,
+      "estado": "ACTIVO",
+      "categoria": "Botellas y termos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/6fdac10f-3521-4b29-af9d-55a1fe46a112.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 24,
+      "nombre": "Rallador Multifunción",
+      "descripcion": "4 superficies de rallado",
+      "precio": 70.0,
+      "stock": 14,
+      "estado": "ACTIVO",
+      "categoria": "Cocina y microondas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/d3433f5b-cb37-4926-8ce3-40cd4b7ff7be.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 25,
+      "nombre": "Bote Toque Mágico Ventanita D 4.3 L",
+      "descripcion": "Con ventanita dosificadora, 4.3 L",
+      "precio": 125.0,
+      "stock": 13,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/94a02d02-4451-4134-9864-0577be102356.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 26,
+      "nombre": "Practi Refri Grande 2.5 L",
+      "descripcion": "Contenedor grande para refri, 2.5 L",
+      "precio": 60.0,
+      "stock": 16,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/8a2f9293-4a5b-49b1-8132-8467e2943f99.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 27,
+      "nombre": "Cuadrito 400 ml",
+      "descripcion": "Cuadrado, 400 ml",
+      "precio": 55.0,
+      "stock": 16,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/1ebe6bcb-789e-4df6-8d2a-59bd5c5f5005.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 28,
+      "nombre": "Bote para Refri Servalier 4 L",
+      "descripcion": "Para variedad de alimentos, 4 L",
+      "precio": 90.0,
+      "stock": 30,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/ce76dd01-3cdc-4423-a62f-1fefab23d64e.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 29,
+      "nombre": "Confetina 200 ml",
+      "descripcion": "Ideal para porciones pequeñas, 200 ml",
+      "precio": 35.0,
+      "stock": 17,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/6cfd6669-5ec1-4695-8ccf-a2eeec521e15.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 30,
+      "nombre": "Refriredondo Mediano 410 ml",
+      "descripcion": "Tapa de color, 410 ml",
+      "precio": 30.0,
+      "stock": 28,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/d6c594fa-b2a0-4793-9e99-1faaa47f38d3.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 31,
+      "nombre": "Modular Fresh Rectangular 2.8 L",
+      "descripcion": "Sistema modular, 2.8 L",
+      "precio": 135.0,
+      "stock": 21,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/ce1fe07f-0df5-4607-8308-ac308ca5c961.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 32,
+      "nombre": "Bote para Refri Servalier 910 ml",
+      "descripcion": "Ideal para refrigerar alimentos, 910 ml",
+      "precio": 55.0,
+      "stock": 25,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/f7a8042f-c204-4c95-9898-0ffaff30b51d.webp",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id_original": 33,
+      "nombre": "Bote para Refri Texturizado 1.7 L",
+      "descripcion": "Texturizado para sostener con más seguridad, 1.7 L",
+      "precio": 65.0,
+      "stock": 7,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/8816bc73-21c8-4ce4-8cea-e266bf2a4339.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/d45b1d17-ad0b-4216-9377-84c4886e873e.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/670184b1-b5f2-4791-9946-343e2d60559e.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/400aba9b-0bd0-4934-b6ca-fdb0c49c9543.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 34,
+      "nombre": "Bote para Refri Servalier 600 ml",
+      "descripcion": "Material traslúcido, 600 ml",
+      "precio": 40.0,
+      "stock": 28,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/9168dba6-6d03-41e3-9d6a-5de24d558567.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/c803abb3-d4c9-459d-bdae-65571cff63e0.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/b6af493c-5b9c-4c08-aeb8-5487538e7ef1.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/4f185482-0998-450e-824c-ecbf5fba7db2.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 35,
+      "nombre": "Mini Tazón 250 ml",
+      "descripcion": "Mini tazón con tapa, 250 ml",
+      "precio": 35.0,
+      "stock": 15,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/919bc2df-c73b-4416-8e81-db5ddc1137c7.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/714ace53-7bf0-438b-a59b-ed449eb4562e.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/5b0ceb19-ae4e-4e39-b90b-0938a0385ee4.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/59e3ede7-2c9d-4edd-922e-db70c60f6d98.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 36,
+      "nombre": "Refri Fresh Chico 470 ml",
+      "descripcion": "Esquinas redondeadas para vaciar caldos y purés, 470 ml",
+      "precio": 65.0,
+      "stock": 7,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/fc16f5fa-d794-4ea6-b71e-ef806e17b6b6.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/fde644ec-c6ab-49ad-a09f-e374ae947f30.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/aebb02b7-437e-4afa-a49d-59b3cd27498b.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/7557fd8b-9a4b-4029-a420-4630575f209c.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 37,
+      "nombre": "Bote Servalier F 1.8 L",
+      "descripcion": "Disponible en menta y azul, 1.8 L",
+      "precio": 80.0,
+      "stock": 22,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/4a6d49d9-e54c-4780-b75a-4eaa89d3eccc.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/06a3c1a7-009d-4d04-bf54-0aa31dbc1899.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/35aeceb6-ff33-4fc0-8914-00d1c549db00.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/d8e13eff-a16c-44a4-89b6-626a7eead7b4.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 38,
+      "nombre": "Micro Flash Redondo #2 560 ml",
+      "descripcion": "Sello hermético para llevar comida, 560 ml",
+      "precio": 55.0,
+      "stock": 22,
+      "estado": "ACTIVO",
+      "categoria": "Cocina y microondas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/3552f6f6-5255-4c84-968d-742c93b4b37f.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/532c22f3-7753-423d-ad74-ba98067f4617.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/208a8ee4-094c-45a7-8bb0-15c8ca3bc0b8.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/e76bb70c-a0e4-4298-848f-93d7f85b20c2.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 39,
+      "nombre": "Micro Flash Redondo #3 800 ml",
+      "descripcion": "Sello hermético para llevar comida, 800 ml",
+      "precio": 55.0,
+      "stock": 14,
+      "estado": "ACTIVO",
+      "categoria": "Cocina y microondas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/679d302f-e1ff-4769-8d8c-1f64d38f2a98.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/b86aa46b-e603-4cbb-8d0a-adaa31317fab.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/4fb1e128-a453-4d10-9631-f5c0c10e14a3.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/09fba1c6-b304-4dfd-a955-bfde08b29d6d.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 40,
+      "nombre": "Tazón Servalier Extra Grande 2.8 L",
+      "descripcion": "El clásico para servir y refrigerar, 2.8 L",
+      "precio": 95.0,
+      "stock": 14,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/c2cb00b8-9561-495d-820a-303fcd02807e.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/5357d77c-9dc2-46c7-a964-4da003a5be39.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/84131885-f12e-4ce5-9f8c-d2d8d2ca4def.webp",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id_original": 41,
+      "nombre": "Micro Flash Redondo #1 400 ml",
+      "descripcion": "Sello hermético para llevar comida, 400 ml",
+      "precio": 50.0,
+      "stock": 19,
+      "estado": "ACTIVO",
+      "categoria": "Cocina y microondas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/bfd4d3d0-a651-41db-9d05-79ab21aefffa.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/1213ff1e-e45a-4758-aadb-f83d57956611.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/c2a9ef2d-fb0f-4cfd-be8b-8482c364c5f5.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/1504660e-58b4-4d07-bec2-5e992b4bbe75.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 42,
+      "nombre": "Tazón Servalier Grande 1.9 L",
+      "descripcion": "El clásico para servir y refrigerar, 1.9 L",
+      "precio": 110.0,
+      "stock": 9,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/5dadf75c-19d4-43c5-9162-313ece8a802f.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/2efc86b7-c9da-46d9-b379-3519e2773942.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/ae313ea8-0a17-42b5-8f5e-c4756e917819.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/39f68ea2-13c8-4494-a778-89a57fb36dab.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 43,
+      "nombre": "Tazón Visión 2.5 L",
+      "descripcion": "Tu comida siempre visible, 2.5 L",
+      "precio": 85.0,
+      "stock": 25,
+      "estado": "ACTIVO",
+      "categoria": "Mesa y bebidas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/fe9a5004-63e0-44a1-964e-ce91a85f7df7.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/3c615224-9e94-40a6-a289-b57d38553774.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/194d688f-9f64-468c-9170-4f314a59aa18.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/ff9f94c3-9cc5-414b-adeb-b2b8bd3e1c02.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 44,
+      "nombre": "Tazón Visión 4.3 L",
+      "descripcion": "Tu comida siempre visible, 4.3 L",
+      "precio": 95.0,
+      "stock": 27,
+      "estado": "ACTIVO",
+      "categoria": "Mesa y bebidas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/06fa5fe3-094f-486a-8a96-7d551874e395.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/c830c686-0786-48d5-b9fa-34887a4a51b2.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/41649df1-3d8d-4ca9-ae27-9a4ee1c1292e.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/52ae5065-0290-4b05-af25-48da9c074906.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 45,
+      "nombre": "Maxi Cristal Flash 2.75 L",
+      "descripcion": "Contenedor grande con válvula, 2.75 L",
+      "precio": 85.0,
+      "stock": 27,
+      "estado": "ACTIVO",
+      "categoria": "Conservación y herméticos",
+      "fotos": [
+        {
+          "url": "/uploads/productos/28075abe-79cb-430b-a77b-0d6fa15202bf.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/aa138997-a092-4fed-95ca-468aaf473c4f.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/490a60c3-939e-4fb9-9142-aafbcd032a36.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/a2da2151-2dc1-4a9c-898a-748155493a90.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 46,
+      "nombre": "Tazas Aloha x4 350 ml",
+      "descripcion": "Apilables, 350 ml cada una",
+      "precio": 150.0,
+      "stock": 23,
+      "estado": "ACTIVO",
+      "categoria": "Mesa y bebidas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/ae921758-ee17-48ce-a453-5d57f995a893.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/2c812297-9153-4fe0-974f-23f93379eb9f.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/c4b2318b-b544-4ee8-a533-d6e99fd9abbb.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/10e45905-edb8-4a49-8e88-9a5fd6b5b240.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 47,
+      "nombre": "Platitos Mexicana x4",
+      "descripcion": "Vajilla resistente, 20 x 20 cm aprox.",
+      "precio": 155.0,
+      "stock": 14,
+      "estado": "ACTIVO",
+      "categoria": "Mesa y bebidas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/cea97b9a-d58e-4636-a610-1edc178c35a8.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/915b1d7a-6cea-4aba-9a10-92ce453c9649.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/edbc69dc-555b-41b2-ae83-b66aca8e1548.webp",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id_original": 48,
+      "nombre": "Mini Multicositas Click",
+      "descripcion": "Mide 5.2 x 10.3 x 12.9 cm aprox.",
+      "precio": 55.0,
+      "stock": 5,
+      "estado": "ACTIVO",
+      "categoria": "Organización y accesorios",
+      "fotos": [
+        {
+          "url": "/uploads/productos/b9fa53a5-0ecb-4859-905d-893e1fe11a8e.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/52fcbe2f-6dba-4286-92f0-13fd2352deed.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/abc3d8b3-a164-45af-95e8-90027613d02d.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/cba695b3-bf7a-4e3c-ba0e-638de2788b11.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 49,
+      "nombre": "Tazón Aloha 1 L",
+      "descripcion": "Para servir en la mesa y guardar sobrantes, 1 L",
+      "precio": 105.0,
+      "stock": 27,
+      "estado": "ACTIVO",
+      "categoria": "Mesa y bebidas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/a04d8991-37aa-4cc9-96c5-fc1f21d7727c.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/869d1add-dc05-44d6-b859-5214c4a00878.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/fbaeb258-9a24-45c5-ad10-0c6726acf75e.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/e43dd781-9b50-46c8-9ae3-51c59db8bc63.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 50,
+      "nombre": "Eco Bote Extra Grande 2.1 L",
+      "descripcion": "Especial para refrigerar y conservar, 2.1 L",
+      "precio": 105.0,
+      "stock": 16,
+      "estado": "ACTIVO",
+      "categoria": "Ecológicos y reutilizables",
+      "fotos": [
+        {
+          "url": "/uploads/productos/a09d24b0-d207-4ff4-b80c-f0035fa3f686.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/60076310-88a1-4542-a5bd-54d3f6592cc7.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/d9c1b174-7bec-4a07-86d9-3bd18c7ac711.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/07a1d7f3-3d67-4ffe-82ab-fdf92e6489b2.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 51,
+      "nombre": "Eco Lunch Rectangular con Divisiones 1 L",
+      "descripcion": "3 divisiones para llevar platillos sin mezclar, 1 L",
+      "precio": 100.0,
+      "stock": 16,
+      "estado": "ACTIVO",
+      "categoria": "Loncheras y viandas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/93025300-8cd8-4270-a122-26471e236c2c.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/222c57c3-1364-473e-b134-e95ee50587b8.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/c1e044a1-a633-4a3a-90ba-6eb61cd6a9c9.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/1fb70ae2-f668-4348-b408-c80d4743402c.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 52,
+      "nombre": "Eco Bote Jumbo 3.3 L",
+      "descripcion": "Para guardar más en menos espacio, 3.3 L",
+      "precio": 95.0,
+      "stock": 19,
+      "estado": "ACTIVO",
+      "categoria": "Ecológicos y reutilizables",
+      "fotos": [
+        {
+          "url": "/uploads/productos/add0c31e-adda-47cf-bbd4-b899be4fb1b6.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/c52da117-158f-4c9c-b598-a82cf986600f.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/6839e833-9765-4647-a1a4-61e56bb32bd7.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/db4fe5b7-aeb1-4c20-ad5e-533eab80c2e4.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 53,
+      "nombre": "Eco Lunch 550 ml",
+      "descripcion": "Con 3 separaciones, 550 ml",
+      "precio": 55.0,
+      "stock": 18,
+      "estado": "ACTIVO",
+      "categoria": "Loncheras y viandas",
+      "fotos": [
+        {
+          "url": "/uploads/productos/e0a4b58a-4666-40ce-87ae-0f3af615a367.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/3d8e71be-94c1-4cb2-8b31-cac6adefe2b8.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/89f75f02-dbc6-4a2d-a5b0-02c291a8c2e3.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/42b359a4-07f6-41d0-9a9d-570c274b946a.webp",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id_original": 54,
+      "nombre": "Eco Bote 950 ml",
+      "descripcion": "Eco Bote, 950 ml",
+      "precio": 65.0,
+      "stock": 7,
+      "estado": "ACTIVO",
+      "categoria": "Ecológicos y reutilizables",
+      "fotos": [
+        {
+          "url": "/uploads/productos/25c787eb-0f94-46e2-9ab7-4a1e8834b84c.webp",
+          "orden": 0
+        },
+        {
+          "url": "/uploads/productos/b7181914-1ef4-4724-a941-91ca5d6d8338.webp",
+          "orden": 1
+        },
+        {
+          "url": "/uploads/productos/620d2894-9df7-47d2-b4c6-0a308e4877f5.webp",
+          "orden": 2
+        },
+        {
+          "url": "/uploads/productos/9f39516e-3fe3-4c56-9367-b7b1fd64ca59.webp",
+          "orden": 3
+        }
+      ]
+    }
+  ]
+}

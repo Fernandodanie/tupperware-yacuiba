@@ -1,0 +1,6 @@
+# Solo desarrollo. Compose carga automáticamente este archivo si se ejecuta sin -f.
+# En producción usar explícitamente: docker compose -f docker-compose.yml up -d --build
+services:
+  db:
+    ports:
+      - "${DB_PORT:-127.0.0.1:5432}:5432"

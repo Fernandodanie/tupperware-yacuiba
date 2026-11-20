@@ -1,0 +1,10 @@
+{
+  "name": "tupperware-frontend-assets",
+  "private": true,
+  "version": "1.1.0",
+  "description": "Fuentes autoalojadas en la etapa de compilación",
+  "dependencies": {
+    "@fontsource/inter": "5.2.8",
+    "@fontsource/playfair-display": "5.2.8"
+  }
+}
