@@ -20,6 +20,11 @@
   async function api(path,opts={}){
     const r=await fetch(path,{...opts,headers:{'Authorization':'Bearer '+token,
       'Content-Type':'application/json'}})
+    if(r.status===401||r.status===403){
+      ['admin_token','admin_rol','admin_nombre','token'].forEach(k=>localStorage.removeItem(k));
+      window.location.replace('/login.html');
+      return null;
+    }
     if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.error||'Servicio no disponible')}
     return r.json()
   }

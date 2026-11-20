@@ -317,20 +317,29 @@
         faqs.forEach((faq, index) => {
           const item = document.createElement('article')
           item.className = 'faq-item'
-          if (index === 0) item.classList.add('open')
+          const estaAbierto = index === 0
+          if (estaAbierto) item.classList.add('open')
 
           const button = document.createElement('button')
           button.className = 'faq-question'
           button.type = 'button'
-          button.innerHTML = `<span>${faq.pregunta}</span><span>${index === 0 ? '−' : '+'}</span>`
+          button.id = `faq-btn-${index}`
+          button.setAttribute('aria-expanded', String(estaAbierto))
+          button.setAttribute('aria-controls', `faq-ans-${index}`)
+          button.innerHTML = `<span>${faq.pregunta}</span><span aria-hidden="true">${estaAbierto ? '−' : '+'}</span>`
 
           const answer = document.createElement('div')
           answer.className = 'faq-answer'
+          answer.id = `faq-ans-${index}`
+          answer.setAttribute('role', 'region')
+          answer.setAttribute('aria-labelledby', `faq-btn-${index}`)
           answer.textContent = faq.respuesta
 
           button.addEventListener('click', () => {
-            item.classList.toggle('open')
-            button.querySelector('span:last-child').textContent = item.classList.contains('open') ? '−' : '+'
+            const open = item.classList.toggle('open')
+            button.setAttribute('aria-expanded', String(open))
+            const sign = button.querySelector('span:last-child')
+            if (sign) sign.textContent = open ? '−' : '+'
           })
 
           item.appendChild(button)

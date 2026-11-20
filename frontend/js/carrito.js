@@ -127,6 +127,16 @@ function cerrarCarrito() {
   document.body.style.overflow = '';
 }
 
+function escapeHtmlAttr(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 function renderCarritoItems() {
   const lista = document.getElementById('carritoLista');
   const totalEl = document.getElementById('carritoTotal');
@@ -149,29 +159,30 @@ function renderCarritoItems() {
   carrito.forEach(item => {
     const div = document.createElement('div');
     div.className = 'carrito-item';
+    const nombreSeguro = escapeHtmlAttr(item.nombre);
     div.innerHTML = `
       <div class="carrito-item-foto">
         ${item.foto
-          ? `<img src="${item.foto}" alt="${item.nombre}">`
-          : `<div class="carrito-item-foto-vacia">
-               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+          ? `<img src="${item.foto}" alt="${nombreSeguro}">`
+          : `<div class="carrito-item-foto-vacia" aria-hidden="true">
+               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20" aria-hidden="true">
                  <rect x="3" y="3" width="18" height="18" rx="2"/>
                </svg>
              </div>`}
       </div>
       <div class="carrito-item-info">
-        <p class="carrito-item-nombre">${item.nombre}</p>
+        <p class="carrito-item-nombre">${nombreSeguro}</p>
         <p class="carrito-item-precio">Bs. ${parseFloat(item.precio).toFixed(2)}</p>
         <div class="carrito-item-qty">
-          <button class="qty-btn" onclick="cambiarCantidad(${item.productoId}, -1)">−</button>
-          <span>${item.cantidad}</span>
-          <button class="qty-btn" onclick="cambiarCantidad(${item.productoId}, 1)">+</button>
+          <button class="qty-btn" type="button" onclick="cambiarCantidad(${item.productoId}, -1)" aria-label="Disminuir cantidad de ${nombreSeguro}">−</button>
+          <span aria-live="polite">${item.cantidad}</span>
+          <button class="qty-btn" type="button" onclick="cambiarCantidad(${item.productoId}, 1)" aria-label="Aumentar cantidad de ${nombreSeguro}">+</button>
         </div>
       </div>
       <div class="carrito-item-right">
         <p class="carrito-item-subtotal">Bs. ${(item.precio * item.cantidad).toFixed(2)}</p>
-        <button class="carrito-item-quitar" onclick="quitarDelCarrito(${item.productoId})" title="Quitar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+        <button class="carrito-item-quitar" type="button" onclick="quitarDelCarrito(${item.productoId})" title="Quitar" aria-label="Eliminar ${nombreSeguro} del carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
         </button>
@@ -636,8 +647,8 @@ function initCarrito() {
     <div class="carrito-drawer" id="carritoDrawer">
       <div class="carrito-header">
         <h3>Mi Carrito</h3>
-        <button class="carrito-cerrar" onclick="cerrarCarrito()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <button class="carrito-cerrar" type="button" onclick="cerrarCarrito()" aria-label="Cerrar carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
         </button>
@@ -674,8 +685,8 @@ function initCarrito() {
       <div class="checkout-content">
         <div class="checkout-header">
           <h3>Confirmar Pedido</h3>
-          <button onclick="cerrarCheckout()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <button type="button" onclick="cerrarCheckout()" aria-label="Cerrar confirmación de pedido">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
           </button>

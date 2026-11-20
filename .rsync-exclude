@@ -1,0 +1,71 @@
+# Reglas de exclusión para rsync hacia el VPS Hostinger
+# Sintaxis rsync: líneas con '+ ' son inclusiones prioritarias, líneas con '- ' o sin prefijo son exclusiones.
+
+# 1. Preservar plantillas de entorno explícitamente antes de excluir .env
++ .env.vps.example
++ .env.example
+
+# 2. Secretos y entornos privados
+- .env
+- .env.*
+- **/.env
+- **/.env.*
+
+# 3. Control de versiones Git (no se transfiere el historial ni hooks)
+- .git/
+- **/.git/
+- .github/
+
+# 4. Dependencias y compilaciones locales (se construyen dentro de las imágenes Docker)
+- node_modules/
+- **/node_modules/
+- __pycache__/
+- **/__pycache__/
+- .pytest_cache/
+- **/.pytest_cache/
+- *.pyc
+
+# 5. Volcados de bases de datos, backups y artefactos SQLite
+- *.dump*
+- *.sql.gz
+- *.db
+- *.db-*
+- *.sqlite*
+- *.bak
+- backups/
+- **/backups/
+
+# 6. Almacenamiento persistente local y modelos dinámicos de ejecución
+# (Se conservan backend/seed-images y data/models/modelo_ridge_ventas.joblib)
+- uploads/
+- **/uploads/
+- ml_models/
+- **/ml_models/
+
+# 7. Archivos de pruebas pesadas de navegador y capturas
+- tests/browser/
+- coverage/
+- jest-*-output.txt
+- jest-*.json
+
+# 8. Archivos temporales, scripts efímeros y del sistema
+- *.tmp
+- *.temp
+- *.log
+- temp_*
+- tmp_*
+- **/temp_*
+- **/tmp_*
+- .DS_Store
+- Thumbs.db
+- out.txt
+- importaciones/
+- **/importaciones/
+- exports/
+- **/exports/
+
+# 9. Configuraciones locales de desarrollo o test
+- docker-compose.override.yml
+- docker-compose.test.yml
+- .venv/
+- env/

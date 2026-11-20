@@ -10,6 +10,23 @@
   <link rel="stylesheet" href="/css/predicciones.css">
   <link rel="stylesheet" href="/css/local-fonts.css">
   <link rel="stylesheet" href="/css/predicciones-asesor.css?v=5">
+  <script>
+    (() => {
+      const tokenAdmin = localStorage.getItem('admin_token') || localStorage.getItem('token');
+      const rolAdmin = localStorage.getItem('admin_rol');
+      if (!tokenAdmin || rolAdmin !== 'ADMIN') {
+        window.location.replace('/login.html');
+        return;
+      }
+      fetch('/api/auth/sesion', { headers: { Authorization: `Bearer ${tokenAdmin}` } })
+        .then(r => {
+          if (r.status === 401 || r.status === 403) {
+            ['admin_token', 'admin_rol', 'admin_nombre', 'token'].forEach(k => localStorage.removeItem(k));
+            window.location.replace('/login.html');
+          }
+        });
+    })();
+  </script>
 </head>
 <body class="admin-layout">
 <header class="admin-topbar">

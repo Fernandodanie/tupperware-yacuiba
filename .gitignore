@@ -3,9 +3,11 @@
 .env
 .env.*
 !.env.example
+!.env.vps.example
 **/.env
 **/.env.*
 !**/.env.example
+!**/.env.vps.example
 
 # Bases de datos, respaldos y ficheros de bloqueo SQLite (ninguno en git)
 *.db

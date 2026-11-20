@@ -22,6 +22,10 @@
 
   async function api(path) {
     const r = await fetch(path, { headers: { Authorization: 'Bearer ' + token } });
+    if (r.status === 401 || r.status === 403) {
+      handleLogout();
+      return null;
+    }
     if (!r.ok) throw Error('No se pudo obtener información');
     return r.json();
   }

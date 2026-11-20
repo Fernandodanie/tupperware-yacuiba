@@ -1089,11 +1089,11 @@
       <div class="hero-counter" id="heroCounter" aria-live="off"><span id="heroCounterCurrent">01</span><span class="hero-counter-line"></span><span class="hero-counter-total" id="heroCounterTotal">01</span></div>
     </div>
 
-    <button class="carrusel-btn carrusel-prev" id="btnPrev" aria-label="Anterior">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    <button class="carrusel-btn carrusel-prev" id="btnPrev" type="button" aria-label="Banner promocional anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
     </button>
-    <button class="carrusel-btn carrusel-next" id="btnNext" aria-label="Siguiente">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    <button class="carrusel-btn carrusel-next" id="btnNext" type="button" aria-label="Siguiente banner promocional">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
 
     <div class="carrusel-dots" id="carruselDots" role="group" aria-label="Elegir imagen del carrusel"></div>
@@ -1375,7 +1375,7 @@
         contenedor.className = 'carrusel-slide' + (i === 0 ? ' activo' : '');
         const imagen = document.createElement('img');
         imagen.src = banner.imagenUrl;
-        imagen.alt = `Imagen del catálogo Tupperware — ${i + 1}`;
+        imagen.alt = `Banner promocional ${i + 1} de TupperWare Yacuiba`;
         // Seis WebP optimizados (<450 KB en total): precarga para evitar flashes al cambiar.
         imagen.loading = 'eager';
         imagen.decoding = 'async';
@@ -1651,8 +1651,8 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'px-card-wa-btn';
-        btn.setAttribute('aria-label', 'Agregar al carrito');
-        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Agregar';
+        btn.setAttribute('aria-label', `Agregar ${p.nombre} al carrito`);
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Agregar';
         btn.onclick = (e) => {
           e.preventDefault();
           e.stopPropagation();

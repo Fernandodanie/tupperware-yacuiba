@@ -1108,7 +1108,8 @@
                 producto.fotos.forEach(foto => {
                     const div = document.createElement('div');
                     div.className = 'photo-item';
-                    div.innerHTML = `<img src="${foto.url}" alt="Foto existente"><button type="button" class="photo-remove" aria-label="Quitar fotografía">×</button>`;
+                    const nomEsc = String(producto.nombre || 'producto').replace(/"/g, '&quot;');
+                    div.innerHTML = `<img src="${foto.url}" alt="Foto existente de ${nomEsc}"><button type="button" class="photo-remove" aria-label="Quitar fotografía de ${nomEsc}">×</button>`;
                     div.querySelector('button').addEventListener('click', async () => {
                         if (!confirm('¿Quitar esta foto del producto?')) return;
                         try {
@@ -1329,8 +1330,8 @@
                     const div = document.createElement('div');
                     div.className = 'photo-item';
                     div.innerHTML = `
-                        <img src="${e.target.result}" alt="foto">
-                        <button type="button" class="photo-remove" data-idx="${idx}">×</button>`;
+                        <img src="${e.target.result}" alt="Vista previa de foto nueva ${idx + 1}">
+                        <button type="button" class="photo-remove" data-idx="${idx}" aria-label="Quitar foto seleccionada ${idx + 1}">×</button>`;
                     container.appendChild(div);
 
                     div.querySelector('.photo-remove').addEventListener('click', (e) => {

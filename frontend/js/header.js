@@ -66,8 +66,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const overlay = document.getElementById('navOverlay');
 
   if (burger && nav && overlay) {
+    burger.setAttribute('aria-expanded', 'false');
+    if (nav.id) burger.setAttribute('aria-controls', nav.id);
+
     function toggleNav() {
       const open = burger.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('open', open);
       overlay.classList.toggle('active', open);
       document.body.style.overflow = open ? 'hidden' : '';
@@ -75,6 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function closeNav() {
       burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
       nav.classList.remove('open');
       overlay.classList.remove('active');
       document.body.style.overflow = '';
@@ -98,6 +103,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (isLoggedCustomer) {
       accountButton.textContent = nombre ? `Hola, ${nombre.split(' ')[0]}` : 'Mi cuenta';
+      accountButton.setAttribute('aria-haspopup', 'true');
+      accountButton.setAttribute('aria-expanded', 'false');
+      if (accountDropdown.id) accountButton.setAttribute('aria-controls', accountDropdown.id);
       accountContainer.style.position = 'relative';
       accountDropdown.style.display = 'none';
 
@@ -105,7 +113,9 @@ document.addEventListener('DOMContentLoaded', () => {
         event.preventDefault();
         event.stopPropagation();
         const isVisible = accountDropdown.style.display !== 'none';
-        accountDropdown.style.display = isVisible ? 'none' : 'block';
+        const willBeVisible = !isVisible;
+        accountDropdown.style.display = willBeVisible ? 'block' : 'none';
+        accountButton.setAttribute('aria-expanded', String(willBeVisible));
       });
 
       btnCerrar.addEventListener('click', async (event) => {
